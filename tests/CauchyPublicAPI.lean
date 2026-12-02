@@ -327,3 +327,152 @@ example (x y z : CauchyQuotient.{u}) :
 /-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.commutative_ring_package' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CauchyQuotient.commutative_ring_package
+
+/-! Nulidad, recíproco seguro y cuerpo de Cauchy. -/
+
+example (a : RationalCauchySequence.{u}) :
+    CauchyQuotient.ofSequence a = CauchyQuotient.zero ↔ RationalConverges a.val ratZero :=
+  CauchyQuotient.ofSequence_eq_zero_iff a
+
+example (em : ∀ p : Prop, p ∨ ¬p) (a : RationalCauchySequence.{u})
+    (ha : CauchyQuotient.ofSequence a ≠ CauchyQuotient.zero) :
+    EventuallySeparatedFromZero a.val :=
+  eventuallySeparatedFromZero_of_ne_zero em a ha
+
+example : RatSafeInv (ratZero : ZFSet.{u}) ratZero := Or.inr ⟨rfl, rfl⟩
+
+example {q : ZFSet.{u}} (hq : q ∈ cauchySequences) (hsep : EventuallySeparatedFromZero q) :
+    safeReciprocal q ∈ cauchySequences :=
+  safeReciprocal_mem_cauchySequences hq hsep
+
+example (em : ∀ p : Prop, p ∨ ¬p) (a : RationalCauchySequence.{u})
+    (ha : CauchyQuotient.ofSequence a ≠ CauchyQuotient.zero) :
+    (CauchyQuotient.inv em (CauchyQuotient.Nonzero.ofClass (CauchyQuotient.ofSequence a) ha)).toClass =
+      CauchyQuotient.ofSequence (a.reciprocal em ha) :=
+  CauchyQuotient.inv_ofSequence em a ha
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.Nonzero.{u}) :
+    x.toClass.mul (CauchyQuotient.inv em x).toClass = CauchyQuotient.one ∧
+      (CauchyQuotient.inv em x).toClass.mul x.toClass = CauchyQuotient.one :=
+  CauchyQuotient.inverse_law em x
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.{u}) (hx : x ≠ CauchyQuotient.zero) :
+    ∃ y : CauchyQuotient.{u}, y ≠ CauchyQuotient.zero ∧
+      x.mul y = CauchyQuotient.one ∧ y.mul x = CauchyQuotient.one :=
+  (CauchyQuotient.field_package.{u} em).2.2 x hx
+
+/-- info: 'TratadoAnalisis.Cauchy.tail_index_trans' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms tail_index_trans
+
+/-- info: 'TratadoAnalisis.Cauchy.ratAbs_mul_rel' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ratAbs_mul_rel
+
+/-- info: 'TratadoAnalisis.Cauchy.ratAbs_mul_small' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ratAbs_mul_small
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.CommutativeRingLaws' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.CommutativeRingLaws
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ofSequence_eq_zero_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.ofSequence_eq_zero_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.EventuallySeparatedFromZero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EventuallySeparatedFromZero
+
+/-- info: 'TratadoAnalisis.Cauchy.eventuallySeparatedFromZero_of_not_converges' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms eventuallySeparatedFromZero_of_not_converges
+
+/-- info: 'TratadoAnalisis.Cauchy.eventuallySeparatedFromZero_of_ne_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms eventuallySeparatedFromZero_of_ne_zero
+
+/-- info: 'TratadoAnalisis.Cauchy.RatSafeInv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RatSafeInv
+
+/-- info: 'TratadoAnalisis.Cauchy.ratInv_of_safeInv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ratInv_of_safeInv
+
+/-- info: 'TratadoAnalisis.Cauchy.safeReciprocal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms safeReciprocal
+
+/-- info: 'TratadoAnalisis.Cauchy.safeReciprocal_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms safeReciprocal_mem
+
+/-- info: 'TratadoAnalisis.Cauchy.safeReciprocal_value_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms safeReciprocal_value_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.eventually_mul_safeReciprocal_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms eventually_mul_safeReciprocal_one
+
+/-- info: 'TratadoAnalisis.Cauchy.mul_safeReciprocal_equivalent_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms mul_safeReciprocal_equivalent_one
+
+/-- info: 'TratadoAnalisis.Cauchy.safeReciprocal_mem_cauchySequences' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms safeReciprocal_mem_cauchySequences
+
+/-- info: 'TratadoAnalisis.Cauchy.RationalCauchySequence.reciprocal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RationalCauchySequence.reciprocal
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.inverse_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.inverse_unique
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.inverse_exists_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.inverse_exists_unique
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.nonzeroTA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.nonzeroTA
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mem_nonzeroTA_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mem_nonzeroTA_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.Nonzero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.Nonzero
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.Nonzero.toClass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.Nonzero.toClass
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.Nonzero.toClass_ne_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.Nonzero.toClass_ne_zero
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.Nonzero.ofClass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.Nonzero.ofClass
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.inv
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.inverse_law' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.inverse_law
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.inv_ofSequence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.inv_ofSequence
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.field_package' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.field_package

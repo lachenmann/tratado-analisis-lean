@@ -95,7 +95,8 @@ theorem cauchyEquivalent_symm {a b : RationalCauchySequence.{u}}
   have hyQ := sequenceValue_mem (cauchySequences_subset b.property) hy
   exact withinDistance_symm hxQ hyQ (htail n hn hNn x y hx hy)
 
-private theorem tail_index_trans {a b c : ZFSet.{u}}
+/-- Transitividad del orden de los índices, para pasar a una cola común. -/
+theorem tail_index_trans {a b c : ZFSet.{u}}
     (hab : NatLETA a b) (hbc : NatLETA b c) : NatLETA a c := by
   obtain ⟨A, rfl⟩ := exists_natEncode_eq_of_mem hab.1
   obtain ⟨B, rfl⟩ := exists_natEncode_eq_of_mem hab.2.1
@@ -225,7 +226,8 @@ open Rationals.StrictOrder Rationals.OrderedFieldCompatibility Rationals.NoSupre
 open Rationals.Division Rationals.PositiveProducts
 open BoundedSequences
 
-private theorem ratAbs_mul_rel {x y p ax ay s : ZFSet.{u}}
+/-- Multiplicatividad del valor absoluto de los racionales del tratado. -/
+theorem ratAbs_mul_rel {x y p ax ay s : ZFSet.{u}}
     (hp : RatMul x y p) (hx : RatAbs x ax) (hy : RatAbs y ay)
     (hs : RatMul ax ay s) : RatAbs p s := by
   obtain ⟨r, hr, _⟩ := ratAbs_exists_unique (ratMul_value_mem hp)
@@ -278,7 +280,7 @@ private theorem product_difference_identity {x y x' y' p p' dx dy u v w : ZFSet.
 
 
 /-- Un factor acotado por M multiplica un error menor que d en uno menor que d·M. -/
-private theorem ratAbs_mul_small {x y p r M d e : ZFSet.{u}}
+theorem ratAbs_mul_small {x y p r M d e : ZFSet.{u}}
     (hy : y ∈ rationalsTA) (hM : M ∈ rationalsTA) (hMpos : RatLT ratZero M)
     (hd : d ∈ rationalsTA) (hde : RatMul d M e)
     (hyBound : ∀ a, RatAbs y a → RatLE a M)
