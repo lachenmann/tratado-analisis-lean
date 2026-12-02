@@ -77,3 +77,67 @@ example {a a' b b' : RationalCauchySequence.{u}}
 /-- info: 'TratadoAnalisis.Cauchy.cauchyEquivalent_add_congr' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms cauchyEquivalent_add_congr
+
+/-! Las clases conjuntistas y la suma inducida están en la API pública. -/
+
+example (a b : RationalCauchySequence.{u}) :
+    b.val ∈ (CauchyQuotient.ofSequence a).val ↔ CauchyEquivalent b a :=
+  mem_cauchyClass_iff
+
+example (C : ZFSet.{u}) :
+    C ∈ cauchyQuotientTA ↔ ∃ a : RationalCauchySequence.{u},
+      C = (CauchyQuotient.ofSequence a).val :=
+  mem_cauchyQuotientTA_iff
+
+example : Function.Surjective
+    (CauchyQuotient.ofSequence : RationalCauchySequence.{u} → CauchyQuotient.{u}) :=
+  CauchyQuotient.ofSequence_surjective
+
+example (a b : RationalCauchySequence.{u}) :
+    CauchyQuotient.ofSequence a = CauchyQuotient.ofSequence b ↔ CauchyEquivalent a b :=
+  CauchyQuotient.ofSequence_eq_iff
+
+example (a b : RationalCauchySequence.{u}) :
+    (CauchyQuotient.ofSequence a).add (CauchyQuotient.ofSequence b) =
+      CauchyQuotient.ofSequence (a.add b) :=
+  CauchyQuotient.add_ofSequence a b
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyClass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyClass
+
+/-- info: 'TratadoAnalisis.Cauchy.mem_cauchyClass_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms mem_cauchyClass_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyQuotientTA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyQuotientTA
+
+/-- info: 'TratadoAnalisis.Cauchy.mem_cauchyQuotientTA_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms mem_cauchyQuotientTA_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ofSequence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.ofSequence
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ofSequence_surjective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.ofSequence_surjective
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ofSequence_eq_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.ofSequence_eq_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.add
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add_ofSequence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.add_ofSequence
