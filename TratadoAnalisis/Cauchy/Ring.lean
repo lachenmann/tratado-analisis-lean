@@ -225,8 +225,8 @@ theorem add_mul (x y z : CauchyQuotient.{u}) :
     (x.add y).mul z = (x.mul z).add (y.mul z) := by
   rw [mul_comm (x.add y) z, mul_add, mul_comm z x, mul_comm z y]
 
-/-- §9.6.6. Paquete explícito de anillo conmutativo con identidad. -/
-theorem commutative_ring_package :
+/-- Leyes explícitas de anillo conmutativo con identidad para las clases de Cauchy. -/
+def CommutativeRingLaws : Prop :=
     ((∀ x y z : CauchyQuotient.{u}, (x.add y).add z = x.add (y.add z)) ∧
       (∀ x y : CauchyQuotient.{u}, x.add y = y.add x) ∧
       (∀ x : CauchyQuotient.{u}, x.add zero = x) ∧
@@ -238,7 +238,10 @@ theorem commutative_ring_package :
       (∀ x : CauchyQuotient.{u}, x.mul one = x) ∧
       (∀ x : CauchyQuotient.{u}, one.mul x = x)) ∧
     (∀ x y z : CauchyQuotient.{u}, x.mul (y.add z) = (x.mul y).add (x.mul z)) ∧
-    (∀ x y z : CauchyQuotient.{u}, (x.add y).mul z = (x.mul z).add (y.mul z)) :=
+    (∀ x y z : CauchyQuotient.{u}, (x.add y).mul z = (x.mul z).add (y.mul z))
+
+/-- §9.6.6. Paquete explícito de anillo conmutativo con identidad. -/
+theorem commutative_ring_package : CommutativeRingLaws.{u} :=
   ⟨⟨add_assoc, add_comm, add_zero, zero_add, add_neg, neg_add⟩,
     ⟨mul_assoc, mul_comm, mul_one, one_mul⟩, mul_add, add_mul⟩
 
