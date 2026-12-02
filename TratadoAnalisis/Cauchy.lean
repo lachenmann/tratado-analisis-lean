@@ -1,3 +1,4 @@
 import TratadoAnalisis.Cauchy.SequentialIncompleteness
+import TratadoAnalisis.Cauchy.Equivalence
 
-/-! Interfaz pública para las sucesiones racionales y su incompletitud secuencial. -/
+/-! Interfaz pública para las sucesiones racionales de Cauchy. -/

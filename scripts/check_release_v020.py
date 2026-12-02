@@ -9,7 +9,11 @@ PINS={'certificates/TA-LEAN-0010/AXIOMAS.txt': 'ac6c676c2d9c3246123eb84e2da348b8
 STRICT=['TratadoAnalisis/Cauchy/Bisection.lean', 'TratadoAnalisis/Cauchy/BisectionInvariants.lean', 'TratadoAnalisis/Cauchy/BisectionWidths.lean', 'TratadoAnalisis/Cauchy/BoundedSequences.lean', 'TratadoAnalisis/Cauchy/CauchySequences.lean', 'TratadoAnalisis/Cauchy/ConvergentIsCauchy.lean', 'TratadoAnalisis/Cauchy/RationalConvergence.lean', 'TratadoAnalisis/Cauchy/SequentialIncompleteness.lean']
 CONFIG={'lean-toolchain','lakefile.toml','lake-manifest.json'}
 # Explicit additions checked by the current CI outside the frozen C08 snapshot.
-POST_C08_SOURCES={'TratadoAnalisis/Cauchy.lean','tests/CauchyPublicAPI.lean'}
+POST_C08_SOURCES={
+ 'TratadoAnalisis/Cauchy.lean',
+ 'TratadoAnalisis/Cauchy/Equivalence.lean',
+ 'tests/CauchyPublicAPI.lean',
+}
 def need(ok,msg):
  if not ok:raise RuntimeError(msg)
 def digest(p):return sha256(p.read_bytes()).hexdigest()
