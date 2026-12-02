@@ -1,4 +1,5 @@
 import TratadoAnalisis.Cauchy.CauchySequences
+import TratadoAnalisis.Cauchy.BoundedSequences
 
 /-! Equivalencia de sucesiones racionales de Cauchy por diferencia de límite cero. -/
 
@@ -208,6 +209,199 @@ theorem cauchyEquivalent_add_congr {a a' b b' : RationalCauchySequence.{u}}
   obtain ⟨x, y, ⟨hxQ, hx⟩, ⟨hyQ, hy⟩, hsumS⟩ := seqAdd_value_parts ha hb hn hs
   obtain ⟨x', y', ⟨hx'Q, hx'⟩, ⟨hy'Q, hy'⟩, hsumT⟩ := seqAdd_value_parts ha' hb' hn ht
   exact withinDistance_add_pair hxQ hyQ hx'Q hy'Q hsumS hsumT hd hdouble
+    (haTail n hn (tail_index_trans hMK hKn) x x' hx hx')
+    (hbTail n hn (tail_index_trans hNK hKn) y y' hy hy')
+
+/-! ## Producto puntual y compatibilidad con la equivalencia -/
+
+open Rationals.Construction Rationals.Additive Rationals.Multiplicative Rationals.Algebra
+open Rationals.OrderDefinition Rationals.TotalOrder Rationals.Signs Rationals.AbsoluteValue Rationals.Field
+open Rationals.StrictOrder Rationals.OrderedFieldCompatibility Rationals.NoSupremumSqrtTwo
+open Rationals.Division Rationals.PositiveProducts
+open BoundedSequences
+
+private theorem ratAbs_mul_rel {x y p ax ay s : ZFSet.{u}}
+    (hp : RatMul x y p) (hx : RatAbs x ax) (hy : RatAbs y ay)
+    (hs : RatMul ax ay s) : RatAbs p s := by
+  obtain ⟨r, hr, _⟩ := ratAbs_exists_unique (ratMul_value_mem hp)
+  obtain ⟨t, ht, _⟩ := ratAbs_exists_unique (ratMul_value_mem hs)
+  have hxQ := (ratAbs_mem hx).1
+  have hyQ := (ratAbs_mem hy).1
+  have haxQ := (ratAbs_mem hx).2
+  have hayQ := (ratAbs_mem hy).2
+  have h0s : RatLE ratZero s :=
+    ratLE_mul_nonnegative_compat ratZero_mem_rationalsTA haxQ hayQ
+      (ratAbs_nonnegative hx) (ratAbs_nonnegative hy) (ratMul_zero_left hayQ) hs
+  have htSelf : RatAbs s s := (ratAbs_of_nonnegative ht h0s) ▸ ht
+  obtain ⟨rx, hrx, _, hax, _, _⟩ := hx
+  obtain ⟨ry, hry, _, hay, _, _⟩ := hy
+  have hrs : r = s := by
+    rcases hax with rfl | rfl <;> rcases hay with rfl | rfl
+    · have he := RatMul_unique hxQ hyQ hp hs
+      exact (ratAbs_of_nonnegative hr (he.symm ▸ h0s)).trans he
+    · exact (ratAbs_neg (ratMul_neg_right_rel hxQ hyQ hry hp hs) hr htSelf).symm
+    · exact (ratAbs_neg (ratMul_neg_left_rel hxQ hyQ hrx hp hs) hr htSelf).symm
+    · have he := ratMul_neg_neg_general hxQ hyQ hrx hry hp hs
+      exact (ratAbs_of_nonnegative hr (he ▸ h0s)).trans he.symm
+  rwa [hrs] at hr
+
+
+private theorem product_difference_identity {x y x' y' p p' dx dy u v w : ZFSet.{u}}
+    (hx : x ∈ rationalsTA) (hy : y ∈ rationalsTA)
+    (hx' : x' ∈ rationalsTA) (hy' : y' ∈ rationalsTA)
+    (hp : RatMul x y p) (hp' : RatMul x' y' p')
+    (hdx : RatSub x x' dx) (hdy : RatSub y y' dy)
+    (hu : RatMul dx y u) (hv : RatMul x' dy v) (hw : RatAdd u v w) : RatSub p p' w := by
+  have hdxQ := ratSub_value_mem hdx
+  have hdyQ := ratSub_value_mem hdy
+  have huQ := ratMul_value_mem hu
+  have hvQ := ratMul_value_mem hv
+  have hpQ := ratMul_value_mem hp
+  have hp'Q := ratMul_value_mem hp'
+  have hwQ := funcFoundational_value_mem ratAddGraph_isFunc hw
+  obtain ⟨m, hmQ, hm⟩ := ratMul_exists hx' hy
+  obtain ⟨s, _, hs⟩ := ratAdd_exists huQ hmQ
+  have ep := ratAdd_mul_right hdxQ hx' hy (ratSub_add_cancel hx hx' hdx) hp hu hm hs
+  have hus : RatAdd u m p := ep ▸ hs
+  obtain ⟨t, _, ht⟩ := ratAdd_exists hvQ hp'Q
+  have em := ratMul_add_left hx' hdyQ hy' (ratSub_add_cancel hy hy' hdy) hm hv hp' ht
+  have hvt : RatAdd v p' m := em ▸ ht
+  obtain ⟨r, _, hr⟩ := ratAdd_exists hwQ hp'Q
+  have er := ratAdd_assoc huQ hvQ hp'Q hw hr hvt hus
+  have hwp : RatAdd w p' p := er ▸ hr
+  exact (ratSub_iff_add hpQ hp'Q hwQ).mpr hwp
+
+
+/-- Un factor acotado por M multiplica un error menor que d en uno menor que d·M. -/
+private theorem ratAbs_mul_small {x y p r M d e : ZFSet.{u}}
+    (hy : y ∈ rationalsTA) (hM : M ∈ rationalsTA) (hMpos : RatLT ratZero M)
+    (hd : d ∈ rationalsTA) (hde : RatMul d M e)
+    (hyBound : ∀ a, RatAbs y a → RatLE a M)
+    (hp : RatMul x y p) (hr : RatAbs x r) (hrd : RatLT r d) :
+    ∃ s : ZFSet.{u}, RatAbs p s ∧ RatLT s e := by
+  obtain ⟨ay, hay, _⟩ := ratAbs_exists_unique hy
+  have hrQ := (ratAbs_mem hr).2
+  have hayQ := (ratAbs_mem hay).2
+  obtain ⟨s, hsQ, hs⟩ := ratMul_exists hrQ hayQ
+  obtain ⟨rM, hrMQ, hrM⟩ := ratMul_exists hrQ hM
+  have hle := ratLE_mul_nonnegative_left_local hayQ hM hrQ
+    (hyBound ay hay) (ratAbs_nonnegative hr) hs hrM
+  have hlt := ratLT_mul_positive_right hrQ hd hM hrd hMpos hrM hde
+  exact ⟨s, ratAbs_mul_rel hp hr hay hs,
+    ratLE_lt_trans hsQ hrMQ (ratMul_value_mem hde) hle hlt⟩
+
+private theorem exists_mul_tolerance {B C e : ZFSet.{u}}
+    (hB : B ∈ rationalsTA) (hC : C ∈ rationalsTA)
+    (h0B : RatLE ratZero B) (h0C : RatLE ratZero C)
+    (he : e ∈ rationalsTA) (hepos : RatLT ratZero e) :
+    ∃ d : ZFSet.{u}, d ∈ rationalsTA ∧ RatLT ratZero d ∧
+      ∀ {x y x' y' p p' : ZFSet.{u}},
+        x ∈ rationalsTA → y ∈ rationalsTA → x' ∈ rationalsTA → y' ∈ rationalsTA →
+        (∀ r, RatAbs y r → RatLE r B) → (∀ r, RatAbs x' r → RatLE r C) →
+        RatMul x y p → RatMul x' y' p' →
+        WithinDistance x x' d → WithinDistance y y' d → WithinDistance p p' e := by
+  obtain ⟨half, hhalf, hhalfPos, hdouble⟩ := positive_half he hepos
+  obtain ⟨BC, hBC, hsum⟩ := ratAdd_exists hB hC
+  have hBCBounds := ratAdd_nonnegative_bounds hB hC h0B h0C hsum
+  obtain ⟨M, hM, hsumOne⟩ := ratAdd_exists hBC ratOne_mem_rationalsTA
+  have hMBounds := ratAdd_nonnegative_bounds hBC ratOne_mem_rationalsTA
+    hBCBounds.1 ratZero_lt_one.1 hsumOne
+  have hBM := ratLE_trans hB hBC hM hBCBounds.2.1 hMBounds.2.1
+  have hCM := ratLE_trans hC hBC hM hBCBounds.2.2 hMBounds.2.1
+  have hMpos := ratLT_of_lt_of_le_local ratZero_mem_rationalsTA ratOne_mem_rationalsTA
+    hM ratZero_lt_one hMBounds.2.2
+  have hMne := mem_ratNonzeroTA_iff.mpr ⟨hM, Ne.symm hMpos.2⟩
+  obtain ⟨d, hd, hdiv⟩ := ratDiv_exists hhalf hMne
+  have hdpos := ratDiv_positive hhalf hM hhalfPos hMpos hdiv
+  have hmul := ratDiv_mul_denominator hhalf hM hMpos hdiv
+  refine ⟨d, hd, hdpos, ?_⟩
+  intro x y x' y' p p' hx hy hx' hy' hyBound hx'Bound hp hp' hxx' hyy'
+  obtain ⟨rx, ⟨dx, hdx, hAbsDx⟩, hsmallDx⟩ := hxx'
+  obtain ⟨ry, ⟨dy, hdy, hAbsDy⟩, hsmallDy⟩ := hyy'
+  have hdyQ := ratSub_value_mem hdy
+  obtain ⟨u, huQ, hu⟩ := ratMul_exists (ratSub_value_mem hdx) hy
+  obtain ⟨v, hvQ, hv⟩ := ratMul_exists hx' hdyQ
+  obtain ⟨w, hwQ, hw⟩ := ratAdd_exists huQ hvQ
+  have hdiff := product_difference_identity hx hy hx' hy' hp hp' hdx hdy hu hv hw
+  obtain ⟨au, hAbsU, huSmall⟩ := ratAbs_mul_small hy hM hMpos hd hmul
+    (fun r hr => ratLE_trans (ratAbs_mem hr).2 hB hM (hyBound r hr) hBM)
+    hu hAbsDx hsmallDx
+  obtain ⟨av, hAbsV, hvSmall⟩ := ratAbs_mul_small hx' hM hMpos hd hmul
+    (fun r hr => ratLE_trans (ratAbs_mem hr).2 hC hM (hx'Bound r hr) hCM)
+    (ratMul_comm_rel hx' hdyQ hv) hAbsDy hsmallDy
+  obtain ⟨aw, hAbsW, _⟩ := ratAbs_exists_unique hwQ
+  have hauQ := (ratAbs_mem hAbsU).2
+  have havQ := (ratAbs_mem hAbsV).2
+  obtain ⟨s, hsQ, hs⟩ := ratAdd_exists hauQ havQ
+  have hle := ratAbs_triangle hAbsU hAbsV hAbsW hw hs
+  have hlt := ratAdd_pair_lt hauQ havQ hhalf hhalf huSmall hvSmall hs hdouble
+  exact ⟨aw, ⟨w, hdiff, hAbsW⟩, ratLE_lt_trans (ratAbs_mem hAbsW).2 hsQ he hle hlt⟩
+
+private theorem seqMul_value_parts {a b n p : ZFSet.{u}}
+    (ha : a ∈ rationalSequences) (hb : b ∈ rationalSequences) (hn : n ∈ omegaTA)
+    (hp : SequenceValue (seqMul a b) n p) :
+    ∃ x y : ZFSet.{u}, (x ∈ rationalsTA ∧ SequenceValue a n x) ∧
+      (y ∈ rationalsTA ∧ SequenceValue b n y) ∧ RatMul x y p := by
+  obtain ⟨x, ⟨hxQ, hx⟩, _⟩ := sequenceValue_exists_unique ha hn
+  obtain ⟨y, ⟨hyQ, hy⟩, _⟩ := sequenceValue_exists_unique hb hn
+  have hpQ := sequenceValue_mem (seqMul_mem ha hb) hp
+  exact ⟨x, y, ⟨hxQ, hx⟩, ⟨hyQ, hy⟩, (seqMul_value_iff ha hb hn hx hy hpQ).mp hp⟩
+
+/-- El producto puntual de dos sucesiones racionales de Cauchy es de Cauchy (§9.5.1). -/
+theorem seqMul_mem_cauchySequences {a b : ZFSet.{u}}
+    (ha : a ∈ cauchySequences) (hb : b ∈ cauchySequences) :
+    seqMul a b ∈ cauchySequences := by
+  have hca := TA_DEF_00111_mem_cauchySequences_iff.mp ha
+  have hcb := TA_DEF_00111_mem_cauchySequences_iff.mp hb
+  obtain ⟨_, C, hC, h0C, haBound⟩ := TA_THM_00060_cauchy_bounded hca
+  obtain ⟨_, B, hB, h0B, hbBound⟩ := TA_THM_00060_cauchy_bounded hcb
+  apply TA_DEF_00111_mem_cauchySequences_iff.mpr
+  refine ⟨seqMul_mem hca.1 hcb.1, ?_⟩
+  intro e he hepos
+  obtain ⟨d, hd, hdpos, hmul⟩ := exists_mul_tolerance hB hC h0B h0C he hepos
+  obtain ⟨M, hM, haTail⟩ := hca.2 d hd hdpos
+  obtain ⟨N, hN, hbTail⟩ := hcb.2 d hd hdpos
+  obtain ⟨K, hK, hMK, hNK⟩ := common_upper_index hM hN
+  refine ⟨K, hK, ?_⟩
+  intro m n hm hn hKm hKn p p' hp hp'
+  obtain ⟨x, y, ⟨hxQ, hx⟩, ⟨hyQ, hy⟩, hprod⟩ := seqMul_value_parts hca.1 hcb.1 hm hp
+  obtain ⟨x', y', ⟨hx'Q, hx'⟩, ⟨hy'Q, hy'⟩, hprod'⟩ := seqMul_value_parts hca.1 hcb.1 hn hp'
+  exact hmul hxQ hyQ hx'Q hy'Q
+    (fun r hr => hbBound m hm y r hy hr) (fun r hr => haBound n hn x' r hx' hr)
+    hprod hprod'
+    (haTail m n hm hn (tail_index_trans hMK hKm) (tail_index_trans hMK hKn) x x' hx hx')
+    (hbTail m n hm hn (tail_index_trans hNK hKm) (tail_index_trans hNK hKn) y y' hy hy')
+
+/-- Producto puntual en el subtipo de sucesiones de Cauchy. -/
+def RationalCauchySequence.mul (a b : RationalCauchySequence.{u}) :
+    RationalCauchySequence.{u} :=
+  ⟨seqMul a.val b.val, seqMul_mem_cauchySequences a.property b.property⟩
+
+/-- El producto puntual respeta la equivalencia en ambos factores (§9.5.2). -/
+theorem cauchyEquivalent_mul_congr {a a' b b' : RationalCauchySequence.{u}}
+    (haa' : CauchyEquivalent a a') (hbb' : CauchyEquivalent b b') :
+    CauchyEquivalent (a.mul b) (a'.mul b') := by
+  apply (cauchyEquivalent_iff_close (a.mul b) (a'.mul b')).mpr
+  have ha := cauchySequences_subset a.property
+  have hb := cauchySequences_subset b.property
+  have ha' := cauchySequences_subset a'.property
+  have hb' := cauchySequences_subset b'.property
+  obtain ⟨_, B, hB, h0B, hbBound⟩ :=
+    TA_THM_00060_cauchy_bounded (TA_DEF_00111_mem_cauchySequences_iff.mp b.property)
+  obtain ⟨_, C, hC, h0C, ha'Bound⟩ :=
+    TA_THM_00060_cauchy_bounded (TA_DEF_00111_mem_cauchySequences_iff.mp a'.property)
+  intro e he hepos
+  obtain ⟨d, hd, hdpos, hmul⟩ := exists_mul_tolerance hB hC h0B h0C he hepos
+  obtain ⟨M, hM, haTail⟩ := (cauchyEquivalent_iff_close a a').mp haa' d hd hdpos
+  obtain ⟨N, hN, hbTail⟩ := (cauchyEquivalent_iff_close b b').mp hbb' d hd hdpos
+  obtain ⟨K, hK, hMK, hNK⟩ := common_upper_index hM hN
+  refine ⟨K, hK, ?_⟩
+  intro n hn hKn p p' hp hp'
+  obtain ⟨x, y, ⟨hxQ, hx⟩, ⟨hyQ, hy⟩, hprod⟩ := seqMul_value_parts ha hb hn hp
+  obtain ⟨x', y', ⟨hx'Q, hx'⟩, ⟨hy'Q, hy'⟩, hprod'⟩ := seqMul_value_parts ha' hb' hn hp'
+  exact hmul hxQ hyQ hx'Q hy'Q
+    (fun r hr => hbBound n hn y r hy hr) (fun r hr => ha'Bound n hn x' r hx' hr)
+    hprod hprod'
     (haTail n hn (tail_index_trans hMK hKn) x x' hx hx')
     (hbTail n hn (tail_index_trans hNK hKn) y y' hy hy')
 

@@ -141,3 +141,41 @@ example (a b : RationalCauchySequence.{u}) :
 /-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add_ofSequence' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CauchyQuotient.add_ofSequence
+
+/-! El producto conserva la condición de Cauchy y se calcula sobre representantes. -/
+
+example {a b : ZFSet.{u}} (ha : a ∈ cauchySequences) (hb : b ∈ cauchySequences) :
+    seqMul a b ∈ cauchySequences :=
+  seqMul_mem_cauchySequences ha hb
+
+example (a b : RationalCauchySequence.{u}) : (a.mul b).val = seqMul a.val b.val := rfl
+
+example {a a' b b' : RationalCauchySequence.{u}}
+    (ha : CauchyEquivalent a a') (hb : CauchyEquivalent b b') :
+    CauchyEquivalent (a.mul b) (a'.mul b') :=
+  cauchyEquivalent_mul_congr ha hb
+
+example (a b : RationalCauchySequence.{u}) :
+    (CauchyQuotient.ofSequence a).mul (CauchyQuotient.ofSequence b) =
+      CauchyQuotient.ofSequence (a.mul b) :=
+  CauchyQuotient.mul_ofSequence a b
+
+/-- info: 'TratadoAnalisis.Cauchy.seqMul_mem_cauchySequences' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms seqMul_mem_cauchySequences
+
+/-- info: 'TratadoAnalisis.Cauchy.RationalCauchySequence.mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RationalCauchySequence.mul
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyEquivalent_mul_congr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyEquivalent_mul_congr
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mul
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul_ofSequence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mul_ofSequence
