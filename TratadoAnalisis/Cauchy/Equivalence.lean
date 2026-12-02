@@ -121,4 +121,94 @@ theorem cauchyEquivalent_equivalence : Equivalence CauchyEquivalent.{u} where
   symm := cauchyEquivalent_symm
   trans := cauchyEquivalent_trans
 
+/-! ## Suma puntual y compatibilidad con la equivalencia -/
+
+open Naturals.Recursion
+
+private theorem withinDistance_translate_rel {x y z xz yz e : ZFSet.{u}}
+    (hx : x ∈ rationalsTA) (hy : y ∈ rationalsTA) (hz : z ∈ rationalsTA)
+    (hxz : RatAdd x z xz) (hyz : RatAdd y z yz)
+    (h : WithinDistance x y e) : WithinDistance xz yz e := by
+  obtain ⟨r, hr, hre⟩ := h
+  obtain ⟨s, hs, _⟩ := distance_exists_unique
+    (funcFoundational_value_mem ratAddGraph_isFunc hxz)
+    (funcFoundational_value_mem ratAddGraph_isFunc hyz)
+  have eq := distance_translate hx hy hz hxz hyz hr hs
+  exact ⟨s, hs, eq.symm ▸ hre⟩
+
+private theorem withinDistance_add_pair {x y x' y' s t d e : ZFSet.{u}}
+    (hx : x ∈ rationalsTA) (hy : y ∈ rationalsTA)
+    (hx' : x' ∈ rationalsTA) (hy' : y' ∈ rationalsTA)
+    (hs : RatAdd x y s) (ht : RatAdd x' y' t)
+    (hd : d ∈ rationalsTA) (hdouble : RatAdd d d e)
+    (hxx' : WithinDistance x x' d) (hyy' : WithinDistance y y' d) :
+    WithinDistance s t e := by
+  obtain ⟨m, hm, hmid⟩ := ratAdd_exists hx' hy
+  have hsm := withinDistance_translate_rel hx hx' hy hs hmid hxx'
+  have hmt := withinDistance_translate_rel hy hy' hx'
+    (ratAdd_comm_rel hx' hy hmid) (ratAdd_comm_rel hx' hy' ht) hyy'
+  exact withinDistance_triangle
+    (funcFoundational_value_mem ratAddGraph_isFunc hs) hm
+    (funcFoundational_value_mem ratAddGraph_isFunc ht) hd hdouble hsm hmt
+
+private theorem seqAdd_value_parts {a b n s : ZFSet.{u}}
+    (ha : a ∈ rationalSequences) (hb : b ∈ rationalSequences) (hn : n ∈ omegaTA)
+    (hs : SequenceValue (seqAdd a b) n s) :
+    ∃ x y : ZFSet.{u}, (x ∈ rationalsTA ∧ SequenceValue a n x) ∧
+      (y ∈ rationalsTA ∧ SequenceValue b n y) ∧ RatAdd x y s := by
+  obtain ⟨x, ⟨hxQ, hx⟩, _⟩ := sequenceValue_exists_unique ha hn
+  obtain ⟨y, ⟨hyQ, hy⟩, _⟩ := sequenceValue_exists_unique hb hn
+  have hsQ := sequenceValue_mem (seqAdd_mem ha hb) hs
+  exact ⟨x, y, ⟨hxQ, hx⟩, ⟨hyQ, hy⟩, (seqAdd_value_iff ha hb hn hx hy hsQ).mp hs⟩
+
+/-- La suma puntual de dos sucesiones racionales de Cauchy es de Cauchy. -/
+theorem seqAdd_mem_cauchySequences {a b : ZFSet.{u}}
+    (ha : a ∈ cauchySequences) (hb : b ∈ cauchySequences) :
+    seqAdd a b ∈ cauchySequences := by
+  have hca := TA_DEF_00111_mem_cauchySequences_iff.mp ha
+  have hcb := TA_DEF_00111_mem_cauchySequences_iff.mp hb
+  apply TA_DEF_00111_mem_cauchySequences_iff.mpr
+  refine ⟨seqAdd_mem hca.1 hcb.1, ?_⟩
+  intro e he hepos
+  obtain ⟨d, hd, hdpos, hdouble⟩ := positive_half he hepos
+  obtain ⟨M, hM, haTail⟩ := hca.2 d hd hdpos
+  obtain ⟨N, hN, hbTail⟩ := hcb.2 d hd hdpos
+  obtain ⟨K, hK, hMK, hNK⟩ := common_upper_index hM hN
+  refine ⟨K, hK, ?_⟩
+  intro m n hm hn hKm hKn s t hs ht
+  obtain ⟨x, y, ⟨hxQ, hx⟩, ⟨hyQ, hy⟩, hsumS⟩ := seqAdd_value_parts hca.1 hcb.1 hm hs
+  obtain ⟨x', y', ⟨hx'Q, hx'⟩, ⟨hy'Q, hy'⟩, hsumT⟩ := seqAdd_value_parts hca.1 hcb.1 hn ht
+  have hxx' := haTail m n hm hn
+    (tail_index_trans hMK hKm) (tail_index_trans hMK hKn) x x' hx hx'
+  have hyy' := hbTail m n hm hn
+    (tail_index_trans hNK hKm) (tail_index_trans hNK hKn) y y' hy hy'
+  exact withinDistance_add_pair hxQ hyQ hx'Q hy'Q hsumS hsumT hd hdouble hxx' hyy'
+
+/-- Suma puntual en el subtipo de sucesiones de Cauchy. -/
+def RationalCauchySequence.add (a b : RationalCauchySequence.{u}) :
+    RationalCauchySequence.{u} :=
+  ⟨seqAdd a.val b.val, seqAdd_mem_cauchySequences a.property b.property⟩
+
+/-- La suma puntual respeta la equivalencia simultáneamente en ambos sumandos. -/
+theorem cauchyEquivalent_add_congr {a a' b b' : RationalCauchySequence.{u}}
+    (haa' : CauchyEquivalent a a') (hbb' : CauchyEquivalent b b') :
+    CauchyEquivalent (a.add b) (a'.add b') := by
+  apply (cauchyEquivalent_iff_close (a.add b) (a'.add b')).mpr
+  have ha := cauchySequences_subset a.property
+  have hb := cauchySequences_subset b.property
+  have ha' := cauchySequences_subset a'.property
+  have hb' := cauchySequences_subset b'.property
+  intro e he hepos
+  obtain ⟨d, hd, hdpos, hdouble⟩ := positive_half he hepos
+  obtain ⟨M, hM, haTail⟩ := (cauchyEquivalent_iff_close a a').mp haa' d hd hdpos
+  obtain ⟨N, hN, hbTail⟩ := (cauchyEquivalent_iff_close b b').mp hbb' d hd hdpos
+  obtain ⟨K, hK, hMK, hNK⟩ := common_upper_index hM hN
+  refine ⟨K, hK, ?_⟩
+  intro n hn hKn s t hs ht
+  obtain ⟨x, y, ⟨hxQ, hx⟩, ⟨hyQ, hy⟩, hsumS⟩ := seqAdd_value_parts ha hb hn hs
+  obtain ⟨x', y', ⟨hx'Q, hx'⟩, ⟨hy'Q, hy'⟩, hsumT⟩ := seqAdd_value_parts ha' hb' hn ht
+  exact withinDistance_add_pair hxQ hyQ hx'Q hy'Q hsumS hsumT hd hdouble
+    (haTail n hn (tail_index_trans hMK hKn) x x' hx hx')
+    (hbTail n hn (tail_index_trans hNK hKn) y y' hy hy')
+
 end TratadoAnalisis.Cauchy
