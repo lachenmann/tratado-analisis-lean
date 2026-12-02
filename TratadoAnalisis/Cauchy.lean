@@ -1,4 +1,4 @@
 import TratadoAnalisis.Cauchy.SequentialIncompleteness
-import TratadoAnalisis.Cauchy.Quotient
+import TratadoAnalisis.Cauchy.Ring
 
 /-! Interfaz pública para las sucesiones racionales de Cauchy. -/
