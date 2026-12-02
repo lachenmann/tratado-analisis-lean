@@ -119,5 +119,40 @@ theorem add_ofSequence (a b : RationalCauchySequence.{u}) :
     (ofSequence a).add (ofSequence b) = ofSequence (a.add b) :=
   Subtype.ext (addValue_ofSequence a b)
 
+private def mulOutputs (x y : CauchyQuotient.{u}) : ZFSet.{u} :=
+  ZFSet.sep (fun z => ∃ a b : RationalCauchySequence.{u},
+    ofSequence a = x ∧ ofSequence b = y ∧ z = (ofSequence (a.mul b)).val)
+    cauchyQuotientTA
+
+private theorem mulOutputs_eq_singleton (a b : RationalCauchySequence.{u}) :
+    mulOutputs (ofSequence a) (ofSequence b) = {(ofSequence (a.mul b)).val} := by
+  apply ZFSet.ext
+  intro z
+  constructor
+  · intro hz
+    obtain ⟨_, a', b', ha', hb', rfl⟩ := ZFSet.mem_sep.mp hz
+    have h := cauchyEquivalent_mul_congr (ofSequence_eq_iff.mp ha') (ofSequence_eq_iff.mp hb')
+    exact ZFSet.mem_singleton.mpr (congrArg Subtype.val (ofSequence_eq_iff.mpr h))
+  · intro hz
+    obtain rfl := ZFSet.mem_singleton.mp hz
+    exact ZFSet.mem_sep.mpr ⟨(ofSequence (a.mul b)).property, a, b, rfl, rfl, rfl⟩
+
+private theorem mulValue_ofSequence (a b : RationalCauchySequence.{u}) :
+    (mulOutputs (ofSequence a) (ofSequence b)).sUnion = (ofSequence (a.mul b)).val := by
+  rw [mulOutputs_eq_singleton, ZFSet.sUnion_singleton]
+
+/-- Producto inducido en las clases de Cauchy (§9.5.4). -/
+def mul (x y : CauchyQuotient.{u}) : CauchyQuotient.{u} :=
+  ⟨(mulOutputs x y).sUnion, by
+    obtain ⟨a, rfl⟩ := ofSequence_surjective x
+    obtain ⟨b, rfl⟩ := ofSequence_surjective y
+    rw [mulValue_ofSequence]
+    exact (ofSequence (a.mul b)).property⟩
+
+/-- Multiplicar dos clases da la clase del producto puntual de sus representantes. -/
+theorem mul_ofSequence (a b : RationalCauchySequence.{u}) :
+    (ofSequence a).mul (ofSequence b) = ofSequence (a.mul b) :=
+  Subtype.ext (mulValue_ofSequence a b)
+
 end CauchyQuotient
 end TratadoAnalisis.Cauchy
