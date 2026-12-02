@@ -16,6 +16,11 @@ open RationalSequences SequenceOperations RationalDistance RationalConvergence C
 /-- Elementos del conjunto conjuntista de sucesiones racionales de Cauchy. -/
 abbrev RationalCauchySequence := {q : ZFSet.{u} // q ∈ cauchySequences}
 
+/-- La sucesión constante de valor racional, como elemento de `cauchySequences`. -/
+def RationalCauchySequence.constant (c : ZFSet.{u}) (hc : c ∈ rationalsTA) :
+    RationalCauchySequence.{u} :=
+  ⟨constantSequence c, TA_PRO_00114_constant_mem_cauchySequences hc⟩
+
 /-- La diferencia puntual converge al cero racional del tratado. -/
 def CauchyEquivalent (a b : RationalCauchySequence.{u}) : Prop :=
   RationalConverges (seqSub a.val b.val) ratZero
@@ -404,5 +409,64 @@ theorem cauchyEquivalent_mul_congr {a a' b b' : RationalCauchySequence.{u}}
     hprod hprod'
     (haTail n hn (tail_index_trans hMK hKn) x x' hx hx')
     (hbTail n hn (tail_index_trans hNK hKn) y y' hy hy')
+
+/-! ## Opuesto puntual y compatibilidad con la equivalencia -/
+
+private theorem withinDistance_neg_pair {x y nx ny e : ZFSet.{u}}
+    (hnx : RatNeg x nx) (hny : RatNeg y ny)
+    (hclose : WithinDistance x y e) : WithinDistance nx ny e := by
+  obtain ⟨r, ⟨d, hd, habs⟩, hre⟩ := hclose
+  have hx := (mem_ratNegGraph.mp hnx).1
+  have hy := (mem_ratNegGraph.mp hny).1
+  have hnxQ := funcFoundational_value_mem ratNegGraph_isFunc hnx
+  have hnyQ := funcFoundational_value_mem ratNegGraph_isFunc hny
+  obtain ⟨nd, hndQ, hnd⟩ := ratNeg_exists (ratSub_value_mem hd)
+  obtain ⟨s, _, hs⟩ := ratAdd_exists hndQ hnyQ
+  have eq := RatNeg_unique hx (ratNeg_add hnd hny (ratSub_add_cancel hx hy hd) hs) hnx
+  have hsub : RatSub nx ny nd := (ratSub_iff_add hnxQ hnyQ hndQ).mpr (eq ▸ hs)
+  obtain ⟨t, ht, _⟩ := ratAbs_exists_unique hndQ
+  exact ⟨t, ⟨nd, hsub, ht⟩, (ratAbs_neg hnd habs ht).symm ▸ hre⟩
+
+private theorem seqNeg_value_part {a n nx : ZFSet.{u}}
+    (ha : a ∈ rationalSequences) (hn : n ∈ omegaTA)
+    (hnx : SequenceValue (seqNeg a) n nx) :
+    ∃ x : ZFSet.{u}, SequenceValue a n x ∧ RatNeg x nx := by
+  obtain ⟨x, ⟨_, hx⟩, _⟩ := sequenceValue_exists_unique ha hn
+  exact ⟨x, hx, (seqNeg_value_iff ha hn hx (sequenceValue_mem (seqNeg_mem ha) hnx)).mp hnx⟩
+
+/-- El opuesto puntual de una sucesión racional de Cauchy es de Cauchy (§9.6.3). -/
+theorem seqNeg_mem_cauchySequences {a : ZFSet.{u}} (ha : a ∈ cauchySequences) :
+    seqNeg a ∈ cauchySequences := by
+  have hca := TA_DEF_00111_mem_cauchySequences_iff.mp ha
+  apply TA_DEF_00111_mem_cauchySequences_iff.mpr
+  refine ⟨seqNeg_mem hca.1, ?_⟩
+  intro e he hepos
+  obtain ⟨N, hN, htail⟩ := hca.2 e he hepos
+  refine ⟨N, hN, ?_⟩
+  intro m n hm hn hNm hNn nx ny hnx hny
+  obtain ⟨x, hx, hnegX⟩ := seqNeg_value_part hca.1 hm hnx
+  obtain ⟨y, hy, hnegY⟩ := seqNeg_value_part hca.1 hn hny
+  exact withinDistance_neg_pair hnegX hnegY (htail m n hm hn hNm hNn x y hx hy)
+
+/-- Opuesto puntual en el subtipo de sucesiones de Cauchy. -/
+def RationalCauchySequence.neg (a : RationalCauchySequence.{u}) : RationalCauchySequence.{u} :=
+  ⟨seqNeg a.val, seqNeg_mem_cauchySequences a.property⟩
+
+/-- El opuesto puntual respeta la equivalencia de Cauchy (§9.6.3). -/
+theorem cauchyEquivalent_neg_congr {a b : RationalCauchySequence.{u}}
+    (hab : CauchyEquivalent a b) : CauchyEquivalent a.neg b.neg := by
+  apply (cauchyEquivalent_iff_close a.neg b.neg).mpr
+  intro e he hepos
+  obtain ⟨N, hN, htail⟩ := (cauchyEquivalent_iff_close a b).mp hab e he hepos
+  refine ⟨N, hN, ?_⟩
+  intro n hn hNn nx ny hnx hny
+  obtain ⟨x, hx, hnegX⟩ := seqNeg_value_part (cauchySequences_subset a.property) hn hnx
+  obtain ⟨y, hy, hnegY⟩ := seqNeg_value_part (cauchySequences_subset b.property) hn hny
+  exact withinDistance_neg_pair hnegX hnegY (htail n hn hNn x y hx hy)
+
+/-- Diferencia puntual en el subtipo de sucesiones de Cauchy. -/
+def RationalCauchySequence.sub (a b : RationalCauchySequence.{u}) :
+    RationalCauchySequence.{u} :=
+  a.add b.neg
 
 end TratadoAnalisis.Cauchy

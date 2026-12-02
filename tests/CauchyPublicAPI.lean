@@ -179,3 +179,151 @@ example (a b : RationalCauchySequence.{u}) :
 /-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul_ofSequence' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CauchyQuotient.mul_ofSequence
+
+/-! Cero, unidad, opuesto, sustracción y leyes de anillo desde el import público. -/
+
+open TratadoAnalisis.Rationals.Multiplicative
+
+example : (CauchyQuotient.zero : CauchyQuotient.{u}) =
+    CauchyQuotient.ofSequence (RationalCauchySequence.constant ratZero ratZero_mem_rationalsTA) :=
+  rfl
+
+example : (CauchyQuotient.one : CauchyQuotient.{u}) =
+    CauchyQuotient.ofSequence (RationalCauchySequence.constant ratOne ratOne_mem_rationalsTA) :=
+  rfl
+
+example {a : ZFSet.{u}} (ha : a ∈ cauchySequences) : seqNeg a ∈ cauchySequences :=
+  seqNeg_mem_cauchySequences ha
+
+example {a b : RationalCauchySequence.{u}} (h : CauchyEquivalent a b) :
+    CauchyEquivalent a.neg b.neg :=
+  cauchyEquivalent_neg_congr h
+
+example (a b : RationalCauchySequence.{u}) : (a.sub b).val = seqSub a.val b.val := rfl
+
+example (a : RationalCauchySequence.{u}) :
+    (CauchyQuotient.ofSequence a).neg = CauchyQuotient.ofSequence a.neg :=
+  CauchyQuotient.neg_ofSequence a
+
+example (a b : RationalCauchySequence.{u}) :
+    (CauchyQuotient.ofSequence a).sub (CauchyQuotient.ofSequence b) =
+      CauchyQuotient.ofSequence (a.sub b) :=
+  CauchyQuotient.sub_ofSequence a b
+
+example : (CauchyQuotient.zero : CauchyQuotient.{u}) ≠ CauchyQuotient.one :=
+  CauchyQuotient.zero_ne_one
+
+example (x : CauchyQuotient.{u}) : x.mul CauchyQuotient.zero = CauchyQuotient.zero :=
+  CauchyQuotient.mul_zero x
+
+example (x y z : CauchyQuotient.{u}) :
+    x.mul (y.add z) = (x.mul y).add (x.mul z) :=
+  CauchyQuotient.commutative_ring_package.2.2.1 x y z
+
+/-- info: 'TratadoAnalisis.Cauchy.RationalCauchySequence.constant' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RationalCauchySequence.constant
+
+/-- info: 'TratadoAnalisis.Cauchy.seqNeg_mem_cauchySequences' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms seqNeg_mem_cauchySequences
+
+/-- info: 'TratadoAnalisis.Cauchy.RationalCauchySequence.neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RationalCauchySequence.neg
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyEquivalent_neg_congr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyEquivalent_neg_congr
+
+/-- info: 'TratadoAnalisis.Cauchy.RationalCauchySequence.sub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RationalCauchySequence.sub
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.zero
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.one
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.neg
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.neg_ofSequence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.neg_ofSequence
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.sub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.sub
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.sub_ofSequence' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.sub_ofSequence
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.zero_ne_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.zero_ne_one
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add_assoc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.add_assoc
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add_comm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.add_comm
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.add_zero
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.zero_add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.zero_add
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add_neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.add_neg
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.neg_add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.neg_add
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul_assoc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mul_assoc
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul_comm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mul_comm
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mul_one
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.one_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.one_mul
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mul_zero
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.zero_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.zero_mul
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul_add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mul_add
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.add_mul
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.commutative_ring_package' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.commutative_ring_package

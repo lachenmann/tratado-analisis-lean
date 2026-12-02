@@ -13,6 +13,7 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Cauchy.lean',
  'TratadoAnalisis/Cauchy/Equivalence.lean',
  'TratadoAnalisis/Cauchy/Quotient.lean',
+ 'TratadoAnalisis/Cauchy/Ring.lean',
  'tests/CauchyPublicAPI.lean',
 }
 def need(ok,msg):

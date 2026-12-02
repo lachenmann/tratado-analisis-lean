@@ -154,5 +154,74 @@ theorem mul_ofSequence (a b : RationalCauchySequence.{u}) :
     (ofSequence a).mul (ofSequence b) = ofSequence (a.mul b) :=
   Subtype.ext (mulValue_ofSequence a b)
 
+/-! ## Cero, unidad, opuesto y sustracción -/
+
+open SequenceOperations RationalConvergence
+open Rationals.Construction Rationals.Additive Rationals.Algebra Rationals.Signs
+open Rationals.Multiplicative
+
+/-- Clase de la sucesión constante de valor cero (§9.6.1). -/
+def zero : CauchyQuotient.{u} :=
+  ofSequence (RationalCauchySequence.constant ratZero ratZero_mem_rationalsTA)
+
+/-- Clase de la sucesión constante de valor uno (§9.6.1). -/
+def one : CauchyQuotient.{u} :=
+  ofSequence (RationalCauchySequence.constant ratOne ratOne_mem_rationalsTA)
+
+private def negOutputs (x : CauchyQuotient.{u}) : ZFSet.{u} :=
+  ZFSet.sep (fun z => ∃ a : RationalCauchySequence.{u},
+    ofSequence a = x ∧ z = (ofSequence a.neg).val) cauchyQuotientTA
+
+private theorem negOutputs_eq_singleton (a : RationalCauchySequence.{u}) :
+    negOutputs (ofSequence a) = {(ofSequence a.neg).val} := by
+  apply ZFSet.ext
+  intro z
+  constructor
+  · intro hz
+    obtain ⟨_, b, hb, rfl⟩ := ZFSet.mem_sep.mp hz
+    have h := cauchyEquivalent_neg_congr (ofSequence_eq_iff.mp hb)
+    exact ZFSet.mem_singleton.mpr (congrArg Subtype.val (ofSequence_eq_iff.mpr h))
+  · intro hz
+    obtain rfl := ZFSet.mem_singleton.mp hz
+    exact ZFSet.mem_sep.mpr ⟨(ofSequence a.neg).property, a, rfl, rfl⟩
+
+private theorem negValue_ofSequence (a : RationalCauchySequence.{u}) :
+    (negOutputs (ofSequence a)).sUnion = (ofSequence a.neg).val := by
+  rw [negOutputs_eq_singleton, ZFSet.sUnion_singleton]
+
+/-- Opuesto inducido en las clases de Cauchy (§9.6.4). -/
+def neg (x : CauchyQuotient.{u}) : CauchyQuotient.{u} :=
+  ⟨(negOutputs x).sUnion, by
+    obtain ⟨a, rfl⟩ := ofSequence_surjective x
+    rw [negValue_ofSequence]
+    exact (ofSequence a.neg).property⟩
+
+theorem neg_ofSequence (a : RationalCauchySequence.{u}) :
+    (ofSequence a).neg = ofSequence a.neg :=
+  Subtype.ext (negValue_ofSequence a)
+
+/-- La sustracción es la suma con el opuesto (§9.6.5). -/
+def sub (x y : CauchyQuotient.{u}) : CauchyQuotient.{u} :=
+  x.add y.neg
+
+theorem sub_ofSequence (a b : RationalCauchySequence.{u}) :
+    (ofSequence a).sub (ofSequence b) = ofSequence (a.sub b) := by
+  simp only [sub, neg_ofSequence, add_ofSequence, RationalCauchySequence.sub]
+
+/-- El cero y la unidad de Cauchy son distintos (§9.6.7). -/
+theorem zero_ne_one : (zero : CauchyQuotient.{u}) ≠ one := by
+  intro h
+  change ofSequence (RationalCauchySequence.constant ratZero ratZero_mem_rationalsTA) =
+    ofSequence (RationalCauchySequence.constant ratOne ratOne_mem_rationalsTA) at h
+  have hconv := ofSequence_eq_iff.mp h
+  change RationalConverges
+    (seqSub (constantSequence ratZero) (constantSequence ratOne)) ratZero at hconv
+  obtain ⟨r, hrQ, hr⟩ := ratSub_exists ratZero_mem_rationalsTA ratOne_mem_rationalsTA
+  rw [constant_sub ratZero_mem_rationalsTA ratOne_mem_rationalsTA hrQ hr] at hconv
+  have hr0 := TA_THM_00058_rational_limit_unique (TA_PRO_00112_constant_converges hrQ) hconv
+  have hadd := ratSub_add_cancel ratZero_mem_rationalsTA ratOne_mem_rationalsTA hr
+  rw [hr0] at hadd
+  exact TA_PRO_00059_ratZero_ne_one (ratAdd_zero_left ratOne_mem_rationalsTA hadd)
+
 end CauchyQuotient
 end TratadoAnalisis.Cauchy
