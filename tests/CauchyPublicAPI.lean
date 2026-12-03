@@ -633,3 +633,118 @@ example (em : ∀ p : Prop, p ∨ ¬p) (a b : RationalCauchySequence.{u}) :
 /-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ofSequence_lt_iff_eventualStrictMargin' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CauchyQuotient.ofSequence_lt_iff_eventualStrictMargin
+
+/-! Copia canónica de los racionales en el cociente de Cauchy. -/
+
+open TratadoAnalisis.Naturals.Recursion
+open TratadoAnalisis.Rationals.Field
+open TratadoAnalisis.Rationals.OrderDefinition
+open TratadoAnalisis.Rationals.Signs
+
+example (q : ZFSet.{u}) (hq : q ∈ rationalsTA) :
+    rationalEmbedding q hq =
+      CauchyQuotient.ofSequence (RationalCauchySequence.constant q hq) :=
+  rfl
+
+example :
+    IsFuncFoundational rationalsTA cauchyQuotientTA (rationalEmbeddingGraph : ZFSet.{u}) :=
+  rationalEmbeddingGraph_isFunc
+
+example (q : ZFSet.{u}) (hq : q ∈ rationalsTA) :
+    ZFSet.pair q (rationalEmbedding q hq).val ∈ rationalEmbeddingGraph :=
+  rationalEmbeddingGraph_value q hq
+
+example {q r : ZFSet.{u}} (hq : q ∈ rationalsTA) (hr : r ∈ rationalsTA) :
+    rationalEmbedding q hq = rationalEmbedding r hr ↔ q = r :=
+  rationalEmbedding_eq_iff hq hr
+
+example {q r s : ZFSet.{u}} (hq : q ∈ rationalsTA) (hr : r ∈ rationalsTA)
+    (hs : s ∈ rationalsTA) (h : RatAdd q r s) :
+    (rationalEmbedding q hq).add (rationalEmbedding r hr) = rationalEmbedding s hs :=
+  rationalEmbedding_add hq hr hs h
+
+example {q r s : ZFSet.{u}} (hq : q ∈ rationalsTA) (hr : r ∈ rationalsTA)
+    (hs : s ∈ rationalsTA) (h : RatSub q r s) :
+    (rationalEmbedding q hq).sub (rationalEmbedding r hr) = rationalEmbedding s hs :=
+  rationalEmbedding_sub hq hr hs h
+
+example (em : ∀ p : Prop, p ∨ ¬p) {q r : ZFSet.{u}} (hq : q ∈ ratNonzeroTA)
+    (hi : RatInv q r) :
+    (CauchyQuotient.inv em (CauchyQuotient.Nonzero.ofClass
+      (rationalEmbedding q (mem_ratNonzeroTA_iff.mp hq).1)
+      (rationalEmbedding_ne_zero (mem_ratNonzeroTA_iff.mp hq).1 (mem_ratNonzeroTA_iff.mp hq).2))).toClass =
+    rationalEmbedding r (mem_ratNonzeroTA_iff.mp (funcFoundational_value_mem ratInvGraph_isFunc hi)).1 :=
+  rationalEmbedding_inv em hq hi
+
+example (em : ∀ p : Prop, p ∨ ¬p) (q r : ZFSet.{u})
+    (hq : q ∈ rationalsTA) (hr : r ∈ rationalsTA) :
+    RatLT q r ↔ (rationalEmbedding q hq).lt (rationalEmbedding r hr) :=
+  rationalEmbedding_lt_iff em q r hq hr
+
+example (q r : ZFSet.{u}) (hq : q ∈ rationalsTA) (hr : r ∈ rationalsTA) :
+    RatLE q r ↔ (rationalEmbedding q hq).le (rationalEmbedding r hr) :=
+  rationalEmbedding_le_iff q r hq hr
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_eq_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_eq_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbeddingGraph' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbeddingGraph
+
+/-- info: 'TratadoAnalisis.Cauchy.mem_rationalEmbeddingGraph_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms mem_rationalEmbeddingGraph_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbeddingGraph_isFunc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbeddingGraph_isFunc
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbeddingGraph_value' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbeddingGraph_value
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_zero
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_one' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_one
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_add
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_mul
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_neg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_neg
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_sub' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_sub
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_ne_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_ne_zero
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_inv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_inv
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_lt_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_lt_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_le_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_le_iff
