@@ -941,3 +941,69 @@ example (em : ∀ p : Prop, p ∨ ¬p) {s t n e q : ZFSet.{u}}
 /-- info: 'TratadoAnalisis.Cauchy.rationalApproximationSequence_correct' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms rationalApproximationSequence_correct
+
+/-! Escala racional y diagonal de una sucesión de clases (§10.3). -/
+
+open TratadoAnalisis.Naturals.ArithmeticBridge
+open TratadoAnalisis.Rationals.NatEmbedding
+open TratadoAnalisis.Rationals.AbsoluteValue
+
+example (n : Nat) :
+    RatInv (natRational (natEncode (n + 1) : ZFSet.{u})) (rationalScale n) :=
+  rationalScale_inverse n
+
+example (n : Nat) :
+    SequenceValue rationalScaleSequence (natEncode n : ZFSet.{u}) (rationalScale n) :=
+  (rationalScaleSequence_value_iff n).mpr rfl
+
+example : RationalConverges (rationalScaleSequence : ZFSet.{u}) ratZero :=
+  rationalScaleSequence_converges_zero
+
+example {q a : ZFSet.{u}} (hq : q ∈ rationalsTA) (ha : a ∈ rationalsTA) (h : RatAbs q a) :
+    (rationalEmbedding q hq).IsAbsoluteValue (rationalEmbedding a ha) :=
+  rationalEmbedding_abs hq ha h
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s n e q : ZFSet.{u}} (hs : s ∈ cauchyRealSequences)
+    (hn : n ∈ omegaTA) {x : CauchyQuotient.{u}} (hx : CauchyRealSequenceValue s n x.val)
+    (hscale : SequenceValue rationalScaleSequence n e) (he : e ∈ rationalsTA) :
+    SequenceValue (diagC em s) n q ↔ q = (rationalApproximation em x he).val :=
+  diagC_value_iff em hs hn hx hscale he
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s n e q : ZFSet.{u}} (hs : s ∈ cauchyRealSequences)
+    (hn : n ∈ omegaTA) {x : CauchyQuotient.{u}} (hx : CauchyRealSequenceValue s n x.val)
+    (hscale : SequenceValue rationalScaleSequence n e) (hq : SequenceValue (diagC em s) n q) :
+    ∃ (he : e ∈ rationalsTA) (hq' : q ∈ rationalsTA),
+      RationalApproximationWithin x (rationalEmbedding e he) q hq' :=
+  diagC_approximation em hs hn hx hscale hq
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s : ZFSet.{u}} (hs : IsCauchyInQuotient s) :
+    diagC em s ∈ cauchySequences :=
+  diagC_mem_cauchySequences em hs
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s : ZFSet.{u}} (hs : IsCauchyInQuotient s) :
+    diagCClass em hs = CauchyQuotient.ofSequence ⟨diagC em s, diagC_mem_cauchySequences em hs⟩ :=
+  rfl
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalScale_inverse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalScale_inverse
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalScaleSequence_converges_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalScaleSequence_converges_zero
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_abs' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_abs
+
+/-- info: 'TratadoAnalisis.Cauchy.diagC_approximation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms diagC_approximation
+
+/-- info: 'TratadoAnalisis.Cauchy.diagC_mem_cauchySequences' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms diagC_mem_cauchySequences
+
+/-- info: 'TratadoAnalisis.Cauchy.diagCClass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms diagCClass
