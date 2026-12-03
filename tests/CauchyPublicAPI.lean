@@ -476,3 +476,160 @@ example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.{u}) (hx : x ≠ Cauc
 /-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.field_package' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CauchyQuotient.field_package
+
+/-! Comparación asintótica, signo eventual y orden en las clases de Cauchy. -/
+
+open TratadoAnalisis.Naturals.Foundational
+open TratadoAnalisis.Integers.Order
+open TratadoAnalisis.Cauchy.RationalSequences
+open TratadoAnalisis.Rationals.Algebra
+open TratadoAnalisis.Rationals.TotalOrder
+
+example (a b : RationalCauchySequence.{u}) :
+    AsymptoticLE a b ↔
+      ∀ e : ZFSet.{u}, e ∈ rationalsTA → RatLT ratZero e →
+        ∃ N : ZFSet.{u}, N ∈ omegaTA ∧
+          ∀ n : ZFSet.{u}, n ∈ omegaTA → NatLETA N n →
+            ∀ x y s : ZFSet.{u}, SequenceValue a.val n x → SequenceValue b.val n y →
+              RatAdd y e s → RatLT x s :=
+  Iff.rfl
+
+example (a b : RationalCauchySequence.{u}) :
+    AsymptoticLE a b ∧ AsymptoticLE b a ↔ CauchyEquivalent a b :=
+  asymptoticLE_antisymm_iff
+
+example {a a' b b' : RationalCauchySequence.{u}}
+    (ha : CauchyEquivalent a a') (hb : CauchyEquivalent b b') :
+    AsymptoticLE a b ↔ AsymptoticLE a' b' :=
+  asymptoticLE_congr ha hb
+
+example {q : ZFSet.{u}} (hq : RationalCauchy q) (hsep : EventuallySeparatedFromZero q) :
+    EventualPositiveMargin q ∨ EventualNegativeMargin q :=
+  eventual_sign_dichotomy hq hsep
+
+example (a b : RationalCauchySequence.{u}) :
+    (CauchyQuotient.ofSequence a).le (CauchyQuotient.ofSequence b) ↔ AsymptoticLE a b :=
+  CauchyQuotient.ofSequence_le_iff
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x y : CauchyQuotient.{u}) : x.le y ∨ y.le x :=
+  (CauchyQuotient.total_order_package.{u} em).2.2.2 x y
+
+example (em : ∀ p : Prop, p ∨ ¬p) (a b : RationalCauchySequence.{u}) :
+    (CauchyQuotient.ofSequence a).lt (CauchyQuotient.ofSequence b) ↔
+      ∃ d : ZFSet.{u}, d ∈ rationalsTA ∧ RatLT ratZero d ∧ ∃ N : ZFSet.{u},
+        N ∈ omegaTA ∧ ∀ n : ZFSet.{u}, n ∈ omegaTA → NatLETA N n →
+          ∀ x y s : ZFSet.{u}, SequenceValue a.val n x → SequenceValue b.val n y →
+            RatAdd x d s → RatLT s y :=
+  CauchyQuotient.ofSequence_lt_iff_eventualStrictMargin em
+
+/-- info: 'TratadoAnalisis.Cauchy.CloseAtSameIndex' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CloseAtSameIndex
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyEquivalent_iff_close' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyEquivalent_iff_close
+
+/-- info: 'TratadoAnalisis.Cauchy.withinDistance_neg_pair' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms withinDistance_neg_pair
+
+/-- info: 'TratadoAnalisis.Cauchy.AsymptoticLE' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms AsymptoticLE
+
+/-- info: 'TratadoAnalisis.Cauchy.asymptoticLE_refl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms asymptoticLE_refl
+
+/-- info: 'TratadoAnalisis.Cauchy.asymptoticLE_trans' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms asymptoticLE_trans
+
+/-- info: 'TratadoAnalisis.Cauchy.asymptoticLE_of_equivalent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms asymptoticLE_of_equivalent
+
+/-- info: 'TratadoAnalisis.Cauchy.asymptoticLE_antisymm_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms asymptoticLE_antisymm_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.asymptoticLE_congr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms asymptoticLE_congr
+
+/-- info: 'TratadoAnalisis.Cauchy.EventualPositiveMargin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EventualPositiveMargin
+
+/-- info: 'TratadoAnalisis.Cauchy.EventualNegativeMargin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EventualNegativeMargin
+
+/-- info: 'TratadoAnalisis.Cauchy.eventual_sign_dichotomy' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms eventual_sign_dichotomy
+
+/-- info: 'TratadoAnalisis.Cauchy.eventual_sign_margins_disjoint' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms eventual_sign_margins_disjoint
+
+/-- info: 'TratadoAnalisis.Cauchy.EventualStrictMargin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms EventualStrictMargin
+
+/-- info: 'TratadoAnalisis.Cauchy.margin_of_positive_difference' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms margin_of_positive_difference
+
+/-- info: 'TratadoAnalisis.Cauchy.margin_reverse_of_negative_difference' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms margin_reverse_of_negative_difference
+
+/-- info: 'TratadoAnalisis.Cauchy.eventualStrictMargin_or_reverse_of_not_equivalent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms eventualStrictMargin_or_reverse_of_not_equivalent
+
+/-- info: 'TratadoAnalisis.Cauchy.asymptoticLE_of_eventualStrictMargin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms asymptoticLE_of_eventualStrictMargin
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.le
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ofSequence_le_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.ofSequence_le_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.le_refl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.le_refl
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.le_antisymm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.le_antisymm
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.le_trans' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.le_trans
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.le_total' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.le_total
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.total_order_package' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.total_order_package
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.lt' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.lt
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ofSequence_lt_of_eventualStrictMargin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.ofSequence_lt_of_eventualStrictMargin
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ofSequence_lt_iff_eventualStrictMargin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.ofSequence_lt_iff_eventualStrictMargin
