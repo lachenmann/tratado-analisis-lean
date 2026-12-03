@@ -58,16 +58,15 @@ private theorem neg_abs_tail (z : RationalCauchySequence.{u})
   have es := ratAbs_neg hneg hr hs
   exact ⟨r, es ▸ hs, hrd⟩
 
-/-- Una clase admite un aproximante dentro de toda escala racional positiva (§10.2.7). -/
-theorem rational_approximation_exists (em : ∀ p : Prop, p ∨ ¬p)
-    (x : CauchyQuotient.{u}) (e : ZFSet.{u}) (he : e ∈ rationalsTA) (h0e : RatLT ratZero e) :
-    ∃ (q : ZFSet.{u}) (hq : q ∈ rationalsTA), RationalApproximationWithin x (rationalEmbedding e he) q hq := by
-  obtain ⟨a, rfl⟩ := CauchyQuotient.ofSequence_surjective x
-  have hca := TA_DEF_00111_mem_cauchySequences_iff.mp a.property
-  have ha := hca.1
-  obtain ⟨d, hd, h0d, hdouble⟩ := positive_half he h0e
-  obtain ⟨N, hN, htail⟩ := hca.2 d hd h0d
-  obtain ⟨q, ⟨hq, hqVal⟩, _⟩ := sequenceValue_exists_unique ha hN
+/-- Una cota racional uniforme para una cola da una cota estricta en el cociente. -/
+theorem rationalApproximationWithin_of_tail (em : ∀ p : Prop, p ∨ ¬p)
+    (a : RationalCauchySequence.{u}) {q d e N : ZFSet.{u}}
+    (hq : q ∈ rationalsTA) (hd : d ∈ rationalsTA) (he : e ∈ rationalsTA)
+    (h0d : RatLT ratZero d) (hdouble : RatAdd d d e) (hN : N ∈ omegaTA)
+    (htail : ∀ n : ZFSet.{u}, n ∈ omegaTA → NatLETA N n →
+      ∀ v : ZFSet.{u}, SequenceValue a.val n v → WithinDistance v q d) :
+    RationalApproximationWithin (CauchyQuotient.ofSequence a) (rationalEmbedding e he) q hq := by
+  have ha := cauchySequences_subset a.property
   let c := RationalCauchySequence.constant q hq
   let z := a.sub c
   have hzTail : ∀ n, n ∈ omegaTA → NatLETA N n → ∀ t, SequenceValue z.val n t →
@@ -77,7 +76,7 @@ theorem rational_approximation_exists (em : ∀ p : Prop, p ∨ ¬p)
     have hcVal := (constantSequence_value_iff hq hn).mpr rfl
     have htQ := sequenceValue_mem (seqSub_mem ha (constantSequence_mem hq)) ht
     have hsub := (seqSub_value_iff ha (constantSequence_mem hq) hn hv hcVal htQ).mp ht
-    have hclose := htail n N hn hN hNn (natLE_refl_local hN) v q hv hqVal
+    have hclose := htail n hn hNn v hv
     obtain ⟨w, r, hw, hr, hrd⟩ := withinDistance_iff_absolute.mp hclose
     have ew := RatSub_unique hvQ hq hw hsub
     subst w
@@ -90,7 +89,7 @@ theorem rational_approximation_exists (em : ∀ p : Prop, p ∨ ¬p)
     CauchyQuotient.sub_ofSequence a c
   obtain ⟨r, hr, _⟩ := CauchyQuotient.absoluteValue_exists_unique em
     ((CauchyQuotient.ofSequence a).sub (rationalEmbedding q hq))
-  refine ⟨q, hq, r, hr, ?_⟩
+  refine ⟨r, hr, ?_⟩
   have hAbsZ : (CauchyQuotient.ofSequence z).IsAbsoluteValue r := hdiff ▸ hr
   rcases hAbsZ.1 with er | er
   · exact er.symm ▸ hp
@@ -98,6 +97,19 @@ theorem rational_approximation_exists (em : ∀ p : Prop, p ∨ ¬p)
       rw [CauchyQuotient.neg_ofSequence]
       exact hn
     exact er.symm ▸ hneg
+
+/-- Una clase admite un aproximante dentro de toda escala racional positiva (§10.2.7). -/
+theorem rational_approximation_exists (em : ∀ p : Prop, p ∨ ¬p)
+    (x : CauchyQuotient.{u}) (e : ZFSet.{u}) (he : e ∈ rationalsTA) (h0e : RatLT ratZero e) :
+    ∃ (q : ZFSet.{u}) (hq : q ∈ rationalsTA), RationalApproximationWithin x (rationalEmbedding e he) q hq := by
+  obtain ⟨a, rfl⟩ := CauchyQuotient.ofSequence_surjective x
+  have hca := TA_DEF_00111_mem_cauchySequences_iff.mp a.property
+  have ha := hca.1
+  obtain ⟨d, hd, h0d, hdouble⟩ := positive_half he h0e
+  obtain ⟨N, hN, htail⟩ := hca.2 d hd h0d
+  obtain ⟨q, ⟨hq, hqVal⟩, _⟩ := sequenceValue_exists_unique ha hN
+  exact ⟨q, hq, rationalApproximationWithin_of_tail em a hq hd he h0d hdouble hN
+    (fun n hn hNn v hv => htail n N hn hN hNn (natLE_refl_local hN) v q hv hqVal)⟩
 
 /-- El racional en el índice k satisface la cota de aproximación. -/
 def RationalApproximationIndex (x e : CauchyQuotient.{u}) (k : Nat) : Prop :=
