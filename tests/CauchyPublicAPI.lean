@@ -786,3 +786,87 @@ example (em : ∀ p : Prop, p ∨ ¬p) (q r : ZFSet.{u})
 /-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_ordered_field' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms rationalEmbedding_ordered_field
+
+/-! Sucesiones en el cuerpo de Cauchy y criterio racional (§10.1). -/
+
+example {s : ZFSet.{u}} :
+    s ∈ cauchyRealSequences ↔
+      TratadoAnalisis.Foundations.FunctionTriple.IsFunctionTriple omegaTA cauchyQuotientTA s :=
+  mem_cauchyRealSequences_iff
+
+example {s n : ZFSet.{u}} (hs : s ∈ cauchyRealSequences) (hn : n ∈ omegaTA) :
+    ∃! x : ZFSet.{u}, x ∈ cauchyQuotientTA ∧ CauchyRealSequenceValue s n x :=
+  cauchyRealSequenceValue_exists_unique hs hn
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.{u}) :
+    ∃! a : CauchyQuotient.{u}, x.IsAbsoluteValue a :=
+  CauchyQuotient.absoluteValue_exists_unique em x
+
+example {s : ZFSet.{u}} (hs : IsCauchyInQuotient s)
+    (e : CauchyQuotient.{u}) (he : CauchyQuotient.zero.lt e) :
+    ∃ N : ZFSet.{u}, N ∈ omegaTA ∧
+      ∀ m n : ZFSet.{u}, m ∈ omegaTA → n ∈ omegaTA → NatLETA N m → NatLETA N n →
+        ∀ x y : CauchyQuotient.{u},
+          CauchyRealSequenceValue s m x.val → CauchyRealSequenceValue s n y.val →
+          ∃ a : CauchyQuotient.{u}, (x.sub y).IsAbsoluteValue a ∧ a.lt e :=
+  hs.2 e he
+
+example (em : ∀ p : Prop, p ∨ ¬p) (e : CauchyQuotient.{u}) (he : CauchyQuotient.zero.lt e) :
+    ∃ (q : ZFSet.{u}) (hq : q ∈ rationalsTA), RatLT ratZero q ∧
+      CauchyQuotient.zero.lt (rationalEmbedding q hq) ∧ (rationalEmbedding q hq).lt e :=
+  rational_positive_scale_below em e he
+
+example (em : ∀ p : Prop, p ∨ ¬p) (s : ZFSet.{u}) :
+    IsCauchyInQuotient s ↔
+      s ∈ cauchyRealSequences ∧
+      ∀ (q : ZFSet.{u}) (hq : q ∈ rationalsTA), RatLT ratZero q →
+        ∃ N : ZFSet.{u}, N ∈ omegaTA ∧ CauchyRealTailWithin s N (rationalEmbedding q hq) :=
+  isCauchyInQuotient_iff_rational em
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyRealSequences' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyRealSequences
+
+/-- info: 'TratadoAnalisis.Cauchy.mem_cauchyRealSequences_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms mem_cauchyRealSequences_iff
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyRealSequenceValue' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyRealSequenceValue
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyRealSequenceValue_mem' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyRealSequenceValue_mem
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyRealSequenceValue_exists_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyRealSequenceValue_exists_unique
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchyRealSequenceValue_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchyRealSequenceValue_unique
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.IsAbsoluteValue' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.IsAbsoluteValue
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.absoluteValue_exists_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.absoluteValue_exists_unique
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyRealTailWithin' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyRealTailWithin
+
+/-- info: 'TratadoAnalisis.Cauchy.IsCauchyInQuotient' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms IsCauchyInQuotient
+
+/-- info: 'TratadoAnalisis.Cauchy.rational_positive_scale_below' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rational_positive_scale_below
+
+/-- info: 'TratadoAnalisis.Cauchy.isCauchyInQuotient_iff_rational' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms isCauchyInQuotient_iff_rational
