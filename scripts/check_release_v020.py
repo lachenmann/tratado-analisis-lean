@@ -19,6 +19,8 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Cauchy/RationalEmbedding.lean',
  'TratadoAnalisis/Cauchy/OrderedField.lean',
  'TratadoAnalisis/Cauchy/InternalCauchy.lean',
+ 'TratadoAnalisis/Cauchy/RationalEnumeration.lean',
+ 'TratadoAnalisis/Cauchy/RationalApproximants.lean',
  'tests/CauchyPublicAPI.lean',
 }
 def need(ok,msg):
