@@ -42,13 +42,14 @@ private theorem withinDistance_sub_zero_iff {x y t e : ZFSet.{u}}
     exact ⟨r, ⟨t, hzero, habs⟩, hre⟩
 
 /-- Los valores de las dos sucesiones se acercan en un mismo índice. -/
-private def CloseAtSameIndex (a b : ZFSet.{u}) : Prop :=
+def CloseAtSameIndex (a b : ZFSet.{u}) : Prop :=
   ∀ e : ZFSet.{u}, e ∈ rationalsTA → RatLT ratZero e →
     ∃ N : ZFSet.{u}, N ∈ omegaTA ∧
       ∀ n : ZFSet.{u}, n ∈ omegaTA → NatLETA N n →
         ∀ x y : ZFSet.{u}, SequenceValue a n x → SequenceValue b n y → WithinDistance x y e
 
-private theorem cauchyEquivalent_iff_close (a b : RationalCauchySequence.{u}) :
+/-- La diferencia converge a cero si y solo si los valores se acercan en el mismo índice. -/
+theorem cauchyEquivalent_iff_close (a b : RationalCauchySequence.{u}) :
     CauchyEquivalent a b ↔ CloseAtSameIndex a.val b.val := by
   have ha := cauchySequences_subset a.property
   have hb := cauchySequences_subset b.property
@@ -414,7 +415,8 @@ theorem cauchyEquivalent_mul_congr {a a' b b' : RationalCauchySequence.{u}}
 
 /-! ## Opuesto puntual y compatibilidad con la equivalencia -/
 
-private theorem withinDistance_neg_pair {x y nx ny e : ZFSet.{u}}
+/-- Tomar ambos opuestos conserva la cota de distancia. -/
+theorem withinDistance_neg_pair {x y nx ny e : ZFSet.{u}}
     (hnx : RatNeg x nx) (hny : RatNeg y ny)
     (hclose : WithinDistance x y e) : WithinDistance nx ny e := by
   obtain ⟨r, ⟨d, hd, habs⟩, hre⟩ := hclose
