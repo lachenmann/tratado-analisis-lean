@@ -748,3 +748,41 @@ example (q r : ZFSet.{u}) (hq : q ∈ rationalsTA) (hr : r ∈ rationalsTA) :
 /-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_le_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms rationalEmbedding_le_iff
+
+/-! Cuerpo ordenado de Cauchy e incrustación de los racionales (§9.10). -/
+
+example {x y z : CauchyQuotient.{u}} (hxy : x.le y) : (x.add z).le (y.add z) :=
+  CauchyQuotient.add_le_add_right hxy z
+
+example {x y : CauchyQuotient.{u}} (hx : CauchyQuotient.zero.le x)
+    (hy : CauchyQuotient.zero.le y) : CauchyQuotient.zero.le (x.mul y) :=
+  CauchyQuotient.mul_nonneg hx hy
+
+example (em : ∀ p : Prop, p ∨ ¬p) : CauchyQuotient.OrderedFieldLaws.{u} :=
+  CauchyQuotient.ordered_field_package em
+
+example (em : ∀ p : Prop, p ∨ ¬p) (q r : ZFSet.{u})
+    (hq : q ∈ rationalsTA) (hr : r ∈ rationalsTA) :
+    RatLE q r ↔ (rationalEmbedding q hq).le (rationalEmbedding r hr) := by
+  obtain ⟨_, _, _, _, _, _, _, _, horder⟩ := rationalEmbedding_ordered_field.{u} em
+  exact horder q r hq hr
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.add_le_add_right' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.add_le_add_right
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.mul_nonneg' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.mul_nonneg
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.OrderedFieldLaws' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.OrderedFieldLaws
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.ordered_field_package' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.ordered_field_package
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_ordered_field' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_ordered_field
