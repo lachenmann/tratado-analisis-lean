@@ -870,3 +870,74 @@ example (em : ∀ p : Prop, p ∨ ¬p) (s : ZFSet.{u}) :
 /-- info: 'TratadoAnalisis.Cauchy.isCauchyInQuotient_iff_rational' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms isCauchyInQuotient_iff_rational
+
+/-! Enumeración y aproximantes racionales canónicos (§10.2). -/
+
+open TratadoAnalisis.Foundations.FunctionTriple
+
+example (a b : Nat) : pairCode a b = (a + b) * (a + b) + a := rfl
+
+example (a b : Nat) : pairDecode (pairCode a b) = (a, b) :=
+  pairDecode_pairCode a b
+
+example : pairDecode 3 = (0, 0) := by decide
+
+example {q : ZFSet.{u}} (hq : q ∈ rationalsTA) :
+    ∃ N : ZFSet.{u}, N ∈ omegaTA ∧ SequenceValue rationalEnumerationSequence N q :=
+  rationalEnumerationSequence_surjective hq
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.{u}) {e : ZFSet.{u}}
+    (he : e ∈ rationalsTA) (hpos : RatLT ratZero e) :
+    ∃ q : ZFSet.{u}, ∃ hq : q ∈ rationalsTA,
+      RationalApproximationWithin x (rationalEmbedding e he) q hq :=
+  rational_approximation_exists em x e he hpos
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.{u}) {e : ZFSet.{u}}
+    (he : e ∈ rationalsTA) (hpos : RatLT ratZero e) :
+    ∃ k : Nat, IsLeastApproximationIndex x (rationalEmbedding e he) k ∧
+      rationalApproximation em x he = ⟨rationalEnumeration k, rationalEnumeration_mem k⟩ :=
+  rationalApproximation_at_least_index em x he hpos
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.{u}) {e : ZFSet.{u}}
+    (he : e ∈ rationalsTA) (h : RatLE e ratZero) :
+    (rationalApproximation em x he).val = ratZero :=
+  rationalApproximation_of_nonpositive em x he h
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.{u}) {e : ZFSet.{u}}
+    (he : e ∈ rationalsTA) :
+    ZFSet.pair (ZFSet.pair x.val e) (rationalApproximation em x he).val ∈
+      rationalApproximationGraph em :=
+  (mem_rationalApproximationGraph_iff em x he).mpr rfl
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s t n e q : ZFSet.{u}}
+    (hs : s ∈ cauchyRealSequences) (ht : t ∈ rationalSequences)
+    (hn : n ∈ omegaTA) {x : CauchyQuotient.{u}} (hx : CauchyRealSequenceValue s n x.val)
+    (hv : SequenceValue t n e) (hepos : RatLT ratZero e)
+    (hq : SequenceValue (rationalApproximationSequence em s t) n q) :
+    ∃ (he : e ∈ rationalsTA) (hq' : q ∈ rationalsTA),
+      RationalApproximationWithin x (rationalEmbedding e he) q hq' :=
+  rationalApproximationSequence_correct em hs ht hn hx hv hepos hq
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEnumeration_surjective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEnumeration_surjective
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEnumerationSequence_surjective' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEnumerationSequence_surjective
+
+/-- info: 'TratadoAnalisis.Cauchy.rational_approximation_exists' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rational_approximation_exists
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalApproximation_at_least_index' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalApproximation_at_least_index
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalApproximationGraph_isFunc' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalApproximationGraph_isFunc
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalApproximationSequence_correct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalApproximationSequence_correct
