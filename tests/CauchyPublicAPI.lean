@@ -1007,3 +1007,68 @@ example (em : ∀ p : Prop, p ∨ ¬p) {s : ZFSet.{u}} (hs : IsCauchyInQuotient 
 /-- info: 'TratadoAnalisis.Cauchy.diagCClass' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms diagCClass
+
+/-! Convergencia y completitud secuencial del cuerpo de Cauchy (§10.4). -/
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s : ZFSet.{u}} {L : CauchyQuotient.{u}} :
+    ConvergesInQuotient s L ↔ s ∈ cauchyRealSequences ∧
+      ∀ (r : ZFSet.{u}) (hr : r ∈ rationalsTA), RatLT ratZero r →
+        ∃ N : ZFSet.{u}, N ∈ omegaTA ∧ ConvergesWithin s N L (rationalEmbedding r hr) :=
+  convergesInQuotient_iff_rational em
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s : ZFSet.{u}} {L M : CauchyQuotient.{u}}
+    (hL : ConvergesInQuotient s L) (hM : ConvergesInQuotient s M) : L = M :=
+  convergesInQuotient_unique em hL hM
+
+example {q n r : ZFSet.{u}} (hn : n ∈ omegaTA) (hr : r ∈ rationalsTA)
+    (hv : SequenceValue q n r) :
+    CauchyRealSequenceValue (embeddedRationalSequence q) n (rationalEmbedding r hr).val :=
+  (embeddedRationalSequence_value_iff hn).mpr ⟨r, hr, hv, rfl⟩
+
+example (em : ∀ p : Prop, p ∨ ¬p) (q : RationalCauchySequence.{u}) :
+    ConvergesInQuotient (embeddedRationalSequence q.val) (CauchyQuotient.ofSequence q) :=
+  embeddedRationalSequence_converges em q
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s : ZFSet.{u}} (hs : IsCauchyInQuotient s) :
+    ConvergesInQuotient s (diagCClass em hs) :=
+  converges_to_diagCClass em hs
+
+example (em : ∀ p : Prop, p ∨ ¬p) {s : ZFSet.{u}} (hs : IsCauchyInQuotient s)
+    {L : CauchyQuotient.{u}} (hL : ConvergesInQuotient s L) :
+    L = diagCClass em hs :=
+  diagCClass_unique em hs hL
+
+example (em : ∀ p : Prop, p ∨ ¬p) : CauchySequentialComplete.{u} :=
+  cauchy_sequentially_complete em
+
+/-- info: 'TratadoAnalisis.Cauchy.withinClassDistance_triangle' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms withinClassDistance_triangle
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalApproximationWithin_of_tail' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalApproximationWithin_of_tail
+
+/-- info: 'TratadoAnalisis.Cauchy.convergesInQuotient_iff_rational' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms convergesInQuotient_iff_rational
+
+/-- info: 'TratadoAnalisis.Cauchy.convergesInQuotient_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms convergesInQuotient_unique
+
+/-- info: 'TratadoAnalisis.Cauchy.embeddedRationalSequence_converges' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms embeddedRationalSequence_converges
+
+/-- info: 'TratadoAnalisis.Cauchy.converges_to_diagCClass' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms converges_to_diagCClass
+
+/-- info: 'TratadoAnalisis.Cauchy.diagCClass_unique' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms diagCClass_unique
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchy_sequentially_complete' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchy_sequentially_complete

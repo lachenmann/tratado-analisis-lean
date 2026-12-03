@@ -47,7 +47,8 @@ private theorem abs_unique {x a b : CauchyQuotient.{u}}
     · exact ha.2.2
   exact CauchyQuotient.le_antisymm hab hba
 
-private def WithinClassDistance (x y e : CauchyQuotient.{u}) : Prop :=
+/-- La diferencia en valor absoluto es estrictamente menor que la tolerancia. -/
+def WithinClassDistance (x y e : CauchyQuotient.{u}) : Prop :=
   ∃ a, (x.sub y).IsAbsoluteValue a ∧ a.lt e
 
 theorem withinDistance_of_embedding_abs_sub_lt (em : ∀ p : Prop, p ∨ ¬p)
@@ -124,12 +125,12 @@ private theorem within_iff_window (em : ∀ p : Prop, p ∨ ¬p) {x y e : Cauchy
     · exact h.symm ▸ hd
     · exact h.symm ▸ hnd
 
-private theorem within_symm (em : ∀ p : Prop, p ∨ ¬p) {x y e : CauchyQuotient.{u}}
+theorem withinClassDistance_symm (em : ∀ p : Prop, p ∨ ¬p) {x y e : CauchyQuotient.{u}}
     (h : WithinClassDistance x y e) : WithinClassDistance y x e := by
   have hw := (within_iff_window em).mp h
   exact (within_iff_window em).mpr ⟨hw.2, hw.1⟩
 
-private theorem within_triangle (em : ∀ p : Prop, p ∨ ¬p)
+theorem withinClassDistance_triangle (em : ∀ p : Prop, p ∨ ¬p)
     {x y z a b : CauchyQuotient.{u}} (hxy : WithinClassDistance x y a) (hyz : WithinClassDistance y z b) :
     WithinClassDistance x z (a.add b) := by
   have h1 := (within_iff_window em).mp hxy
@@ -142,6 +143,12 @@ private theorem within_triangle (em : ∀ p : Prop, p ∨ ¬p)
   · have h := lt_trans h2.2 (add_lt_add_right h1.2 b)
     rwa [CauchyQuotient.add_assoc] at h
 
+/-- La cercanía se conserva al ampliar estrictamente la tolerancia. -/
+theorem withinClassDistance_mono {x y e d : CauchyQuotient.{u}}
+    (h : WithinClassDistance x y e) (hed : e.lt d) : WithinClassDistance x y d := by
+  obtain ⟨a, ha, halt⟩ := h
+  exact ⟨a, ha, lt_trans halt hed⟩
+
 private theorem diagonal_three_segments (em : ∀ p : Prop, p ∨ ¬p)
     {x y : CauchyQuotient.{u}} {p q d dd e : ZFSet.{u}}
     (hp : p ∈ rationalsTA) (hq : q ∈ rationalsTA)
@@ -151,9 +158,9 @@ private theorem diagonal_three_segments (em : ∀ p : Prop, p ∨ ¬p)
     (hOsc : ∃ a : CauchyQuotient.{u}, (x.sub y).IsAbsoluteValue a ∧ a.lt (rationalEmbedding d hd))
     (hApproxY : RationalApproximationWithin y (rationalEmbedding d hd) q hq) :
     WithinDistance p q e := by
-  have hpx := within_symm em hApproxX
-  have hpy := within_triangle em hpx hOsc
-  have hpq := within_triangle em hpy hApproxY
+  have hpx := withinClassDistance_symm em hApproxX
+  have hpy := withinClassDistance_triangle em hpx hOsc
+  have hpq := withinClassDistance_triangle em hpy hApproxY
   rw [rationalEmbedding_add hd hd hdd hsumDD, rationalEmbedding_add hdd hd he hsumE] at hpq
   exact withinDistance_of_embedding_abs_sub_lt em hp hq he hpq
 

@@ -23,6 +23,8 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Cauchy/RationalApproximants.lean',
  'TratadoAnalisis/Cauchy/RationalScale.lean',
  'TratadoAnalisis/Cauchy/Diagonal.lean',
+ 'TratadoAnalisis/Cauchy/Convergence.lean',
+ 'TratadoAnalisis/Cauchy/SequentialCompleteness.lean',
  'tests/CauchyPublicAPI.lean',
 }
 def need(ok,msg):
