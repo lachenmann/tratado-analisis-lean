@@ -31,9 +31,12 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Cauchy/SupremumBoundary.lean',
  'TratadoAnalisis/Cauchy/BisectionCompletion.lean',
  'tests/CauchySupremumAudit.lean',
+ 'TratadoAnalisis/Cauchy/OrderedCompletion.lean',
+ 'TratadoAnalisis/Cauchy/Density.lean',
+ 'tests/CauchyCompletionAudit.lean',
  'tests/CauchyPublicAPI.lean',
 }
-CURRENT_STRICT=sorted(POST_C08_SOURCES-{'tests/CauchySupremumAudit.lean'})
+CURRENT_STRICT=sorted(POST_C08_SOURCES-{'tests/CauchySupremumAudit.lean','tests/CauchyCompletionAudit.lean'})
 
 def need(ok,msg):
  if not ok:raise RuntimeError(msg)
@@ -65,18 +68,21 @@ def static():
   need(n!='TratadoAnalisis' and not n.startswith(('TratadoAnalisis.Dedekind','TratadoAnalisis.Abstract','TratadoAnalisis.Bridges','TratadoAnalisis.Chapter7_0010')),'Forbidden import: '+n);seen.add(n)
   pending.extend(x for x in re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/(n.replace('.','/')+'.lean')).read_text(encoding='utf-8-sig')) if x.startswith('TratadoAnalisis'))
  need(len(seen)==52 and seen==set((C/'IMPORTS-LOCALES.txt').read_text().splitlines()),'Import closure mismatch');print('PASS: 185/185 sources; 159/159 historical; 52 independent modules',flush=True)
- pending=['TratadoAnalisis.Cauchy.BisectionCompletion'];current=set()
- while pending:
-  n=pending.pop()
-  if n in current:continue
-  need(n!='TratadoAnalisis' and not n.startswith(('TratadoAnalisis.Dedekind','TratadoAnalisis.Abstract','TratadoAnalisis.Bridges','TratadoAnalisis.Chapter7_0010')),'Forbidden C09 import: '+n);current.add(n)
-  pending.extend(x for x in re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/(n.replace('.','/')+'.lean')).read_text(encoding='utf-8-sig')) if x.startswith('TratadoAnalisis'))
- print(f'PASS C09 independent local import closure: {len(current)} modules',flush=True)
+ for label,root in [('C09','TratadoAnalisis.Cauchy.BisectionCompletion'),('C10','TratadoAnalisis.Cauchy.Density')]:
+  pending=[root];current=set()
+  while pending:
+   n=pending.pop()
+   if n in current:continue
+   need(n!='TratadoAnalisis' and not n.startswith(('TratadoAnalisis.Dedekind','TratadoAnalisis.Abstract','TratadoAnalisis.Bridges','TratadoAnalisis.Chapter7_0010')),'Forbidden '+label+' import: '+n);current.add(n)
+   pending.extend(x for x in re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/(n.replace('.','/')+'.lean')).read_text(encoding='utf-8-sig')) if x.startswith('TratadoAnalisis'))
+  print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
+
 def audit(logdir):
  merged={}
  for k,probe,ref,n in GROUPS:
   b=baseline(ROOT/ref);g=logs(logdir/(k+'.log'));need(len(b)==n and g==b and not set(g)&set(merged),'Audit mismatch: '+k);merged.update(g);print(f'PASS {k}: {n} exact fingerprints',flush=True)
  current=logs(logdir/'C09.log');need(len(current)>=70 and all(set(a)<= {'propext','Quot.sound'} for a in current.values()),'New C09 axiom audit mismatch');print(f'PASS C09: {len(current)} declarations, including generated/private helpers; zero Choice/sorryAx',flush=True)
+ completion=logs(logdir/'C10.log');need(len(completion)>=7 and all(set(a)<= {'propext','Quot.sound'} for a in completion.values()),'New C10 axiom audit mismatch');print(f'PASS C10: {len(completion)} declarations, including generated/private helpers; zero Choice/sorryAx/own axioms',flush=True)
  need(len(merged)==1230 and merged==baseline(C/'AXIOMAS.txt'),'Aggregate mismatch');need(Counter(merged.values())==Counter({('Quot.sound','propext'):1150,('Classical.choice','Quot.sound','propext'):65,('Quot.sound',):6,('propext',):4,():5}),'Axiom distribution mismatch');print('PASS-RELEASE-CANDIDATE-v0.2.0: 1230/1230; 65 historical Choice; zero new Choice; zero sorryAx',flush=True)
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
@@ -89,6 +95,7 @@ def main():
   need(not subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT).strip(),'Regenerated release logs require a clean tracked worktree')
   t=a.regenerate_logs;t.mkdir(parents=True,exist_ok=True)
   (t/'SOURCE_SHA.txt').write_text(subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip()+'\n',encoding='utf-8')
+  print('Kernel audit: C10',flush=True);run(['-DwarningAsError=true','tests/CauchyCompletionAudit.lean'],t/'C10.log')
   print('Kernel audit: C09',flush=True);run(['-DwarningAsError=true','tests/CauchySupremumAudit.lean'],t/'C09.log')
   for n in STRICT+CURRENT_STRICT:print('Strict: '+n,flush=True);run(['-DwarningAsError=true',n],t/(Path(n).stem+'-strict.log'))
   for k,probe,ref,n in GROUPS:print('Kernel audit: '+k,flush=True);run([probe],t/(k+'.log'))
@@ -97,6 +104,7 @@ def main():
   need(not subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT).strip(),'Tracked worktree changed during release verification');return
  with tempfile.TemporaryDirectory(prefix='ta-c08-ci-') as td:
   t=Path(td)
+  print('Kernel audit: C10',flush=True);run(['-DwarningAsError=true','tests/CauchyCompletionAudit.lean'],t/'C10.log')
   print('Kernel audit: C09',flush=True);run(['-DwarningAsError=true','tests/CauchySupremumAudit.lean'],t/'C09.log')
   for n in STRICT+CURRENT_STRICT:print('Strict: '+n,flush=True);run(['-DwarningAsError=true',n],t/(Path(n).stem+'-strict.log'))
   for k,probe,ref,n in GROUPS:print('Kernel audit: '+k,flush=True);run([probe],t/(k+'.log'))

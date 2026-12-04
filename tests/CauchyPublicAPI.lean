@@ -1118,3 +1118,35 @@ example (em : ∀ p : Prop, p ∨ ¬p) : CauchyQuotient.CompleteOrderedFieldLaws
 /-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.complete_ordered_field_package' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms CauchyQuotient.complete_ordered_field_package
+
+/-! Completación ordenada y densidad de la copia racional (§10.6). -/
+
+example (em : ∀ p : Prop, p ∨ ¬p) : RationalEmbeddingLaws.{u} :=
+  rationalEmbedding_laws em
+
+example (em : ∀ p : Prop, p ∨ ¬p) : IsCauchyOrderedCompletion.{u} :=
+  cauchy_ordered_completion em
+
+example : IsCauchyOrderedCompletion.{u} ↔
+    CauchyQuotient.CompleteOrderedFieldLaws.{u} ∧ RationalEmbeddingLaws.{u} := Iff.rfl
+
+example (em : ∀ p : Prop, p ∨ ¬p) {x y : CauchyQuotient.{u}} (hxy : x.lt y) :
+    ∃ (q : ZFSet.{u}) (hq : q ∈ rationalsTA),
+      x.lt (rationalEmbedding q hq) ∧ (rationalEmbedding q hq).lt y :=
+  rationalEmbedding_dense em hxy
+
+example (em : ∀ p : Prop, p ∨ ¬p) : CauchySequentialComplete.{u} ∧
+    IsCauchyOrderedCompletion.{u} ∧ RationalEmbeddingDense.{u} :=
+  cauchy_chapter10_package em
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchy_ordered_completion' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchy_ordered_completion
+
+/-- info: 'TratadoAnalisis.Cauchy.rationalEmbedding_dense' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms rationalEmbedding_dense
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchy_chapter10_package' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchy_chapter10_package
