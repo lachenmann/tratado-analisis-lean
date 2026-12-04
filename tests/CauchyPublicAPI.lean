@@ -1072,3 +1072,49 @@ example (em : ∀ p : Prop, p ∨ ¬p) : CauchySequentialComplete.{u} :=
 /-- info: 'TratadoAnalisis.Cauchy.cauchy_sequentially_complete' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms cauchy_sequentially_complete
+
+/-! Arquimedianidad, bisección y supremos conjuntistas (§10.5). -/
+
+example (n : Nat) :
+    rationalEmbedding (natRational (natEncode n : ZFSet.{u}))
+      (natRational_mem (natEncode_mem_omegaTA n)) = CauchyQuotient.natNumeral n :=
+  rationalEmbedding_natNumeral n
+
+example (em : ∀ p : Prop, p ∨ ¬p) (x : CauchyQuotient.{u}) :
+    ∃ n : Nat, x.lt (CauchyQuotient.natNumeral n) := cauchy_archimedean em x
+
+example (em : ∀ p : Prop, p ∨ ¬p) (A : ZFSet.{u}) (a b : CauchyQuotient.{u})
+    (ha : a.val ∈ A) (hb : IsUpperBound A b) (n : Nat) :
+    ¬ IsUpperBound A (supremumLower em A a b n) ∧
+      IsUpperBound A (supremumUpper em A a b n) ∧
+      supremumLower em A a b n ≤ supremumUpper em A a b n :=
+  supremumBisect_invariants em a b ha hb n
+
+example (em : ∀ p : Prop, p ∨ ¬p) (A : ZFSet.{u}) (a b : CauchyQuotient.{u})
+    (ha : a.val ∈ A) (hb : IsUpperBound A b) (n : Nat) :
+    supremumUpper em A a b n - supremumLower em A a b n = (b-(a-1))*half^n :=
+  supremumBisect_width em a b ha hb n
+
+example (em : ∀ p : Prop, p ∨ ¬p) (A : ZFSet.{u}) (a b : CauchyQuotient.{u})
+    (ha : a.val ∈ A) (hb : IsUpperBound A b) :
+    ∃ L : CauchyQuotient.{u}, ConvergesInQuotient (supremumLowerSequence em A a b) L ∧
+      ConvergesInQuotient (supremumUpperSequence em A a b) L :=
+  supremumBisect_common_boundary em a b ha hb
+
+example (em : ∀ p : Prop, p ∨ ¬p) : CauchySupremumProperty.{u} :=
+  cauchy_supremum_property em
+
+example (em : ∀ p : Prop, p ∨ ¬p) : CauchyQuotient.CompleteOrderedFieldLaws.{u} :=
+  CauchyQuotient.complete_ordered_field_package em
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchy_archimedean' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchy_archimedean
+
+/-- info: 'TratadoAnalisis.Cauchy.cauchy_supremum_property' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms cauchy_supremum_property
+
+/-- info: 'TratadoAnalisis.Cauchy.CauchyQuotient.complete_ordered_field_package' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CauchyQuotient.complete_ordered_field_package

@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## Desarrollo — §10.5 del cuerpo de Cauchy
+
+- Preservación de numerales y arquimedianidad a partir de escalas racionales e inversos.
+- Bisección de un subconjunto no vacío acotado, con tercero excluido explícito, grafos de los extremos e invariantes de cota y encajamiento.
+- Frontera común mediante §10.4, propiedad del supremo y paquete de cuerpo ordenado completo. §10.6 queda pendiente.
+- Auditoría de todas las declaraciones nuevas y regeneración de los registros del verificador completo desde el SHA comprobado; certificados históricos intactos.
+
 ## v0.2.0 — Sucesiones racionales y aproximación (2026-11-24, Chile)
 
 - TA-LEAN-0011: núcleo conjuntista de §§8.1–8.7; 27 resultados numerados, una entrada de notación y TA-PRO-00014.
