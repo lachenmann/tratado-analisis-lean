@@ -6,18 +6,22 @@
 
 Este proyecto formaliza resultados del *Tratado moderno de Análisis* en Lean 4. Su objetivo es reconstruir las estructuras numéricas desde fundamentos conjuntistas, con trazabilidad entre los resultados del manuscrito y sus declaraciones formales, en lugar de limitarse a invocar los tipos numéricos estándar de Mathlib.
 
-## Desarrollo — completitud del cuerpo de Cauchy (§10.5)
+## Desarrollo — completación ordenada de los racionales (capítulo 10)
 
 La API `import TratadoAnalisis.Cauchy` exporta la preservación de numerales naturales, la arquimedianidad y la propiedad del supremo del cociente conjuntista. `CauchyQuotient.complete_ordered_field_package` reúne las leyes de cuerpo ordenado y la completitud por supremos. La bisección empieza en `(a − 1, u)`, prueba sus invariantes y la reducción geométrica de las anchuras, y obtiene una frontera común mediante `cauchy_sequentially_complete` de §10.4. El tercero excluido es una hipótesis explícita; no hay selección reiterada de elementos del subconjunto.
 
-La construcción usa las operaciones y clases de Cauchy existentes. La auditoría `tests/CauchySupremumAudit.lean` consulta con `#print axioms` todas las declaraciones de los cinco módulos nuevos, incluidas instancias y auxiliares generados, y solo admite `propext` y `Quot.sound`. El verificador completo conserva los certificados históricos y permite regenerar registros asociados a la revisión actual:
+La sección §10.6 reúne el cuerpo ordenado completo y las leyes de la incrustación existente en `IsCauchyOrderedCompletion`, probado por `cauchy_ordered_completion`: las dos obligaciones de la Definición 4.8.2. `rationalEmbedding_dense` demuestra que entre dos clases estrictamente ordenadas hay un racional incrustado. La prueba usa el punto medio, una escala racional menor que la semianchura y un aproximante racional del punto medio. `cauchy_chapter10_package` reúne completitud secuencial, completación ordenada y densidad como conclusiones.
+
+La definición relacional histórica está en `Chapter7_0010/Completion0010.lean` y la densidad general de §4.8.3 en `Abstract/PrimeDensityClosure0009.lean`. Ambas cadenas importan `Dedekind.FieldPredicates`, que llega a la construcción de Dedekind. Los módulos nuevos conservan la independencia mediante la formulación tipada de esas dos obligaciones y la prueba interna de densidad. El cociente y la incrustación son los ya construidos.
+
+La construcción usa las operaciones y clases de Cauchy existentes. La auditoría `tests/CauchySupremumAudit.lean` consulta con `#print axioms` todas las declaraciones de los cinco módulos nuevos, incluidas instancias y auxiliares generados, y solo admite `propext` y `Quot.sound`. `tests/CauchyCompletionAudit.lean` aplica el mismo control exhaustivo a los dos módulos de §10.6. El verificador completo conserva los certificados históricos y permite regenerar registros asociados a la revisión actual:
 
 ```sh
 lake build
 python3 scripts/check_release_v020.py --regenerate-logs .verification/release
 ```
 
-El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. §10.6 queda para el siguiente hito; la release histórica v0.2.0 conserva el alcance descrito a continuación.
+El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. El alcance de esta rama cierra el capítulo 10. Para validar la cadena completa contra `main` falta su integración revisada y la ejecución de CI, build y release sobre el SHA resultante de `main`. Los PR siguen apilados y el workflow conserva sus filtros actuales: push a `main` o PR dirigido a `main`. La release histórica v0.2.0 conserva el alcance descrito a continuación.
 
 ## Sucesiones racionales y aproximación — v0.2.0
 

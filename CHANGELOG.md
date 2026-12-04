@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## Desarrollo — §10.6 y cierre del capítulo 10
+
+- Completación ordenada de los racionales: codominio completo y leyes de la incrustación existente, con tercero excluido explícito.
+- Densidad interna mediante punto medio, escala racional y aproximación racional, con la densidad como conclusión.
+- Paquete público del capítulo 10 y auditoría exhaustiva de los dos módulos nuevos, conservando la independencia de Dedekind.
+- La validación de la cadena integrada en `main` y su CI queda sujeta a revisión e integración; no se alteran el workflow ni las bases de los PR anteriores.
+
 ## Desarrollo — §10.5 del cuerpo de Cauchy
 
 - Preservación de numerales y arquimedianidad a partir de escalas racionales e inversos.
