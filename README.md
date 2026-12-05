@@ -6,6 +6,23 @@
 
 Este proyecto formaliza resultados del *Tratado moderno de Análisis* en Lean 4. Su objetivo es reconstruir las estructuras numéricas desde fundamentos conjuntistas, con trazabilidad entre los resultados del manuscrito y sus declaraciones formales, en lugar de limitarse a invocar los tipos numéricos estándar de Mathlib.
 
+## Desarrollo — completación ordenada de los racionales (capítulo 10)
+
+La API `import TratadoAnalisis.Cauchy` exporta la preservación de numerales naturales, la arquimedianidad y la propiedad del supremo del cociente conjuntista. `CauchyQuotient.complete_ordered_field_package` reúne las leyes de cuerpo ordenado y la completitud por supremos. La bisección empieza en `(a − 1, u)`, prueba sus invariantes y la reducción geométrica de las anchuras, y obtiene una frontera común mediante `cauchy_sequentially_complete` de §10.4. El tercero excluido es una hipótesis explícita; no hay selección reiterada de elementos del subconjunto.
+
+La sección §10.6 reúne el cuerpo ordenado completo y las leyes de la incrustación existente en `IsCauchyOrderedCompletion`, probado por `cauchy_ordered_completion`: las dos obligaciones de la Definición 4.8.2. `rationalEmbedding_dense` demuestra que entre dos clases estrictamente ordenadas hay un racional incrustado. La prueba usa el punto medio, una escala racional menor que la semianchura y un aproximante racional del punto medio. `cauchy_chapter10_package` reúne completitud secuencial, completación ordenada y densidad como conclusiones.
+
+La definición relacional histórica está en `Chapter7_0010/Completion0010.lean` y la densidad general de §4.8.3 en `Abstract/PrimeDensityClosure0009.lean`. Ambas cadenas importan `Dedekind.FieldPredicates`, que llega a la construcción de Dedekind. Los módulos nuevos conservan la independencia mediante la formulación tipada de esas dos obligaciones y la prueba interna de densidad. El cociente y la incrustación son los ya construidos.
+
+La construcción usa las operaciones y clases de Cauchy existentes. La auditoría `tests/CauchySupremumAudit.lean` consulta con `#print axioms` todas las declaraciones de los cinco módulos nuevos, incluidas instancias y auxiliares generados, y solo admite `propext` y `Quot.sound`. `tests/CauchyCompletionAudit.lean` aplica el mismo control exhaustivo a los dos módulos de §10.6. El verificador completo conserva los certificados históricos y permite regenerar registros asociados a la revisión actual:
+
+```sh
+lake build
+python3 scripts/check_release_v020.py --regenerate-logs .verification/release
+```
+
+El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. El alcance de esta rama cierra el capítulo 10. Para validar la cadena completa contra `main` falta su integración revisada y la ejecución de CI, build y release sobre el SHA resultante de `main`. Los PR siguen apilados y el workflow conserva sus filtros actuales: push a `main` o PR dirigido a `main`. La release histórica v0.2.0 conserva el alcance descrito a continuación.
+
 ## Sucesiones racionales y aproximación — v0.2.0
 
 Corte TA-LEAN-0011 C08/R03, cerrado y publicado en [v0.2.0](https://github.com/lachenmann/tratado-analisis-lean/releases/tag/v0.2.0): 185 archivos fuente/configuración y 1230 consultas axiomáticas (278 adicionales). 27 resultados numerados del capítulo 8, la entrada de notación TA-NOT-00019 y el prerrequisito TA-PRO-00014 (29 nodos editoriales en total). Certificación local: 920 trabajos y 156 relecturas; cero nuevas dependencias de Choice y cero sorryAx. Verificación externa: [CI del PR #3, n.º 18](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45501985381) y [CI de main, n.º 19](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), ambas PASS (920 trabajos, 185/185 fuentes/configuraciones, 1230/1230 huellas exactas y 8 comprobaciones estrictas). Commit de la release: `ada56f69a0b375b484193aaa912c93548067994e`. No se afirma la construcción del cuerpo de Cauchy ni la certificación algorítmica global.
