@@ -98,3 +98,20 @@ equivalentes. La [auditoría](../tests/IntegerTrichotomyAudit.lean) comprueba
 las tres salidas y su correspondencia con el orden estricto entero que usa
 el capítulo de racionales. La ejecución requiere pares de códigos como
 entrada, no un procedimiento para extraerlos de un `ZFSet`.
+
+## Desarrollo posterior al corte v0.2.0 — tricotomía de los racionales
+
+| ID | Prueba humana | Módulo | Declaraciones principales |
+|---|---|---|---|
+| TA-PRO-00172 (§3.7.6) | TA-PRF-00349 | [`TratadoAnalisis.Rationals.ExecutableTrichotomy`](../TratadoAnalisis/Rationals/ExecutableTrichotomy.lean) | `compareRatCodes`, `TA_PRO_00172_compare_codes_spec`, `compareRatCodes_congr`, `compareRatCodes_respects_ratRel`, `TA_PRO_00172_rat_trichotomy` |
+
+`compareRatCodes` toma dos fracciones con numerador y denominador
+codificados por pares de naturales. El denominador no puede representar
+cero. Cuando es negativo, se cambian ambos signos y se verifica que la
+clase se conserva. Luego se comparan los productos cruzados con
+`compareIntCodes`. Las tres salidas corresponden exactamente al orden
+conjuntista, y son invariantes bajo sustitución por fracciones equivalentes.
+La [auditoría](../tests/RationalTrichotomyAudit.lean) incluye una sustitución
+simultánea por fracciones de distinta escala y con denominadores de signo
+opuesto. No se define una extracción ejecutable de códigos de un racional
+conjuntista.

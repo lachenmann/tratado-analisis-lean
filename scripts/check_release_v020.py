@@ -41,6 +41,8 @@ POST_C08_SOURCES={
  'tests/IndexedRecursionAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
  'tests/IntegerTrichotomyAudit.lean',
+ 'TratadoAnalisis/Rationals/ExecutableTrichotomy.lean',
+ 'tests/RationalTrichotomyAudit.lean',
  'TratadoAnalisis/Abstract/ReverseTriangle.lean',
  'tests/ReverseTriangleAudit.lean',
  'TratadoAnalisis/Abstract/CompletenessFourWays.lean',
@@ -113,6 +115,16 @@ def audit(logdir):
  need(set(int_trichotomy)==decls and int_trichotomy[prefix+'compareIntCodes']==()
   and all(set(a)<= {'propext','Quot.sound'} for a in int_trichotomy.values()),'TA-COR-00006 axiom audit mismatch')
  print('PASS TA-COR-00006: executable integer comparison and representative invariance; zero Choice/sorryAx/own axioms',flush=True)
+ rat_trichotomy=logs(logdir/'RationalTrichotomyAudit-strict.log')
+ prefix='TratadoAnalisis.Rationals.ExecutableTrichotomy.'
+ executable={prefix+n for n in ('FractionCodes','mulIntCodes','normalizeDenominator','compareRatCodes')}
+ decls=executable | {prefix+n for n in ('ratPairOfCodes','ratClassOfCodes','RatComparisonHolds',
+  'ratClassOfCodes_mem','ratClassOfCodes_eq_iff_products','normalizeDenominator_pos',
+  'normalizeDenominator_class','TA_PRO_00172_compare_codes_spec','compareRatCodes_congr',
+  'compareRatCodes_respects_ratRel','exists_fractionCodes_of_mem','TA_PRO_00172_rat_trichotomy')}
+ need(set(rat_trichotomy)==decls and all(not rat_trichotomy[n] for n in executable)
+  and all(set(a)<= {'propext','Quot.sound'} for a in rat_trichotomy.values()),'TA-PRO-00172 axiom audit mismatch')
+ print('PASS TA-PRO-00172: executable rational comparison and representative invariance; zero Choice/sorryAx/own axioms',flush=True)
  four_ways=logs(logdir/'CompletenessFourWaysAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.Equivalences.'+n for n in ('HasInfimumProperty','HasInfimumPropertyPositive','supremum_from_infimum_positive','infimum_from_supremum_positive','TA_COR_00014_four_completeness_formulations_positive','TA_COR_00014_four_completeness_formulations')}
  need(set(four_ways)==decls and all(set(a)<= {'propext','Quot.sound'} for a in four_ways.values()),'TA-COR-00014 axiom audit mismatch')
