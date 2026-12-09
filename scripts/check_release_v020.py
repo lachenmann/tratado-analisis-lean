@@ -42,6 +42,8 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Foundations/FunctionComposition.lean',
  'TratadoAnalisis/Foundations/UnaryQuotient.lean',
  'tests/UnaryQuotientAudit.lean',
+ 'TratadoAnalisis/Foundations/FunctionInverse.lean',
+ 'tests/FunctionInverseAudit.lean',
  'TratadoAnalisis/Naturals/IndexedRecursion.lean',
  'tests/IndexedRecursionAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
@@ -155,6 +157,13 @@ def audit(logdir):
   'unaryQuotientLift_isFunction','quotient_factor_iff_values','TA_THM_00005_unary_quotient'))
  need(set(unary_quotient)==decls and all(set(a)<= {'propext','Quot.sound'} for a in unary_quotient.values()),'TA-THM-00005 axiom audit mismatch')
  print('PASS TA-THM-00005: triple composition, surjective projection and unique unary descent; zero Choice/sorryAx/own axioms',flush=True)
+ function_inverse=logs(logdir/'FunctionInverseAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.FunctionInverse.'+n for n in (
+  'InjectiveTriple','BijectiveTriple','IsTwoSidedInverse','inverseTriple','inverseTriple_isFunction',
+  'inverseTriple_value_iff','inverseTriple_graph_iff','inverseTriple_isTwoSided',
+  'bijectiveTriple_of_inverse','twoSidedInverse_unique','TA_THM_00004_bijective_iff_existsUnique_inverse')}
+ need(set(function_inverse)==decls and all(set(a)<= {'propext','Quot.sound'} for a in function_inverse.values()),'TA-THM-00004 axiom audit mismatch')
+ print('PASS TA-THM-00004: bijection iff unique two-sided inverse of triples; zero Choice/sorryAx/own axioms',flush=True)
  need(len(merged)==1230 and merged==baseline(C/'AXIOMAS.txt'),'Aggregate mismatch');need(Counter(merged.values())==Counter({('Quot.sound','propext'):1150,('Classical.choice','Quot.sound','propext'):65,('Quot.sound',):6,('propext',):4,():5}),'Axiom distribution mismatch');print('PASS-RELEASE-CANDIDATE-v0.2.0: 1230/1230; 65 historical Choice; zero new Choice; zero sorryAx',flush=True)
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
