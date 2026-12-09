@@ -41,6 +41,8 @@ POST_C08_SOURCES={
  'tests/IndexedRecursionAudit.lean',
  'TratadoAnalisis/Abstract/ReverseTriangle.lean',
  'tests/ReverseTriangleAudit.lean',
+ 'TratadoAnalisis/Abstract/CompletenessFourWays.lean',
+ 'tests/CompletenessFourWaysAudit.lean',
 }
 CURRENT_STRICT=sorted(POST_C08_SOURCES-{'tests/CauchySupremumAudit.lean','tests/CauchyCompletionAudit.lean'})
 
@@ -101,6 +103,10 @@ def audit(logdir):
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
  print('PASS TA-COR-00010: complete statement; zero Choice/sorryAx/own axioms',flush=True)
+ four_ways=logs(logdir/'CompletenessFourWaysAudit-strict.log')
+ decls={'TratadoAnalisis.AbstractCompleteness.Equivalences.'+n for n in ('HasInfimumProperty','HasInfimumPropertyPositive','supremum_from_infimum_positive','infimum_from_supremum_positive','TA_COR_00014_four_completeness_formulations_positive','TA_COR_00014_four_completeness_formulations')}
+ need(set(four_ways)==decls and all(set(a)<= {'propext','Quot.sound'} for a in four_ways.values()),'TA-COR-00014 axiom audit mismatch')
+ print('PASS TA-COR-00014: positive and editorial equivalences; zero Choice/sorryAx/own axioms',flush=True)
  need(len(merged)==1230 and merged==baseline(C/'AXIOMAS.txt'),'Aggregate mismatch');need(Counter(merged.values())==Counter({('Quot.sound','propext'):1150,('Classical.choice','Quot.sound','propext'):65,('Quot.sound',):6,('propext',):4,():5}),'Axiom distribution mismatch');print('PASS-RELEASE-CANDIDATE-v0.2.0: 1230/1230; 65 historical Choice; zero new Choice; zero sorryAx',flush=True)
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
