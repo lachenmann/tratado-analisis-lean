@@ -35,6 +35,8 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Cauchy/Density.lean',
  'tests/CauchyCompletionAudit.lean',
  'tests/CauchyPublicAPI.lean',
+ 'TratadoAnalisis/Foundations/UniqueRuleFunction.lean',
+ 'tests/UniqueRuleFunctionAudit.lean',
 }
 CURRENT_STRICT=sorted(POST_C08_SOURCES-{'tests/CauchySupremumAudit.lean','tests/CauchyCompletionAudit.lean'})
 
@@ -83,6 +85,10 @@ def audit(logdir):
   b=baseline(ROOT/ref);g=logs(logdir/(k+'.log'));need(len(b)==n and g==b and not set(g)&set(merged),'Audit mismatch: '+k);merged.update(g);print(f'PASS {k}: {n} exact fingerprints',flush=True)
  current=logs(logdir/'C09.log');need(len(current)>=70 and all(set(a)<= {'propext','Quot.sound'} for a in current.values()),'New C09 axiom audit mismatch');print(f'PASS C09: {len(current)} declarations, including generated/private helpers; zero Choice/sorryAx',flush=True)
  completion=logs(logdir/'C10.log');need(len(completion)>=7 and all(set(a)<= {'propext','Quot.sound'} for a in completion.values()),'New C10 axiom audit mismatch');print(f'PASS C10: {len(completion)} declarations, including generated/private helpers; zero Choice/sorryAx/own axioms',flush=True)
+ rule=logs(logdir/'UniqueRuleFunctionAudit-strict.log')
+ decl='TratadoAnalisis.Foundations.RelationalFunctions.TA_PRO_00427_unique_rule_function'
+ need(set(rule)=={decl} and set(rule[decl])<= {'propext','Quot.sound'},'TA-PRO-00427 axiom audit mismatch')
+ print('PASS TA-PRO-00427: complete statement; zero Choice/sorryAx/own axioms',flush=True)
  need(len(merged)==1230 and merged==baseline(C/'AXIOMAS.txt'),'Aggregate mismatch');need(Counter(merged.values())==Counter({('Quot.sound','propext'):1150,('Classical.choice','Quot.sound','propext'):65,('Quot.sound',):6,('propext',):4,():5}),'Axiom distribution mismatch');print('PASS-RELEASE-CANDIDATE-v0.2.0: 1230/1230; 65 historical Choice; zero new Choice; zero sorryAx',flush=True)
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
