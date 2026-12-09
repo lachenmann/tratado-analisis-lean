@@ -166,3 +166,18 @@ cuando se aporta una prueba de biyectividad. La
 identidades en el enunciado, la caracterización por pares del grafo,
 una biyección entre conjuntos unitarios y la imposibilidad de una
 inversa para la función del vacío a un conjunto unitario.
+
+## Desarrollo posterior al corte v0.2.0 — imagen y preimagen
+
+| ID | Prueba humana | Módulo | Declaraciones principales |
+|---|---|---|---|
+| TA-DEF-00021 (§0.6.9) | — | [`Foundations.FunctionImage`](../TratadoAnalisis/Foundations/FunctionImage.lean) | `functionImage`, `functionPreimage`, `mem_functionImage_iff`, `mem_functionPreimage_iff` |
+| TA-PRO-00013 (§0.6.10) | TA-PRF-00020 | `Foundations.FunctionImage` | `functionPreimage_union`, `functionPreimage_inter`, `functionPreimage_complement`, `TA_PRO_00013_preimage_laws` |
+
+La imagen se separa en el codominio y la preimagen, en el dominio.
+Ambas se leen en el grafo del triple, sin extraer una función tipada ni
+usar una inversa. Para la intersección se usa la unicidad del valor; para
+el complemento, además, su existencia en el codominio. La
+[auditoría](../tests/FunctionImageAudit.lean) coteja las tres leyes literales,
+la compatibilidad de la imagen con `FamilyImage` y una preimagen para una
+función no inyectiva.

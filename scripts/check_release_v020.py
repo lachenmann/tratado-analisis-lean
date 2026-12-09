@@ -44,6 +44,8 @@ POST_C08_SOURCES={
  'tests/UnaryQuotientAudit.lean',
  'TratadoAnalisis/Foundations/FunctionInverse.lean',
  'tests/FunctionInverseAudit.lean',
+ 'TratadoAnalisis/Foundations/FunctionImage.lean',
+ 'tests/FunctionImageAudit.lean',
  'TratadoAnalisis/Naturals/IndexedRecursion.lean',
  'tests/IndexedRecursionAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
@@ -164,6 +166,13 @@ def audit(logdir):
   'bijectiveTriple_of_inverse','twoSidedInverse_unique','TA_THM_00004_bijective_iff_existsUnique_inverse')}
  need(set(function_inverse)==decls and all(set(a)<= {'propext','Quot.sound'} for a in function_inverse.values()),'TA-THM-00004 axiom audit mismatch')
  print('PASS TA-THM-00004: bijection iff unique two-sided inverse of triples; zero Choice/sorryAx/own axioms',flush=True)
+ function_image=logs(logdir/'FunctionImageAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.FunctionImage.'+n for n in (
+  'functionImage','functionPreimage','mem_functionImage_iff','mem_functionPreimage_iff',
+  'functionImage_eq_graph_image','mem_functionPreimage_graph_iff','functionPreimage_union',
+  'functionPreimage_inter','functionPreimage_complement','TA_PRO_00013_preimage_laws')}
+ need(set(function_image)==decls and all(set(a)<= {'propext','Quot.sound'} for a in function_image.values()),'TA-PRO-00013 axiom audit mismatch')
+ print('PASS TA-PRO-00013: graph image, preimage and the three preimage laws; zero Choice/sorryAx/own axioms',flush=True)
  need(len(merged)==1230 and merged==baseline(C/'AXIOMAS.txt'),'Aggregate mismatch');need(Counter(merged.values())==Counter({('Quot.sound','propext'):1150,('Classical.choice','Quot.sound','propext'):65,('Quot.sound',):6,('propext',):4,():5}),'Axiom distribution mismatch');print('PASS-RELEASE-CANDIDATE-v0.2.0: 1230/1230; 65 historical Choice; zero new Choice; zero sorryAx',flush=True)
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
