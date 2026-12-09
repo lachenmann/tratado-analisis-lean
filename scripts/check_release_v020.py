@@ -36,6 +36,8 @@ POST_C08_SOURCES={
  'tests/CauchyCompletionAudit.lean',
  'tests/CauchyPublicAPI.lean',
  'TratadoAnalisis/Foundations/UniqueRuleFunction.lean',
+ 'TratadoAnalisis/Foundations/QuotientPartition.lean',
+ 'tests/QuotientPartitionAudit.lean',
  'TratadoAnalisis/Foundations/BinaryQuotient.lean',
  'tests/UniqueRuleFunctionAudit.lean',
  'tests/BinaryQuotientAudit.lean',
@@ -102,6 +104,16 @@ def audit(logdir):
   b=baseline(ROOT/ref);g=logs(logdir/(k+'.log'));need(len(b)==n and g==b and not set(g)&set(merged),'Audit mismatch: '+k);merged.update(g);print(f'PASS {k}: {n} exact fingerprints',flush=True)
  current=logs(logdir/'C09.log');need(len(current)>=70 and all(set(a)<= {'propext','Quot.sound'} for a in current.values()),'New C09 axiom audit mismatch');print(f'PASS C09: {len(current)} declarations, including generated/private helpers; zero Choice/sorryAx',flush=True)
  completion=logs(logdir/'C10.log');need(len(completion)>=7 and all(set(a)<= {'propext','Quot.sound'} for a in completion.values()),'New C10 axiom audit mismatch');print(f'PASS C10: {len(completion)} declarations, including generated/private helpers; zero Choice/sorryAx/own axioms',flush=True)
+ quotient_partition=logs(logdir/'QuotientPartitionAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.BinaryQuotient.'+n for n in (
+  'classOf','classOf_eq_iff','quotientSet','mem_quotientSet_iff')}
+ decls.update('TratadoAnalisis.Foundations.QuotientPartition.'+n for n in (
+  'TA_DEF_00015_mem_classOf_iff','TA_PRO_00008_classOf_subset_and_self',
+  'TA_PRO_00009_classOf_eq_of_common_member','TA_PRO_00009_classOf_inter_empty_of_ne',
+  'TA_PRO_00009_classOf_eq_or_inter_empty','IsPartition',
+  'TA_PRO_00010_quotientSet_subset','TA_THM_00003_quotientSet_isPartition'))
+ need(set(quotient_partition)==decls and all(set(a)<= {'propext','Quot.sound'} for a in quotient_partition.values()),'TA-THM-00003 axiom audit mismatch')
+ print('PASS TA-THM-00003: equivalence classes form a partition; zero Choice/sorryAx/own axioms',flush=True)
  rule=logs(logdir/'UniqueRuleFunctionAudit-strict.log')
  decl='TratadoAnalisis.Foundations.RelationalFunctions.TA_PRO_00427_unique_rule_function'
  need(set(rule)=={decl} and set(rule[decl])<= {'propext','Quot.sound'},'TA-PRO-00427 axiom audit mismatch')

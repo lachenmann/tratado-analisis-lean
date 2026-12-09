@@ -131,6 +131,30 @@ simultánea por fracciones de distinta escala y con denominadores de signo
 opuesto. No se define una extracción ejecutable de códigos de un racional
 conjuntista.
 
+## Desarrollo posterior al corte v0.2.0 — clases, particiones y cocientes
+
+| ID | Ítem | Declaraciones Lean |
+|---|---|---|
+| TA-DEF-00015 | §0.5.1 | `classOf`, `TA_DEF_00015_mem_classOf_iff` |
+| TA-PRO-00008 | §0.5.2 | `TA_PRO_00008_classOf_subset_and_self` |
+| TA-LEM-00003 | §0.5.3 | `classOf_eq_iff` |
+| TA-PRO-00009 | §0.5.4 | `TA_PRO_00009_classOf_eq_of_common_member`, `TA_PRO_00009_classOf_inter_empty_of_ne`, `TA_PRO_00009_classOf_eq_or_inter_empty` |
+| TA-DEF-00016 | §0.5.5 | `IsPartition` |
+| TA-THM-00003 | §0.5.6 | `TA_THM_00003_quotientSet_isPartition` |
+| TA-DEF-00017 | §0.5.7 | `quotientSet`, `mem_quotientSet_iff` |
+| TA-PRO-00010 | §0.5.8 | `TA_PRO_00010_quotientSet_subset` |
+
+El módulo [`Foundations.QuotientPartition`](../TratadoAnalisis/Foundations/QuotientPartition.lean)
+reutiliza el cociente y el criterio de igualdad de clases de
+`Foundations.BinaryQuotient`. El manuscrito escribe `x ∼ a`;
+la implementación de la clase usa `a ∼ x`. La simetría identifica ambas.
+La formulación disyuntiva de §0.5.4 recibe tercero excluido como
+hipótesis explícita; para probar que el cociente es una partición basta
+que los bloques distintos sean disjuntos, lo que no requiere esa hipótesis.
+La [auditoría](../tests/QuotientPartitionAudit.lean) coteja las condiciones
+editoriales de la partición y los casos de portador vacío y de una sola
+clase.
+
 ## Desarrollo posterior al corte v0.2.0 — composición y descenso unario
 
 | ID | Prueba humana | Módulo | Declaraciones principales |
