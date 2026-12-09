@@ -1,3 +1,18 @@
+# Correspondencia en desarrollo
+
+| ID | Prueba humana | Declaración Lean | Módulo |
+|---|---|---|---|
+| TA-THM-00023 (§2.3.1) | TA-PRF-00073 | `TratadoAnalisis.Foundations.BinaryQuotient.TA_THM_00023_binary_quotient` | [`BinaryQuotient.lean`](../TratadoAnalisis/Foundations/BinaryQuotient.lean) |
+
+El cociente es el conjunto de clases de equivalencia construido por
+Separación en la potencia de $A$. No se elige un representante por clase.
+El lema `binaryQuotientLift_value_iff` da
+exactamente la fórmula existencial del grafo, y el teorema afirma la
+existencia y unicidad entre todos los triples que cumplen la ecuación
+de descenso. La [auditoría](../tests/BinaryQuotientAudit.lean) comprueba
+además que se recuperan los grafos existentes de la suma y el producto
+de enteros. El resultado no forma parte del corte certificado de `v0.2.0`.
+
 # Correspondencia vigente v0.2.0 — certificada
 
 Véase [C08](TA-LEAN-0011-C08.md) y la [CI #19 de main](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), PASS. Se distinguen 27 resultados numerados del capítulo 8, TA-NOT-00019 y TA-PRO-00014. A continuación, correspondencia histórica.
