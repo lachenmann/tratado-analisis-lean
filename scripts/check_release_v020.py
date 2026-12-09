@@ -46,6 +46,8 @@ POST_C08_SOURCES={
  'tests/FunctionInverseAudit.lean',
  'TratadoAnalisis/Naturals/IndexedRecursion.lean',
  'tests/IndexedRecursionAudit.lean',
+ 'TratadoAnalisis/Foundations/SetRelations.lean',
+ 'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
  'tests/IntegerTrichotomyAudit.lean',
  'TratadoAnalisis/Rationals/ExecutableTrichotomy.lean',
@@ -106,6 +108,15 @@ def audit(logdir):
  decl='TratadoAnalisis.Foundations.RelationalFunctions.TA_PRO_00427_unique_rule_function'
  need(set(rule)=={decl} and set(rule[decl])<= {'propext','Quot.sound'},'TA-PRO-00427 axiom audit mismatch')
  print('PASS TA-PRO-00427: complete statement; zero Choice/sorryAx/own axioms',flush=True)
+ relations=logs(logdir/'SetRelationsAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.SetRelations.'+n for n in (
+  'IsRelation','Relates','relates_mem','relationDomain','relationRange','mem_relationDomain_iff',
+  'mem_relationRange_iff','relationInverse','relates_relationInverse_iff','relationCompose',
+  'relates_relationCompose_iff','TA_PRO_00007_inverse_and_compose_typed','RelReflexive','RelSymmetric',
+  'RelAntisymmetric','RelTransitive','RelTotal','IsEquivalenceRelation',
+  'isEquivalenceRelation_iff_equivalenceOn','composeTriple_value_iff_relates','inverseTriple_value_iff_relates')}
+ need(set(relations)==decls and all(set(a)<= {'propext','Quot.sound'} for a in relations.values()),'TA-DEF-00014 axiom audit mismatch')
+ print('PASS TA-DEF-00009–00014 and TA-PRO-00007: relations on ZFSet; zero Choice/sorryAx/own axioms',flush=True)
  indexed=logs(logdir/'IndexedRecursionAudit-strict.log')
  decls={'TratadoAnalisis.Naturals.Recursion.'+n for n in ('IsIndexedRecursive','TA_COR_00139_indexed_recursion')}
  need(set(indexed)==decls and all(set(a)<= {'propext','Quot.sound'} for a in indexed.values()),'TA-COR-00139 axiom audit mismatch')

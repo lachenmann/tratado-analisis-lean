@@ -100,6 +100,28 @@ Módulos bajo `TratadoAnalisis`. Los módulos abstractos tienen los namespaces `
 
 Las leyes naturales y las leyes de suma/producto de numerales usan inducciones sobre códigos Nat locales y transporte a grafos conjuntistas, no la sustitución del portador. En TA-PRO-00170 la parte ejecutable exige códigos explícitos. El tercero excluido se recibe expresamente para buen orden y para los puentes de no vaciedad de las equivalencias de completitud. Las 94 consultas adicionales se fijan en el certificado v0.1.2; véanse [P01](PREREQUISITES-P01.md), [P02](PREREQUISITES-P02.md), [P03](PREREQUISITES-P03.md), [P04](PREREQUISITES-P04.md).
 
+## Desarrollo posterior al corte v0.2.0 — relaciones
+
+| ID | Ítem | Declaraciones Lean |
+|---|---|---|
+| TA-DEF-00009 | §0.4.1 | `IsRelation`, `Relates` |
+| TA-DEF-00010 | §0.4.2 | `relationDomain`, `relationRange` y sus fórmulas de pertenencia |
+| TA-DEF-00011 | §0.4.3 | `relationInverse`, `relates_relationInverse_iff` |
+| TA-DEF-00012 | §0.4.4 | `relationCompose`, `relates_relationCompose_iff` |
+| TA-PRO-00007 | §0.4.5 | `TA_PRO_00007_inverse_and_compose_typed` |
+| TA-DEF-00013 | §0.4.6 | `RelReflexive`, `RelSymmetric`, `RelAntisymmetric`, `RelTransitive`, `RelTotal` |
+| TA-DEF-00014 | §0.4.7 | `IsEquivalenceRelation`, `isEquivalenceRelation_iff_equivalenceOn` |
+
+El módulo [`Foundations.SetRelations`](../TratadoAnalisis/Foundations/SetRelations.lean)
+construye relaciones como conjuntos de pares. La composición retiene el
+testigo en el conjunto intermedio y la inversa intercambia los pares.
+Se comprueba el acuerdo con la composición y la inversa de triples
+funcionales sobre los pares de sus portadores. La
+[auditoría](../tests/SetRelationsAudit.lean) coteja, entre otras cosas, una
+relación que asigna dos salidas distintas a la misma entrada, el sentido
+de la composición y el uso de una equivalencia por pares para formar
+clases.
+
 ## Desarrollo posterior al corte v0.2.0 — tricotomía de los enteros
 
 | ID | Prueba humana | Módulo | Declaraciones principales |
