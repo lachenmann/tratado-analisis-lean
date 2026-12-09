@@ -1,11 +1,16 @@
 # Historial de versiones
 
+## Desarrollo — Resultados de los capítulos 0, 1 y 4
+
+- [PR #22](https://github.com/lachenmann/tratado-analisis-lean/pull/22): función definida por una regla unívoca (§0.6.3 bis), recursión con índice (§1.3.9), desigualdad triangular inversa (§4.2.4) y equivalencia de las cuatro formulaciones de completitud (§4.7.5).
+- [CI n.º 27 de `main`](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/48200653411): 952 trabajos de compilación y auditoría satisfactoria. El certificado histórico de `v0.2.0` no se modifica.
+
 ## Desarrollo — §10.6 y cierre del capítulo 10
 
 - Completación ordenada de los racionales: codominio completo y leyes de la incrustación existente, con tercero excluido explícito.
 - Densidad interna mediante punto medio, escala racional y aproximación racional, con la densidad como conclusión.
 - Paquete público del capítulo 10 y auditoría exhaustiva de los dos módulos nuevos, conservando la independencia de Dedekind.
-- La validación de la cadena integrada en `main` y su CI queda sujeta a revisión e integración; no se alteran el workflow ni las bases de los PR anteriores.
+- La cadena de los capítulos 9 y 10 se integró en `main` por el [PR #20](https://github.com/lachenmann/tratado-analisis-lean/pull/20) y pasó la [CI n.º 24](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/47456523501). Se mantienen el workflow y las bases de los PR anteriores.
 
 ## Desarrollo — §10.5 del cuerpo de Cauchy
 

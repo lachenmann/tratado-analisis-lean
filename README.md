@@ -27,6 +27,19 @@ python3 scripts/check_release_v020.py --regenerate-logs .verification/release
 
 El archivo `SOURCE_SHA.txt` identifica la revisión comprobada por ese comando. Los registros persistentes citados en el PR #20 corresponden a la rama candidata; la CI posterior a la fusión acredita sus propias comprobaciones sobre el commit de `main`. La integración y esa CI no constituyen una nueva publicación certificada ni amplían el alcance de `v0.2.0`.
 
+## Primeros capítulos — cuatro resultados integrados en `main`
+
+El [PR #22](https://github.com/lachenmann/tratado-analisis-lean/pull/22) incorporó estos resultados sin modificar el corte certificado de `v0.2.0`.
+
+| Sección e ID | Enunciado comprobado | Módulo |
+|---|---|---|
+| §0.6.3 bis · `TA-PRO-00427` | Existencia y unicidad de la función definida por una regla unívoca | [`Foundations.UniqueRuleFunction`](TratadoAnalisis/Foundations/UniqueRuleFunction.lean) |
+| §1.3.9 · `TA-COR-00139` | Recursión con dependencia del índice | [`Naturals.IndexedRecursion`](TratadoAnalisis/Naturals/IndexedRecursion.lean) |
+| §4.2.4 · `TA-COR-00010` | Desigualdad triangular inversa en la formulación relacional del valor absoluto | [`Abstract.ReverseTriangle`](TratadoAnalisis/Abstract/ReverseTriangle.lean) |
+| §4.7.5 · `TA-COR-00014` | Equivalencia de las cuatro formulaciones de completitud, con una variante con testigos de no vacuidad | [`Abstract.CompletenessFourWays`](TratadoAnalisis/Abstract/CompletenessFourWays.lean) |
+
+La [CI n.º 27 de `main`](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/48200653411) verificó el [commit de fusión `f7c7cef`](https://github.com/lachenmann/tratado-analisis-lean/commit/f7c7ceff184268ef6a00713f220a568f5af2f3d7): 952 trabajos de compilación, las auditorías nuevas y la regresión histórica intacta (185 archivos y 1230 huellas). Las declaraciones nuevas auditadas no añaden dependencias de `Classical.choice` ni de `sorryAx`. La formulación editorial de §4.7.5 pasa el tercero excluido como hipótesis explícita para obtener un testigo de la no vacuidad negativa. El cotejo semántico general del capítulo 0 sigue pendiente.
+
 ## Sucesiones racionales y aproximación — v0.2.0
 
 Corte TA-LEAN-0011 C08/R03, cerrado y publicado en [v0.2.0](https://github.com/lachenmann/tratado-analisis-lean/releases/tag/v0.2.0): 185 archivos fuente/configuración y 1230 consultas axiomáticas (278 adicionales). 27 resultados numerados del capítulo 8, la entrada de notación TA-NOT-00019 y el prerrequisito TA-PRO-00014 (29 nodos editoriales en total). Certificación local: 920 trabajos y 156 relecturas; cero nuevas dependencias de Choice y cero sorryAx. Verificación externa: [CI del PR #3, n.º 18](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45501985381) y [CI de main, n.º 19](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), ambas PASS (920 trabajos, 185/185 fuentes/configuraciones, 1230/1230 huellas exactas y 8 comprobaciones estrictas). Commit de la release: `ada56f69a0b375b484193aaa912c93548067994e`. No se afirma la construcción del cuerpo de Cauchy ni la certificación algorítmica global.
@@ -49,6 +62,7 @@ Se preservan todos los archivos certificados, incluido `lakefile.toml` (versión
 | `v0.2.0` | Capítulo 8 — Sucesiones racionales y aproximación | Publicado y certificado en el corte C08/R03 |
 | `main` | Capítulo 9 — El cuerpo de Cauchy | Formalizado e integrado por el PR #20, con CI satisfactoria en el commit de fusión |
 | `main` | Capítulo 10 — Completitud secuencial, supremo y completación ordenada con densidad racional | Integrado hasta §10.6, con la misma verificación de CI |
+| `main` | Cuatro resultados de los capítulos 0, 1 y 4 | Integrados por el PR #22 y auditados en la CI n.º 27 |
 | Próxima versión certificada | Alcance y etiqueta por definir | Pendiente de publicar un corte propio con su certificado |
 
 Quedan fuera de este cierre la efectividad de la bisección, la computabilidad de los módulos de convergencia y Cauchy y los isomorfismos entre completaciones.
