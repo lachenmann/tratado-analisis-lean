@@ -99,3 +99,34 @@ Módulos bajo `TratadoAnalisis`. Los módulos abstractos tienen los namespaces `
 | TA-PRO-00069 | `Abstract.NumeralArithmetic` | `TA_PRO_00069_numeral_arithmetic_order` |
 
 Las leyes naturales y las leyes de suma/producto de numerales usan inducciones sobre códigos Nat locales y transporte a grafos conjuntistas, no la sustitución del portador. En TA-PRO-00170 la parte ejecutable exige códigos explícitos. El tercero excluido se recibe expresamente para buen orden y para los puentes de no vaciedad de las equivalencias de completitud. Las 94 consultas adicionales se fijan en el certificado v0.1.2; véanse [P01](PREREQUISITES-P01.md), [P02](PREREQUISITES-P02.md), [P03](PREREQUISITES-P03.md), [P04](PREREQUISITES-P04.md).
+
+## Desarrollo posterior al corte v0.2.0 — tricotomía de los enteros
+
+| ID | Prueba humana | Módulo | Declaraciones principales |
+|---|---|---|---|
+| TA-COR-00006 (§2.9.6) | TA-PRF-00090 | [`TratadoAnalisis.Integers.Trichotomy`](../TratadoAnalisis/Integers/Trichotomy.lean) | `compareIntCodes`, `TA_COR_00006_compare_codes_spec`, `compareIntCodes_congr`, `compareIntCodes_respects_intRel`, `TA_COR_00006_int_trichotomy` |
+
+El comparador reutiliza `compareNatCodes` sobre $a+d$ y $c+b$.
+Cada salida corresponde a una única alternativa del orden conjuntista.
+La salida es la misma cuando se sustituyen ambos pares por representantes
+equivalentes. La [auditoría](../tests/IntegerTrichotomyAudit.lean) comprueba
+las tres salidas y su correspondencia con el orden estricto entero que usa
+el capítulo de racionales. La ejecución requiere pares de códigos como
+entrada, no un procedimiento para extraerlos de un `ZFSet`.
+
+## Desarrollo posterior al corte v0.2.0 — tricotomía de los racionales
+
+| ID | Prueba humana | Módulo | Declaraciones principales |
+|---|---|---|---|
+| TA-PRO-00172 (§3.7.6) | TA-PRF-00349 | [`TratadoAnalisis.Rationals.ExecutableTrichotomy`](../TratadoAnalisis/Rationals/ExecutableTrichotomy.lean) | `compareRatCodes`, `TA_PRO_00172_compare_codes_spec`, `compareRatCodes_congr`, `compareRatCodes_respects_ratRel`, `TA_PRO_00172_rat_trichotomy` |
+
+`compareRatCodes` toma dos fracciones con numerador y denominador
+codificados por pares de naturales. El denominador no puede representar
+cero. Cuando es negativo, se cambian ambos signos y se verifica que la
+clase se conserva. Luego se comparan los productos cruzados con
+`compareIntCodes`. Las tres salidas corresponden exactamente al orden
+conjuntista, y son invariantes bajo sustitución por fracciones equivalentes.
+La [auditoría](../tests/RationalTrichotomyAudit.lean) incluye una sustitución
+simultánea por fracciones de distinta escala y con denominadores de signo
+opuesto. No se define una extracción ejecutable de códigos de un racional
+conjuntista.
