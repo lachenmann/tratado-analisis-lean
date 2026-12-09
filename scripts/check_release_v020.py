@@ -39,6 +39,8 @@ POST_C08_SOURCES={
  'tests/UniqueRuleFunctionAudit.lean',
  'TratadoAnalisis/Naturals/IndexedRecursion.lean',
  'tests/IndexedRecursionAudit.lean',
+ 'TratadoAnalisis/Integers/Trichotomy.lean',
+ 'tests/IntegerTrichotomyAudit.lean',
  'TratadoAnalisis/Abstract/ReverseTriangle.lean',
  'tests/ReverseTriangleAudit.lean',
  'TratadoAnalisis/Abstract/CompletenessFourWays.lean',
@@ -103,6 +105,14 @@ def audit(logdir):
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
  print('PASS TA-COR-00010: complete statement; zero Choice/sorryAx/own axioms',flush=True)
+ int_trichotomy=logs(logdir/'IntegerTrichotomyAudit-strict.log')
+ prefix='TratadoAnalisis.Integers.Trichotomy.'
+ decls={prefix+n for n in ('intClassOfCodes','compareIntCodes','IntComparisonHolds',
+  'TA_COR_00006_compare_codes_spec','compareIntCodes_congr','compareIntCodes_respects_intRel',
+  'TA_COR_00006_int_trichotomy')}
+ need(set(int_trichotomy)==decls and int_trichotomy[prefix+'compareIntCodes']==()
+  and all(set(a)<= {'propext','Quot.sound'} for a in int_trichotomy.values()),'TA-COR-00006 axiom audit mismatch')
+ print('PASS TA-COR-00006: executable integer comparison and representative invariance; zero Choice/sorryAx/own axioms',flush=True)
  four_ways=logs(logdir/'CompletenessFourWaysAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.Equivalences.'+n for n in ('HasInfimumProperty','HasInfimumPropertyPositive','supremum_from_infimum_positive','infimum_from_supremum_positive','TA_COR_00014_four_completeness_formulations_positive','TA_COR_00014_four_completeness_formulations')}
  need(set(four_ways)==decls and all(set(a)<= {'propext','Quot.sound'} for a in four_ways.values()),'TA-COR-00014 axiom audit mismatch')
