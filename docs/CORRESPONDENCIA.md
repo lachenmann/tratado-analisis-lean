@@ -150,6 +150,20 @@ simultánea de representantes. La [auditoría](../tests/UnaryQuotientAudit.lean)
 coteja el enunciado completo y prueba los casos de dominio vacío y función
 constante con todos los elementos equivalentes.
 
+## Desarrollo posterior al corte v0.2.0 — familias indexadas
+
+| ID | Módulo | Declaraciones principales |
+|---|---|---|
+| TA-DEF-00024 (§0.6.16) | [`Foundations.IndexedFamily`](../TratadoAnalisis/Foundations/IndexedFamily.lean) | `IsIndexedFamily`, `IsIndexedSetFamily`, `mem_indexedFamilyRange_graph_iff`, `indexedUnion`, `indexedInter`, `indexedFamily_empty` |
+
+La familia se representa como un triple funcional. Para subconjuntos de
+`U`, la unión es la unión del rango del grafo y la intersección se
+construye por Separación en `U`. Con índices vacíos, la unión es vacía y
+la intersección es `U`. La [auditoría](../tests/IndexedFamilyAudit.lean)
+comprueba las fórmulas de pertenencia, la compatibilidad del rango con
+`FamilyImage` y que una familia de un solo índice recupera su valor al
+tomar la unión o la intersección.
+
 ## Desarrollo posterior al corte v0.2.0 — invertibilidad de funciones
 
 | ID | Prueba humana | Módulo | Declaraciones principales |

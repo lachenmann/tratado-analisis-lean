@@ -39,6 +39,8 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Foundations/BinaryQuotient.lean',
  'tests/UniqueRuleFunctionAudit.lean',
  'tests/BinaryQuotientAudit.lean',
+ 'TratadoAnalisis/Foundations/IndexedFamily.lean',
+ 'tests/IndexedFamilyAudit.lean',
  'TratadoAnalisis/Foundations/FunctionComposition.lean',
  'TratadoAnalisis/Foundations/UnaryQuotient.lean',
  'tests/UnaryQuotientAudit.lean',
@@ -136,6 +138,13 @@ def audit(logdir):
  decls={'TratadoAnalisis.AbstractCompleteness.Equivalences.'+n for n in ('HasInfimumProperty','HasInfimumPropertyPositive','supremum_from_infimum_positive','infimum_from_supremum_positive','TA_COR_00014_four_completeness_formulations_positive','TA_COR_00014_four_completeness_formulations')}
  need(set(four_ways)==decls and all(set(a)<= {'propext','Quot.sound'} for a in four_ways.values()),'TA-COR-00014 axiom audit mismatch')
  print('PASS TA-COR-00014: positive and editorial equivalences; zero Choice/sorryAx/own axioms',flush=True)
+ indexed_family=logs(logdir/'IndexedFamilyAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.IndexedFamily.'+n for n in (
+  'IsIndexedFamily','IsIndexedSetFamily','indexedSetFamily_value_exists_unique','indexedFamilyRange',
+  'mem_indexedFamilyRange_iff','mem_indexedFamilyRange_graph_iff','indexedUnion','indexedInter',
+  'mem_indexedUnion_iff','mem_indexedInter_iff','indexedUnion_subset','indexedFamily_empty')}
+ need(set(indexed_family)==decls and all(set(a)<= {'propext','Quot.sound'} for a in indexed_family.values()),'TA-DEF-00024 axiom audit mismatch')
+ print('PASS TA-DEF-00024: union and ambient intersection of indexed families, including empty index; zero Choice/sorryAx/own axioms',flush=True)
  binary_quotient=logs(logdir/'BinaryQuotientAudit-strict.log')
  decls={'TratadoAnalisis.Foundations.BinaryQuotient.'+n for n in (
   'EquivalenceOn','classOf','classOf_eq_iff','quotientSet','mem_quotientSet_iff',
