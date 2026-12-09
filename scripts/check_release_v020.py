@@ -36,7 +36,9 @@ POST_C08_SOURCES={
  'tests/CauchyCompletionAudit.lean',
  'tests/CauchyPublicAPI.lean',
  'TratadoAnalisis/Foundations/UniqueRuleFunction.lean',
+ 'TratadoAnalisis/Foundations/BinaryQuotient.lean',
  'tests/UniqueRuleFunctionAudit.lean',
+ 'tests/BinaryQuotientAudit.lean',
  'TratadoAnalisis/Naturals/IndexedRecursion.lean',
  'tests/IndexedRecursionAudit.lean',
  'TratadoAnalisis/Abstract/ReverseTriangle.lean',
@@ -107,6 +109,15 @@ def audit(logdir):
  decls={'TratadoAnalisis.AbstractCompleteness.Equivalences.'+n for n in ('HasInfimumProperty','HasInfimumPropertyPositive','supremum_from_infimum_positive','infimum_from_supremum_positive','TA_COR_00014_four_completeness_formulations_positive','TA_COR_00014_four_completeness_formulations')}
  need(set(four_ways)==decls and all(set(a)<= {'propext','Quot.sound'} for a in four_ways.values()),'TA-COR-00014 axiom audit mismatch')
  print('PASS TA-COR-00014: positive and editorial equivalences; zero Choice/sorryAx/own axioms',flush=True)
+ binary_quotient=logs(logdir/'BinaryQuotientAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.BinaryQuotient.'+n for n in (
+  'EquivalenceOn','classOf','classOf_eq_iff','quotientSet','mem_quotientSet_iff',
+  'RespectsBinaryQuotient','binaryQuotientRule','binaryQuotientLift','binaryQuotientLift_value_iff',
+  'binaryQuotientLift_factor','TA_THM_00023_binary_quotient')}
+ decls.update('_private.tests.BinaryQuotientAudit.0.'+n for n in (
+  'historical_operation_descends','intAddGraph_is_quotient_lift','intMulGraph_is_quotient_lift'))
+ need(set(binary_quotient)==decls and all(set(a)<= {'propext','Quot.sound'} for a in binary_quotient.values()),'TA-THM-00023 axiom audit mismatch')
+ print('PASS TA-THM-00023: unique binary descent and integer graph agreement; zero Choice/sorryAx/own axioms',flush=True)
  need(len(merged)==1230 and merged==baseline(C/'AXIOMAS.txt'),'Aggregate mismatch');need(Counter(merged.values())==Counter({('Quot.sound','propext'):1150,('Classical.choice','Quot.sound','propext'):65,('Quot.sound',):6,('propext',):4,():5}),'Axiom distribution mismatch');print('PASS-RELEASE-CANDIDATE-v0.2.0: 1230/1230; 65 historical Choice; zero new Choice; zero sorryAx',flush=True)
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
