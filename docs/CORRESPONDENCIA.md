@@ -130,3 +130,22 @@ La [auditoría](../tests/RationalTrichotomyAudit.lean) incluye una sustitución
 simultánea por fracciones de distinta escala y con denominadores de signo
 opuesto. No se define una extracción ejecutable de códigos de un racional
 conjuntista.
+
+## Desarrollo posterior al corte v0.2.0 — composición y descenso unario
+
+| ID | Prueba humana | Módulo | Declaraciones principales |
+|---|---|---|---|
+| TA-DEF-00019 (§0.6.4) | — | [`Foundations.FunctionComposition`](../TratadoAnalisis/Foundations/FunctionComposition.lean) | `identityTriple`, `composeTriple`, `composeTriple_value_iff`, `composeTriple_graph_iff` |
+| TA-PRO-00012 (§0.6.5) | TA-PRF-00018 | `Foundations.FunctionComposition` | `TA_PRO_00012_compose_assoc`, `TA_PRO_00012_compose_identity` |
+| TA-DEF-00023 (§0.6.13) | — | [`Foundations.UnaryQuotient`](../TratadoAnalisis/Foundations/UnaryQuotient.lean) | `quotientProjection`, `quotientProjection_isFunction`, `quotientProjection_value_iff` |
+| TA-PRO-00015 (§0.6.14) | TA-PRF-00022 | `Foundations.UnaryQuotient` | `TA_PRO_00015_quotientProjection_surjective` |
+| TA-THM-00005 (§0.6.15) | TA-PRF-00023 | `Foundations.UnaryQuotient` | `unaryQuotientLift_value_iff`, `quotient_factor_iff_values`, `TA_THM_00005_unary_quotient` |
+
+La composición y la proyección son triples conjuntistas. El descenso
+unario afirma la existencia y unicidad de un triple cuya composición
+con la proyección es exactamente la función original. Se comprueba
+también la equivalencia con la ecuación sobre los representantes.
+La proyección es sobreyectiva por testigos locales, sin una elección
+simultánea de representantes. La [auditoría](../tests/UnaryQuotientAudit.lean)
+coteja el enunciado completo y prueba los casos de dominio vacío y función
+constante con todos los elementos equivalentes.

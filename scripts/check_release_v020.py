@@ -39,6 +39,9 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Foundations/BinaryQuotient.lean',
  'tests/UniqueRuleFunctionAudit.lean',
  'tests/BinaryQuotientAudit.lean',
+ 'TratadoAnalisis/Foundations/FunctionComposition.lean',
+ 'TratadoAnalisis/Foundations/UnaryQuotient.lean',
+ 'tests/UnaryQuotientAudit.lean',
  'TratadoAnalisis/Naturals/IndexedRecursion.lean',
  'tests/IndexedRecursionAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
@@ -140,6 +143,18 @@ def audit(logdir):
   'historical_operation_descends','intAddGraph_is_quotient_lift','intMulGraph_is_quotient_lift'))
  need(set(binary_quotient)==decls and all(set(a)<= {'propext','Quot.sound'} for a in binary_quotient.values()),'TA-THM-00023 axiom audit mismatch')
  print('PASS TA-THM-00023: unique binary descent and integer graph agreement; zero Choice/sorryAx/own axioms',flush=True)
+ unary_quotient=logs(logdir/'UnaryQuotientAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.FunctionComposition.'+n for n in (
+  'identityTriple','identityTriple_isFunction','identityTriple_value_iff','composeTriple',
+  'composeTriple_isFunction','composeTriple_value_iff','composeTriple_graph_iff',
+  'TA_PRO_00012_compose_assoc','TA_PRO_00012_compose_identity')}
+ decls.update('TratadoAnalisis.Foundations.UnaryQuotient.'+n for n in (
+  'quotientProjection','quotientProjection_isFunction','quotientProjection_value_iff',
+  'SurjectiveTriple','TA_PRO_00015_quotientProjection_surjective','RespectsUnaryQuotient',
+  'unaryQuotientRule','unaryQuotientLift','unaryQuotientLift_value_iff',
+  'unaryQuotientLift_isFunction','quotient_factor_iff_values','TA_THM_00005_unary_quotient'))
+ need(set(unary_quotient)==decls and all(set(a)<= {'propext','Quot.sound'} for a in unary_quotient.values()),'TA-THM-00005 axiom audit mismatch')
+ print('PASS TA-THM-00005: triple composition, surjective projection and unique unary descent; zero Choice/sorryAx/own axioms',flush=True)
  need(len(merged)==1230 and merged==baseline(C/'AXIOMAS.txt'),'Aggregate mismatch');need(Counter(merged.values())==Counter({('Quot.sound','propext'):1150,('Classical.choice','Quot.sound','propext'):65,('Quot.sound',):6,('propext',):4,():5}),'Axiom distribution mismatch');print('PASS-RELEASE-CANDIDATE-v0.2.0: 1230/1230; 65 historical Choice; zero new Choice; zero sorryAx',flush=True)
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
