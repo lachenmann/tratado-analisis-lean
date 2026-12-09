@@ -149,3 +149,20 @@ La proyección es sobreyectiva por testigos locales, sin una elección
 simultánea de representantes. La [auditoría](../tests/UnaryQuotientAudit.lean)
 coteja el enunciado completo y prueba los casos de dominio vacío y función
 constante con todos los elementos equivalentes.
+
+## Desarrollo posterior al corte v0.2.0 — invertibilidad de funciones
+
+| ID | Prueba humana | Módulo | Declaraciones principales |
+|---|---|---|---|
+| TA-DEF-00020 (§0.6.6) | — | [`Foundations.FunctionInverse`](../TratadoAnalisis/Foundations/FunctionInverse.lean), [`Foundations.UnaryQuotient`](../TratadoAnalisis/Foundations/UnaryQuotient.lean) | `InjectiveTriple`, `SurjectiveTriple`, `BijectiveTriple` |
+| TA-THM-00004 (§0.6.7) | TA-PRF-00019 | `Foundations.FunctionInverse` | `TA_THM_00004_bijective_iff_existsUnique_inverse`, `twoSidedInverse_unique` |
+| TA-NOT-00005 (§0.6.8) | — | `Foundations.FunctionInverse` | `inverseTriple`, `inverseTriple_graph_iff` |
+
+Una biyección tiene una única inversa que satisface ambas identidades
+de composición como igualdades de triples. La inversa se construye
+intercambiando los pares de su grafo por Separación, y solo se define
+cuando se aporta una prueba de biyectividad. La
+[auditoría](../tests/FunctionInverseAudit.lean) comprueba las dos
+identidades en el enunciado, la caracterización por pares del grafo,
+una biyección entre conjuntos unitarios y la imposibilidad de una
+inversa para la función del vacío a un conjunto unitario.
