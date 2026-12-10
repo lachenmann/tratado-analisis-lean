@@ -10,7 +10,8 @@ como teoremas pendientes. El cotejo no cambia la release v0.2.0.
 | Tramo | Evidencia inicial | Cotejo que resta |
 |---|---|---|
 | Capítulo 0 | [Inventario de supuestos y cierre del cotejo](CIERRE-C00.md), con [tabla del §0.6](COTEJO-C00-S06.md) | Los enunciados de la edición pública están cotejados. Una formalización sintáctica de ZF o un evaluador ejecutable no se consideran parte de este cierre. |
-| Capítulos 1–7 | [Correspondencias y prerrequisitos](CORRESPONDENCIA.md), PR #22–27 y cadena de Dedekind hasta la raíz de dos | Contrastar las firmas y el nivel de formalización sección por sección. Revisar en particular las interfaces de incrustación exclusivamente por grafo mencionadas en [ALCANCE](ALCANCE.md). |
+| Capítulo 1 | [Cotejo de los naturales](CIERRE-C01.md) y [auditoría](../tests/Chapter01Audit.lean) | Enunciados de la edición pública cotejados. No se reorganiza la cadena histórica de imports. |
+| Capítulos 2–7 | [Correspondencias y prerrequisitos](CORRESPONDENCIA.md), PR #22–27 y cadena de Dedekind hasta la raíz de dos | Contrastar las firmas y el nivel de formalización sección por sección. Revisar en particular las interfaces de incrustación exclusivamente por grafo mencionadas en [ALCANCE](ALCANCE.md). |
 | Capítulo 8 | [Corte conjuntista C08](TA-LEAN-0011-C08.md) y verificación acumulativa de la incompletitud secuencial | Demostrar la efectividad en códigos de la bisección y su acuerdo con el grafo existente. Registrar por separado el cotejo literal de las variantes de prueba y toda afirmación adicional de computabilidad. |
 
 Una etapa se puede dar por cerrada cuando el cotejo identifica las
