@@ -6,22 +6,39 @@
 
 Este proyecto formaliza resultados del *Tratado moderno de Análisis* en Lean 4. Su objetivo es reconstruir las estructuras numéricas desde fundamentos conjuntistas, con trazabilidad entre los resultados del manuscrito y sus declaraciones formales, en lugar de limitarse a invocar los tipos numéricos estándar de Mathlib.
 
-## Desarrollo — completación ordenada de los racionales (capítulo 10)
+## Construcción de Cauchy en `main` — capítulos 9 y 10
 
-La API `import TratadoAnalisis.Cauchy` exporta la preservación de numerales naturales, la arquimedianidad y la propiedad del supremo del cociente conjuntista. `CauchyQuotient.complete_ordered_field_package` reúne las leyes de cuerpo ordenado y la completitud por supremos. La bisección empieza en `(a − 1, u)`, prueba sus invariantes y la reducción geométrica de las anchuras, y obtiene una frontera común mediante `cauchy_sequentially_complete` de §10.4. El tercero excluido es una hipótesis explícita; no hay selección reiterada de elementos del subconjunto.
+El [PR de integración #20](https://github.com/lachenmann/tratado-analisis-lean/pull/20) incorporó la construcción por sucesiones de Cauchy a `main` en el commit [`7ccb955`](https://github.com/lachenmann/tratado-analisis-lean/commit/7ccb955d96a31d3a95e8537b360207fd69bf22ea). Los PR #5–#19 documentan las etapas de revisión. La interfaz pública se carga con `import TratadoAnalisis.Cauchy`.
 
-La sección §10.6 reúne el cuerpo ordenado completo y las leyes de la incrustación existente en `IsCauchyOrderedCompletion`, probado por `cauchy_ordered_completion`: las dos obligaciones de la Definición 4.8.2. `rationalEmbedding_dense` demuestra que entre dos clases estrictamente ordenadas hay un racional incrustado. La prueba usa el punto medio, una escala racional menor que la semianchura y un aproximante racional del punto medio. `cauchy_chapter10_package` reúne completitud secuencial, completación ordenada y densidad como conclusiones.
+- **Capítulo 9.** El cociente de las sucesiones racionales de Cauchy, sus operaciones y su orden, y la incrustación de los racionales en el cuerpo resultante.
+- **Capítulo 10.** La completitud secuencial (§10.4), la arquimedianidad y la propiedad del supremo (§10.5), y la completación ordenada con densidad racional (§10.6). `CauchyQuotient.complete_ordered_field_package` reúne las leyes de cuerpo ordenado y la propiedad del supremo. `cauchy_chapter10_package` reúne la completitud secuencial, la completación ordenada y la densidad.
 
-La definición relacional histórica está en `Chapter7_0010/Completion0010.lean` y la densidad general de §4.8.3 en `Abstract/PrimeDensityClosure0009.lean`. Ambas cadenas importan `Dedekind.FieldPredicates`, que llega a la construcción de Dedekind. Los módulos nuevos conservan la independencia mediante la formulación tipada de esas dos obligaciones y la prueba interna de densidad. El cociente y la incrustación son los ya construidos.
+La prueba del supremo usa bisección y obtiene una frontera común mediante `cauchy_sequentially_complete`, con el tercero excluido como hipótesis explícita. En §10.6, `cauchy_ordered_completion` establece las dos obligaciones de la Definición 4.8.2 mediante una formulación tipada, y `rationalEmbedding_dense` prueba que entre dos clases estrictamente ordenadas hay un racional incrustado. La API de Cauchy no depende de la construcción de Dedekind.
 
-La construcción usa las operaciones y clases de Cauchy existentes. La auditoría `tests/CauchySupremumAudit.lean` consulta con `#print axioms` todas las declaraciones de los cinco módulos nuevos, incluidas instancias y auxiliares generados, y solo admite `propext` y `Quot.sound`. `tests/CauchyCompletionAudit.lean` aplica el mismo control exhaustivo a los dos módulos de §10.6. El verificador completo conserva los certificados históricos y permite regenerar registros asociados a la revisión actual:
+La [CI de `main`, n.º 24](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/47456523501), se ejecutó tras el push del commit de fusión y terminó satisfactoriamente. El [registro del job `build`](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/47456523501/job/145471256222) documenta la compilación (948 trabajos), las auditorías axiomáticas de Cauchy, las 1230 huellas y los 185 archivos del control de regresión histórico, la prueba de la API pública (también con `warningAsError` en el verificador) y la comprobación de que los archivos de configuración no cambiaron.
+
+Para reproducir la verificación y conservar los registros de una revisión concreta, ejecute desde un árbol de trabajo limpio:
 
 ```sh
+lake exe cache get
 lake build
 python3 scripts/check_release_v020.py --regenerate-logs .verification/release
 ```
 
-El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. El alcance de esta rama cierra el capítulo 10. Para validar la cadena completa contra `main` falta su integración revisada y la ejecución de CI, build y release sobre el SHA resultante de `main`. Los PR siguen apilados y el workflow conserva sus filtros actuales: push a `main` o PR dirigido a `main`. La release histórica v0.2.0 conserva el alcance descrito a continuación.
+El archivo `SOURCE_SHA.txt` identifica la revisión comprobada por ese comando. Los registros persistentes citados en el PR #20 corresponden a la rama candidata; la CI posterior a la fusión acredita sus propias comprobaciones sobre el commit de `main`. La integración y esa CI no constituyen una nueva publicación certificada ni amplían el alcance de `v0.2.0`.
+
+## Primeros capítulos — cuatro resultados integrados en `main`
+
+El [PR #22](https://github.com/lachenmann/tratado-analisis-lean/pull/22) incorporó estos resultados sin modificar el corte certificado de `v0.2.0`.
+
+| Sección e ID | Enunciado comprobado | Módulo |
+|---|---|---|
+| §0.6.3 bis · `TA-PRO-00427` | Existencia y unicidad de la función definida por una regla unívoca | [`Foundations.UniqueRuleFunction`](TratadoAnalisis/Foundations/UniqueRuleFunction.lean) |
+| §1.3.9 · `TA-COR-00139` | Recursión con dependencia del índice | [`Naturals.IndexedRecursion`](TratadoAnalisis/Naturals/IndexedRecursion.lean) |
+| §4.2.4 · `TA-COR-00010` | Desigualdad triangular inversa en la formulación relacional del valor absoluto | [`Abstract.ReverseTriangle`](TratadoAnalisis/Abstract/ReverseTriangle.lean) |
+| §4.7.5 · `TA-COR-00014` | Equivalencia de las cuatro formulaciones de completitud, con una variante con testigos de no vacuidad | [`Abstract.CompletenessFourWays`](TratadoAnalisis/Abstract/CompletenessFourWays.lean) |
+
+La [CI n.º 27 de `main`](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/48200653411) verificó el [commit de fusión `f7c7cef`](https://github.com/lachenmann/tratado-analisis-lean/commit/f7c7ceff184268ef6a00713f220a568f5af2f3d7): 952 trabajos de compilación, las auditorías nuevas y la regresión histórica intacta (185 archivos y 1230 huellas). Las declaraciones nuevas auditadas no añaden dependencias de `Classical.choice` ni de `sorryAx`. La formulación editorial de §4.7.5 pasa el tercero excluido como hipótesis explícita para obtener un testigo de la no vacuidad negativa. El cotejo semántico general del capítulo 0 sigue pendiente.
 
 ## Sucesiones racionales y aproximación — v0.2.0
 
@@ -40,12 +57,15 @@ Se preservan todos los archivos certificados, incluido `lakefile.toml` (versión
 
 ## Hoja de ruta
 
-| Versión | Alcance | Estado |
+| Revisión | Alcance | Estado |
 |---|---|---|
-| v0.2.0 | Capítulo 8 — Sucesiones racionales y aproximación | Publicada; núcleo conjuntista certificado |
-| v0.3.0 | Capítulo 9 — El cuerpo de Cauchy | Objetivo previsto; pendiente de formalización y certificación |
+| `v0.2.0` | Capítulo 8 — Sucesiones racionales y aproximación | Publicado y certificado en el corte C08/R03 |
+| `main` | Capítulo 9 — El cuerpo de Cauchy | Formalizado e integrado por el PR #20, con CI satisfactoria en el commit de fusión |
+| `main` | Capítulo 10 — Completitud secuencial, supremo y completación ordenada con densidad racional | Integrado hasta §10.6, con la misma verificación de CI |
+| `main` | Cuatro resultados de los capítulos 0, 1 y 4 | Integrados por el PR #22 y auditados en la CI n.º 27 |
+| Próxima versión certificada | Alcance y etiqueta por definir | Pendiente de publicar un corte propio con su certificado |
 
-La efectividad de la bisección y la computabilidad de los módulos de convergencia y Cauchy quedan como tareas diferenciadas. La completitud del nuevo cuerpo y los isomorfismos de completaciones no se anticipan en la certificación del capítulo 9.
+Quedan fuera de este cierre la efectividad de la bisección, la computabilidad de los módulos de convergencia y Cauchy y los isomorfismos entre completaciones.
 
 ## Prerrequisitos de Cauchy: v0.1.2
 
