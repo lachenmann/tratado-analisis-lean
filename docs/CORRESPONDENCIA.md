@@ -280,3 +280,11 @@ La [tabla del §0.6](COTEJO-C00-S06.md) vincula las 16 entradas de la
 edición pública con sus declaraciones de Lean. Registra los puentes de
 inclusión del grafo, composición e inversión como igualdades de
 triples conjuntistas.
+
+## Cierre del cotejo del capítulo 0
+
+El [cierre del capítulo 0](CIERRE-C00.md) separa el inventario de
+supuestos de §0.1 de los resultados del capítulo y coteja las quince
+entradas de §§0.4–5. Los puentes verifican la igualdad del producto
+cartesiano usado en ambas interfaces y la existencia y unicidad del
+cociente por su fórmula canónica.

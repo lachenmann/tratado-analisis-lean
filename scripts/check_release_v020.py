@@ -60,6 +60,8 @@ POST_C08_SOURCES={
  'tests/SetOrdersAudit.lean',
  'TratadoAnalisis/Chapter0/FunctionManuscriptBridges.lean',
  'tests/FunctionManuscriptBridgesAudit.lean',
+ 'TratadoAnalisis/Chapter0/RelationManuscriptBridges.lean',
+ 'tests/RelationManuscriptBridgesAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
  'tests/IntegerTrichotomyAudit.lean',
  'TratadoAnalisis/Rationals/ExecutableTrichotomy.lean',
@@ -138,6 +140,11 @@ def audit(logdir):
   'unordered_pair_eq_iff','ordered_pair_formula','ordered_pair_eq_iff','cartesian_product_exists_unique')}
  need(set(elementary)==decls and all(set(a)<= {'propext','Quot.sound'} for a in elementary.values()),f'§§0.2–3 axiom audit mismatch: {elementary}')
  print('PASS §§0.2–3: elementary sets and Cartesian product in ZFSet; zero Choice/sorryAx/own axioms',flush=True)
+ relation_bridges=logs(logdir/'RelationManuscriptBridgesAudit-strict.log')
+ decls={'TratadoAnalisis.Chapter0.RelationManuscriptBridges.'+n for n in (
+  'cartesianProductFoundational_eq_prod','quotientSet_exists_unique_by_formula')}
+ need(set(relation_bridges)==decls and all(set(a)<= {'propext','Quot.sound'} for a in relation_bridges.values()),f'§§0.4–5 relation bridge axiom audit mismatch: {relation_bridges}')
+ print('PASS §§0.4–5: exact Cartesian product bridge and canonical quotient existence; zero Choice/sorryAx/own axioms',flush=True)
  function_bridges=logs(logdir/'FunctionManuscriptBridgesAudit-strict.log')
  decls={'TratadoAnalisis.Chapter0.FunctionManuscriptBridges.'+n for n in (
   'functionTriple_iff_graph_subset_and_unique','graph_eq_of_typed_pairs',
