@@ -36,16 +36,24 @@ POST_C08_SOURCES={
  'tests/CauchyCompletionAudit.lean',
  'tests/CauchyPublicAPI.lean',
  'TratadoAnalisis/Foundations/UniqueRuleFunction.lean',
+ 'TratadoAnalisis/Foundations/QuotientPartition.lean',
+ 'tests/QuotientPartitionAudit.lean',
  'TratadoAnalisis/Foundations/BinaryQuotient.lean',
  'tests/UniqueRuleFunctionAudit.lean',
  'tests/BinaryQuotientAudit.lean',
+ 'TratadoAnalisis/Foundations/IndexedFamily.lean',
+ 'tests/IndexedFamilyAudit.lean',
  'TratadoAnalisis/Foundations/FunctionComposition.lean',
  'TratadoAnalisis/Foundations/UnaryQuotient.lean',
  'tests/UnaryQuotientAudit.lean',
  'TratadoAnalisis/Foundations/FunctionInverse.lean',
  'tests/FunctionInverseAudit.lean',
+ 'TratadoAnalisis/Foundations/FunctionImage.lean',
+ 'tests/FunctionImageAudit.lean',
  'TratadoAnalisis/Naturals/IndexedRecursion.lean',
  'tests/IndexedRecursionAudit.lean',
+ 'TratadoAnalisis/Foundations/SetRelations.lean',
+ 'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
  'tests/IntegerTrichotomyAudit.lean',
  'TratadoAnalisis/Rationals/ExecutableTrichotomy.lean',
@@ -102,10 +110,29 @@ def audit(logdir):
   b=baseline(ROOT/ref);g=logs(logdir/(k+'.log'));need(len(b)==n and g==b and not set(g)&set(merged),'Audit mismatch: '+k);merged.update(g);print(f'PASS {k}: {n} exact fingerprints',flush=True)
  current=logs(logdir/'C09.log');need(len(current)>=70 and all(set(a)<= {'propext','Quot.sound'} for a in current.values()),'New C09 axiom audit mismatch');print(f'PASS C09: {len(current)} declarations, including generated/private helpers; zero Choice/sorryAx',flush=True)
  completion=logs(logdir/'C10.log');need(len(completion)>=7 and all(set(a)<= {'propext','Quot.sound'} for a in completion.values()),'New C10 axiom audit mismatch');print(f'PASS C10: {len(completion)} declarations, including generated/private helpers; zero Choice/sorryAx/own axioms',flush=True)
+ quotient_partition=logs(logdir/'QuotientPartitionAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.BinaryQuotient.'+n for n in (
+  'classOf','classOf_eq_iff','quotientSet','mem_quotientSet_iff')}
+ decls.update('TratadoAnalisis.Foundations.QuotientPartition.'+n for n in (
+  'TA_DEF_00015_mem_classOf_iff','TA_PRO_00008_classOf_subset_and_self',
+  'TA_PRO_00009_classOf_eq_of_common_member','TA_PRO_00009_classOf_inter_empty_of_ne',
+  'TA_PRO_00009_classOf_eq_or_inter_empty','IsPartition',
+  'TA_PRO_00010_quotientSet_subset','TA_THM_00003_quotientSet_isPartition'))
+ need(set(quotient_partition)==decls and all(set(a)<= {'propext','Quot.sound'} for a in quotient_partition.values()),'TA-THM-00003 axiom audit mismatch')
+ print('PASS TA-THM-00003: equivalence classes form a partition; zero Choice/sorryAx/own axioms',flush=True)
  rule=logs(logdir/'UniqueRuleFunctionAudit-strict.log')
  decl='TratadoAnalisis.Foundations.RelationalFunctions.TA_PRO_00427_unique_rule_function'
  need(set(rule)=={decl} and set(rule[decl])<= {'propext','Quot.sound'},'TA-PRO-00427 axiom audit mismatch')
  print('PASS TA-PRO-00427: complete statement; zero Choice/sorryAx/own axioms',flush=True)
+ relations=logs(logdir/'SetRelationsAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.SetRelations.'+n for n in (
+  'IsRelation','Relates','relates_mem','relationDomain','relationRange','mem_relationDomain_iff',
+  'mem_relationRange_iff','relationInverse','relates_relationInverse_iff','relationCompose',
+  'relates_relationCompose_iff','TA_PRO_00007_inverse_and_compose_typed','RelReflexive','RelSymmetric',
+  'RelAntisymmetric','RelTransitive','RelTotal','IsEquivalenceRelation',
+  'isEquivalenceRelation_iff_equivalenceOn','composeTriple_value_iff_relates','inverseTriple_value_iff_relates')}
+ need(set(relations)==decls and all(set(a)<= {'propext','Quot.sound'} for a in relations.values()),'TA-DEF-00014 axiom audit mismatch')
+ print('PASS TA-DEF-00009–00014 and TA-PRO-00007: relations on ZFSet; zero Choice/sorryAx/own axioms',flush=True)
  indexed=logs(logdir/'IndexedRecursionAudit-strict.log')
  decls={'TratadoAnalisis.Naturals.Recursion.'+n for n in ('IsIndexedRecursive','TA_COR_00139_indexed_recursion')}
  need(set(indexed)==decls and all(set(a)<= {'propext','Quot.sound'} for a in indexed.values()),'TA-COR-00139 axiom audit mismatch')
@@ -136,6 +163,13 @@ def audit(logdir):
  decls={'TratadoAnalisis.AbstractCompleteness.Equivalences.'+n for n in ('HasInfimumProperty','HasInfimumPropertyPositive','supremum_from_infimum_positive','infimum_from_supremum_positive','TA_COR_00014_four_completeness_formulations_positive','TA_COR_00014_four_completeness_formulations')}
  need(set(four_ways)==decls and all(set(a)<= {'propext','Quot.sound'} for a in four_ways.values()),'TA-COR-00014 axiom audit mismatch')
  print('PASS TA-COR-00014: positive and editorial equivalences; zero Choice/sorryAx/own axioms',flush=True)
+ indexed_family=logs(logdir/'IndexedFamilyAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.IndexedFamily.'+n for n in (
+  'IsIndexedFamily','IsIndexedSetFamily','indexedSetFamily_value_exists_unique','indexedFamilyRange',
+  'mem_indexedFamilyRange_iff','mem_indexedFamilyRange_graph_iff','indexedUnion','indexedInter',
+  'mem_indexedUnion_iff','mem_indexedInter_iff','indexedUnion_subset','indexedFamily_empty')}
+ need(set(indexed_family)==decls and all(set(a)<= {'propext','Quot.sound'} for a in indexed_family.values()),'TA-DEF-00024 axiom audit mismatch')
+ print('PASS TA-DEF-00024: union and ambient intersection of indexed families, including empty index; zero Choice/sorryAx/own axioms',flush=True)
  binary_quotient=logs(logdir/'BinaryQuotientAudit-strict.log')
  decls={'TratadoAnalisis.Foundations.BinaryQuotient.'+n for n in (
   'EquivalenceOn','classOf','classOf_eq_iff','quotientSet','mem_quotientSet_iff',
@@ -164,6 +198,13 @@ def audit(logdir):
   'bijectiveTriple_of_inverse','twoSidedInverse_unique','TA_THM_00004_bijective_iff_existsUnique_inverse')}
  need(set(function_inverse)==decls and all(set(a)<= {'propext','Quot.sound'} for a in function_inverse.values()),'TA-THM-00004 axiom audit mismatch')
  print('PASS TA-THM-00004: bijection iff unique two-sided inverse of triples; zero Choice/sorryAx/own axioms',flush=True)
+ function_image=logs(logdir/'FunctionImageAudit-strict.log')
+ decls={'TratadoAnalisis.Foundations.FunctionImage.'+n for n in (
+  'functionImage','functionPreimage','mem_functionImage_iff','mem_functionPreimage_iff',
+  'functionImage_eq_graph_image','mem_functionPreimage_graph_iff','functionPreimage_union',
+  'functionPreimage_inter','functionPreimage_complement','TA_PRO_00013_preimage_laws')}
+ need(set(function_image)==decls and all(set(a)<= {'propext','Quot.sound'} for a in function_image.values()),'TA-PRO-00013 axiom audit mismatch')
+ print('PASS TA-PRO-00013: graph image, preimage and the three preimage laws; zero Choice/sorryAx/own axioms',flush=True)
  need(len(merged)==1230 and merged==baseline(C/'AXIOMAS.txt'),'Aggregate mismatch');need(Counter(merged.values())==Counter({('Quot.sound','propext'):1150,('Classical.choice','Quot.sound','propext'):65,('Quot.sound',):6,('propext',):4,():5}),'Axiom distribution mismatch');print('PASS-RELEASE-CANDIDATE-v0.2.0: 1230/1230; 65 historical Choice; zero new Choice; zero sorryAx',flush=True)
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
