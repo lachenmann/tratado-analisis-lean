@@ -273,3 +273,10 @@ exigen pertenencia al subconjunto y las cotas pertenencia al portador.
 Supremo e ínfimo se prueban únicos si existen, sin postular existencia.
 La [auditoría](../tests/SetOrdersAudit.lean) no importa los cuerpos
 ordenados ni la construcción de Dedekind.
+
+## Cotejo del §0.6 — funciones
+
+La [tabla del §0.6](COTEJO-C00-S06.md) vincula las 16 entradas de la
+edición pública con sus declaraciones de Lean. Registra los puentes de
+inclusión del grafo, composición e inversión como igualdades de
+triples conjuntistas.
