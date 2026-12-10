@@ -241,3 +241,24 @@ el complemento, además, su existencia en el codominio. La
 [auditoría](../tests/FunctionImageAudit.lean) coteja las tres leyes literales,
 la compatibilidad de la imagen con `FamilyImage` y una preimagen para una
 función no inyectiva.
+
+## Desarrollo posterior al corte v0.2.0 — conjuntos elementales
+
+El módulo [`Chapter0.ElementarySets`](../TratadoAnalisis/Chapter0/ElementarySets.lean)
+coteja §§0.2–3 sobre `ZFSet`. Los controles originales sobre `Set α` se
+conservan sin cambios.
+
+- TA-PRO-00001, TA-PRO-00002 y TA-THM-00001: reflexividad y transitividad
+  de la inclusión y extensionalidad por doble inclusión.
+- TA-PRO-00003 y TA-PRO-00004: existencia y unicidad del vacío por
+  separación en un ambiente, y su inclusión en todo conjunto.
+- §§0.2.9–14: fórmulas de pertenencia y disjunción.
+- §§0.3.1–7: singletons, par no ordenado, representación de Kuratowski,
+  igualdad del par ordenado y existencia y unicidad del producto por su
+  fórmula de pertenencia. Se reutiliza el producto de `ZFSet`, definido
+  por separación en el doble conjunto potencia de la unión. La convención
+  para triples se usa en `Foundations.FunctionTriple`.
+
+La [auditoría](../tests/ElementarySetsAudit.lean) cubre las catorce
+declaraciones nuevas. Estos puentes no formalizan los axiomas de ZF desde
+cero ni alteran los certificados históricos.
