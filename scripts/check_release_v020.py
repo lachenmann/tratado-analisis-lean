@@ -132,7 +132,7 @@ def audit(logdir):
   'empty_exists_unique_from','TA_PRO_00003_empty_exists_unique','TA_PRO_00004_empty_subset',
   'binary_membership_laws','mem_powerset_iff','DisjointSets','singleton_eq_iff',
   'unordered_pair_eq_iff','ordered_pair_formula','ordered_pair_eq_iff','cartesian_product_exists_unique')}
- need(set(elementary)==decls and all(set(a)<= {'propext','Quot.sound'} for a in elementary.values()),'§§0.2–3 axiom audit mismatch')
+ need(set(elementary)==decls and all(set(a)<= {'propext','Quot.sound'} for a in elementary.values()),f'§§0.2–3 axiom audit mismatch: {elementary}')
  print('PASS §§0.2–3: elementary sets and Cartesian product in ZFSet; zero Choice/sorryAx/own axioms',flush=True)
  relations=logs(logdir/'SetRelationsAudit-strict.log')
  decls={'TratadoAnalisis.Foundations.SetRelations.'+n for n in (
