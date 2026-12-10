@@ -101,16 +101,38 @@ theorem ordered_pair_formula (a b : ZFSet.{u}) :
 
 theorem ordered_pair_eq_iff {a b c d : ZFSet.{u}} :
     ZFSet.pair a b = ZFSet.pair c d ↔ a = c ∧ b = d :=
-  ZFSet.pair_inj
+  ⟨ZFSet.pair_injective, fun ⟨h₁, h₂⟩ => by rw [h₁, h₂]⟩
 
 /-- §§0.3.6–7: el producto existente es el conjunto determinado por la fórmula. -/
 theorem cartesian_product_exists_unique (A B : ZFSet.{u}) :
     ∃! X : ZFSet.{u}, ∀ p : ZFSet.{u},
       p ∈ X ↔ ∃ a ∈ A, ∃ b ∈ B, p = ZFSet.pair a b := by
-  refine ⟨ZFSet.prod A B, fun _ => ZFSet.mem_prod, ?_⟩
+  have hProd (p : ZFSet.{u}) :
+      p ∈ ZFSet.prod A B ↔ ∃ a ∈ A, ∃ b ∈ B, p = ZFSet.pair a b := by
+    rw [ZFSet.prod, ZFSet.pairSep, ZFSet.mem_sep]
+    constructor
+    · rintro ⟨_, a, ha, b, hb, hp, _⟩
+      exact ⟨a, ha, b, hb, hp⟩
+    · rintro ⟨a, ha, b, hb, rfl⟩
+      refine ⟨?_, a, ha, b, hb, rfl, True.intro⟩
+      apply ZFSet.mem_powerset.mpr
+      intro U hU
+      rw [ZFSet.pair] at hU
+      rcases ZFSet.mem_pair.mp hU with rfl | rfl
+      · apply ZFSet.mem_powerset.mpr
+        intro x hx
+        have he : x = a := ZFSet.mem_singleton.mp hx
+        subst x
+        exact ZFSet.mem_union.mpr (Or.inl ha)
+      · apply ZFSet.mem_powerset.mpr
+        intro x hx
+        rcases ZFSet.mem_pair.mp hx with rfl | rfl
+        · exact ZFSet.mem_union.mpr (Or.inl ha)
+        · exact ZFSet.mem_union.mpr (Or.inr hb)
+  refine ⟨ZFSet.prod A B, hProd, ?_⟩
   intro X hX
   apply ZFSet.ext
   intro p
-  exact (hX p).trans ZFSet.mem_prod.symm
+  exact (hX p).trans (hProd p).symm
 
 end TratadoAnalisis.Chapter0.ElementarySets

@@ -21,18 +21,17 @@ def IsTotalOrder (A R : ZFSet.{u}) : Prop :=
 def Strict (R a b : ZFSet.{u}) : Prop := Relates R a b ∧ a ≠ b
 
 def strictOrderGraph (A R : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (Strict R) A A
+  ZFSet.sep (fun p => ∃ a ∈ A, ∃ b ∈ A, p = ZFSet.pair a b ∧ a ≠ b) R
 
 theorem relates_strictOrderGraph_iff {A R a b : ZFSet.{u}} :
     Relates (strictOrderGraph A R) a b ↔ a ∈ A ∧ b ∈ A ∧ Strict R a b := by
-  change ZFSet.pair a b ∈ ZFSet.pairSep (Strict R) A A ↔ _
   constructor
   · intro h
-    obtain ⟨x, hx, y, hy, hp, hs⟩ := ZFSet.mem_pairSep.mp h
+    obtain ⟨hR, x, hx, y, hy, hp, hne⟩ := ZFSet.mem_sep.mp h
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_injective hp
-    exact ⟨hx, hy, hs⟩
-  · rintro ⟨ha, hb, h⟩
-    exact ZFSet.mem_pairSep.mpr ⟨a, ha, b, hb, rfl, h⟩
+    exact ⟨hx, hy, hR, hne⟩
+  · rintro ⟨ha, hb, hR, hne⟩
+    exact ZFSet.mem_sep.mpr ⟨hR, a, ha, b, hb, rfl, hne⟩
 
 theorem strict_irrefl (R a : ZFSet.{u}) : ¬ Strict R a a :=
   fun h => h.2 rfl
