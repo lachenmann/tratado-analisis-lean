@@ -101,7 +101,7 @@ theorem ordered_pair_formula (a b : ZFSet.{u}) :
 
 theorem ordered_pair_eq_iff {a b c d : ZFSet.{u}} :
     ZFSet.pair a b = ZFSet.pair c d ↔ a = c ∧ b = d :=
-  ⟨ZFSet.pair_injective, fun ⟨h₁, h₂⟩ => by rw [h₁, h₂]⟩
+  ⟨(fun h => ZFSet.pair_injective h), fun ⟨h₁, h₂⟩ => by rw [h₁, h₂]⟩
 
 /-- §§0.3.6–7: el producto existente es el conjunto determinado por la fórmula. -/
 theorem cartesian_product_exists_unique (A B : ZFSet.{u}) :
