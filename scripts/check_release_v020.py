@@ -57,6 +57,10 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Naturals/Chapter01Order.lean',
  'TratadoAnalisis/Naturals/Chapter01OrderedLaws.lean',
  'tests/Chapter01Audit.lean',
+ 'TratadoAnalisis/Integers/Chapter02Arithmetic.lean',
+ 'TratadoAnalisis/Integers/Chapter02Embedding.lean',
+ 'TratadoAnalisis/Integers/Chapter02Representatives.lean',
+ 'tests/Chapter02Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -204,6 +208,26 @@ def audit(logdir):
  need(set(chapter01)==decls and chapter01['TratadoAnalisis.Naturals.Chapter01OrderedLaws.firstNatCode']==()
   and all(set(a)<= {'propext','Quot.sound'} for a in chapter01.values()),f'Chapter 1 axiom audit mismatch: {chapter01}')
  print('PASS Chapter 1: foundational graphs, arithmetic, order and bounded minimum search; zero Choice/sorryAx/own axioms',flush=True)
+ chapter02=logs(logdir/'Chapter02Audit-strict.log')
+ decls={f'TratadoAnalisis.Integers.{module}.{name}' for module,names in {
+  'Chapter02Arithmetic': (
+   'intNeg_class_swap','intNegTriple_exists_unique','IntSub',
+   'intSubGraph','mem_intSubGraph_iff','intSubGraph_isFunc',
+   'intSub_iff_add','intAdd_equation_solution','intAdd_equation_exists_unique',
+  ),
+  'Chapter02Embedding': (
+   'intEmbedTriple','intEmbedTriple_isFunction','intEmbedTriple_value_iff_graph',
+   'intEmbedTriple_value_iff','intEmbedTriple_injective','intEmbedTriple_zero',
+   'intEmbedTriple_one','intEmbedTriple_add','intEmbedTriple_mul',
+   'intEmbedTriple_le_iff',
+  ),
+  'Chapter02Representatives': (
+   'intRel_pair_iff','intClass_eq_iff_cross_add','IntPositiveWitness',
+   'IntNegativeWitness','int_sign_normal_form_graph','intLE_class_iff_cross_add',
+  ),
+ }.items() for name in names}
+ need(set(chapter02)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter02.values()),f'Chapter 2 axiom audit mismatch: {chapter02}')
+ print('PASS Chapter 2: integer subtraction and additive equations, graph embedding, signed normal form and order on representatives; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
