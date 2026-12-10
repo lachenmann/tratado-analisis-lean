@@ -151,27 +151,24 @@ theorem exists_boundedNatCodeTest (P : Nat → Prop)
         exact (hn hp).elim
   | succ b ih =>
     obtain ⟨test, ht⟩ := ih
+    have extend (v : Bool) (hv : v = true ↔ P (b + 1)) :
+        ∃ next : Nat → Bool, ∀ k, k ≤ b + 1 → (next k = true ↔ P k) := by
+      refine ⟨fun k => if k = b + 1 then v else test k, ?_⟩
+      intro k hk
+      change (if k = b + 1 then v else test k) = true ↔ P k
+      by_cases he : k = b + 1
+      · rw [if_pos he, he]
+        exact hv
+      · rw [if_neg he]
+        exact ht k (by omega)
     rcases hP (b + 1) with hp | hn
-    · refine ⟨fun k => if k = b + 1 then true else test k, ?_⟩
-      intro k hk
-      by_cases he : k = b + 1
-      · subst k
-        rw [if_pos rfl]
-        exact ⟨fun _ => hp, fun _ => rfl⟩
-      · rw [if_neg he]
-        exact ht k (by omega)
-    · refine ⟨fun k => if k = b + 1 then false else test k, ?_⟩
-      intro k hk
-      by_cases he : k = b + 1
-      · subst k
-        rw [if_pos rfl]
-        constructor
-        · intro h
-          cases h
-        · intro hp
-          exact (hn hp).elim
-      · rw [if_neg he]
-        exact ht k (by omega)
+    · exact extend true ⟨fun _ => hp, fun _ => rfl⟩
+    · apply extend false
+      constructor
+      · intro h
+        cases h
+      · intro hp
+        exact (hn hp).elim
 
 /-- §1.6.14, versión ejecutable: un test correcto en el prefijo dado
     devuelve un código cuya representación es mínima en todo el conjunto. -/
