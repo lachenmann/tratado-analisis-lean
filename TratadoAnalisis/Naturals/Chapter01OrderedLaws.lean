@@ -135,12 +135,20 @@ theorem exists_boundedNatCodeTest (P : Nat → Prop)
   induction b with
   | zero =>
     rcases hP 0 with hp | hn
-    · exact ⟨fun _ => true, fun k hk =>
-        have he : k = 0 := by omega
-        ⟨fun _ => he.symm ▸ hp, fun _ => rfl⟩⟩
-    · exact ⟨fun _ => false, fun k hk =>
-        have he : k = 0 := by omega
-        ⟨fun h => nomatch h, fun hp => (hn (he ▸ hp)).elim⟩⟩
+    · refine ⟨fun _ => true, ?_⟩
+      intro k hk
+      have he : k = 0 := by omega
+      subst k
+      exact ⟨fun _ => hp, fun _ => rfl⟩
+    · refine ⟨fun _ => false, ?_⟩
+      intro k hk
+      have he : k = 0 := by omega
+      subst k
+      constructor
+      · intro h
+        cases h
+      · intro hp
+        exact (hn hp).elim
   | succ b ih =>
     obtain ⟨test, ht⟩ := ih
     rcases hP (b + 1) with hp | hn
@@ -148,16 +156,22 @@ theorem exists_boundedNatCodeTest (P : Nat → Prop)
       intro k hk
       by_cases he : k = b + 1
       · subst k
-        simpa only [if_pos rfl] using (show true = true ↔ P (b + 1) from
-          ⟨fun _ => hp, fun _ => rfl⟩)
-      · simpa only [if_neg he] using ht k (by omega)
+        rw [if_pos rfl]
+        exact ⟨fun _ => hp, fun _ => rfl⟩
+      · rw [if_neg he]
+        exact ht k (by omega)
     · refine ⟨fun k => if k = b + 1 then false else test k, ?_⟩
       intro k hk
       by_cases he : k = b + 1
       · subst k
-        simpa only [if_pos rfl] using (show false = true ↔ P (b + 1) from
-          ⟨fun h => nomatch h, fun hp => (hn hp).elim⟩)
-      · simpa only [if_neg he] using ht k (by omega)
+        rw [if_pos rfl]
+        constructor
+        · intro h
+          cases h
+        · intro hp
+          exact (hn hp).elim
+      · rw [if_neg he]
+        exact ht k (by omega)
 
 /-- §1.6.14, versión ejecutable: un test correcto en el prefijo dado
     devuelve un código cuya representación es mínima en todo el conjunto. -/
