@@ -58,6 +58,8 @@ POST_C08_SOURCES={
  'tests/ElementarySetsAudit.lean',
  'TratadoAnalisis/Chapter0/SetOrders.lean',
  'tests/SetOrdersAudit.lean',
+ 'TratadoAnalisis/Chapter0/FunctionManuscriptBridges.lean',
+ 'tests/FunctionManuscriptBridgesAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
  'tests/IntegerTrichotomyAudit.lean',
  'TratadoAnalisis/Rationals/ExecutableTrichotomy.lean',
@@ -136,6 +138,12 @@ def audit(logdir):
   'unordered_pair_eq_iff','ordered_pair_formula','ordered_pair_eq_iff','cartesian_product_exists_unique')}
  need(set(elementary)==decls and all(set(a)<= {'propext','Quot.sound'} for a in elementary.values()),f'§§0.2–3 axiom audit mismatch: {elementary}')
  print('PASS §§0.2–3: elementary sets and Cartesian product in ZFSet; zero Choice/sorryAx/own axioms',flush=True)
+ function_bridges=logs(logdir/'FunctionManuscriptBridgesAudit-strict.log')
+ decls={'TratadoAnalisis.Chapter0.FunctionManuscriptBridges.'+n for n in (
+  'functionTriple_iff_graph_subset_and_unique','graph_eq_of_typed_pairs',
+  'composeTriple_eq_relationCompose_triple','inverseTriple_eq_relationInverse_triple')}
+ need(set(function_bridges)==decls and all(set(a)<= {'propext','Quot.sound'} for a in function_bridges.values()),f'§0.6 graph bridge axiom audit mismatch: {function_bridges}')
+ print('PASS §0.6: exact graph typing, composition and inversion; zero Choice/sorryAx/own axioms',flush=True)
  orders=logs(logdir/'SetOrdersAudit-strict.log')
  decls={'TratadoAnalisis.Chapter0.SetOrders.'+n for n in (
   'IsPreorder','IsPartialOrder','IsTotalOrder','Strict',
