@@ -100,6 +100,28 @@ Módulos bajo `TratadoAnalisis`. Los módulos abstractos tienen los namespaces `
 
 Las leyes naturales y las leyes de suma/producto de numerales usan inducciones sobre códigos Nat locales y transporte a grafos conjuntistas, no la sustitución del portador. En TA-PRO-00170 la parte ejecutable exige códigos explícitos. El tercero excluido se recibe expresamente para buen orden y para los puentes de no vaciedad de las equivalencias de completitud. Las 94 consultas adicionales se fijan en el certificado v0.1.2; véanse [P01](PREREQUISITES-P01.md), [P02](PREREQUISITES-P02.md), [P03](PREREQUISITES-P03.md), [P04](PREREQUISITES-P04.md).
 
+## Desarrollo posterior al corte v0.2.0 — relaciones
+
+| ID | Ítem | Declaraciones Lean |
+|---|---|---|
+| TA-DEF-00009 | §0.4.1 | `IsRelation`, `Relates` |
+| TA-DEF-00010 | §0.4.2 | `relationDomain`, `relationRange` y sus fórmulas de pertenencia |
+| TA-DEF-00011 | §0.4.3 | `relationInverse`, `relates_relationInverse_iff` |
+| TA-DEF-00012 | §0.4.4 | `relationCompose`, `relates_relationCompose_iff` |
+| TA-PRO-00007 | §0.4.5 | `TA_PRO_00007_inverse_and_compose_typed` |
+| TA-DEF-00013 | §0.4.6 | `RelReflexive`, `RelSymmetric`, `RelAntisymmetric`, `RelTransitive`, `RelTotal` |
+| TA-DEF-00014 | §0.4.7 | `IsEquivalenceRelation`, `isEquivalenceRelation_iff_equivalenceOn` |
+
+El módulo [`Foundations.SetRelations`](../TratadoAnalisis/Foundations/SetRelations.lean)
+construye relaciones como conjuntos de pares. La composición retiene el
+testigo en el conjunto intermedio y la inversa intercambia los pares.
+Se comprueba el acuerdo con la composición y la inversa de triples
+funcionales sobre los pares de sus portadores. La
+[auditoría](../tests/SetRelationsAudit.lean) coteja, entre otras cosas, una
+relación que asigna dos salidas distintas a la misma entrada, el sentido
+de la composición y el uso de una equivalencia por pares para formar
+clases.
+
 ## Desarrollo posterior al corte v0.2.0 — tricotomía de los enteros
 
 | ID | Prueba humana | Módulo | Declaraciones principales |
@@ -131,6 +153,30 @@ simultánea por fracciones de distinta escala y con denominadores de signo
 opuesto. No se define una extracción ejecutable de códigos de un racional
 conjuntista.
 
+## Desarrollo posterior al corte v0.2.0 — clases, particiones y cocientes
+
+| ID | Ítem | Declaraciones Lean |
+|---|---|---|
+| TA-DEF-00015 | §0.5.1 | `classOf`, `TA_DEF_00015_mem_classOf_iff` |
+| TA-PRO-00008 | §0.5.2 | `TA_PRO_00008_classOf_subset_and_self` |
+| TA-LEM-00003 | §0.5.3 | `classOf_eq_iff` |
+| TA-PRO-00009 | §0.5.4 | `TA_PRO_00009_classOf_eq_of_common_member`, `TA_PRO_00009_classOf_inter_empty_of_ne`, `TA_PRO_00009_classOf_eq_or_inter_empty` |
+| TA-DEF-00016 | §0.5.5 | `IsPartition` |
+| TA-THM-00003 | §0.5.6 | `TA_THM_00003_quotientSet_isPartition` |
+| TA-DEF-00017 | §0.5.7 | `quotientSet`, `mem_quotientSet_iff` |
+| TA-PRO-00010 | §0.5.8 | `TA_PRO_00010_quotientSet_subset` |
+
+El módulo [`Foundations.QuotientPartition`](../TratadoAnalisis/Foundations/QuotientPartition.lean)
+reutiliza el cociente y el criterio de igualdad de clases de
+`Foundations.BinaryQuotient`. El manuscrito escribe `x ∼ a`;
+la implementación de la clase usa `a ∼ x`. La simetría identifica ambas.
+La formulación disyuntiva de §0.5.4 recibe tercero excluido como
+hipótesis explícita; para probar que el cociente es una partición basta
+que los bloques distintos sean disjuntos, lo que no requiere esa hipótesis.
+La [auditoría](../tests/QuotientPartitionAudit.lean) coteja las condiciones
+editoriales de la partición y los casos de portador vacío y de una sola
+clase.
+
 ## Desarrollo posterior al corte v0.2.0 — composición y descenso unario
 
 | ID | Prueba humana | Módulo | Declaraciones principales |
@@ -150,6 +196,20 @@ simultánea de representantes. La [auditoría](../tests/UnaryQuotientAudit.lean)
 coteja el enunciado completo y prueba los casos de dominio vacío y función
 constante con todos los elementos equivalentes.
 
+## Desarrollo posterior al corte v0.2.0 — familias indexadas
+
+| ID | Módulo | Declaraciones principales |
+|---|---|---|
+| TA-DEF-00024 (§0.6.16) | [`Foundations.IndexedFamily`](../TratadoAnalisis/Foundations/IndexedFamily.lean) | `IsIndexedFamily`, `IsIndexedSetFamily`, `mem_indexedFamilyRange_graph_iff`, `indexedUnion`, `indexedInter`, `indexedFamily_empty` |
+
+La familia se representa como un triple funcional. Para subconjuntos de
+`U`, la unión es la unión del rango del grafo y la intersección se
+construye por Separación en `U`. Con índices vacíos, la unión es vacía y
+la intersección es `U`. La [auditoría](../tests/IndexedFamilyAudit.lean)
+comprueba las fórmulas de pertenencia, la compatibilidad del rango con
+`FamilyImage` y que una familia de un solo índice recupera su valor al
+tomar la unión o la intersección.
+
 ## Desarrollo posterior al corte v0.2.0 — invertibilidad de funciones
 
 | ID | Prueba humana | Módulo | Declaraciones principales |
@@ -166,3 +226,18 @@ cuando se aporta una prueba de biyectividad. La
 identidades en el enunciado, la caracterización por pares del grafo,
 una biyección entre conjuntos unitarios y la imposibilidad de una
 inversa para la función del vacío a un conjunto unitario.
+
+## Desarrollo posterior al corte v0.2.0 — imagen y preimagen
+
+| ID | Prueba humana | Módulo | Declaraciones principales |
+|---|---|---|---|
+| TA-DEF-00021 (§0.6.9) | — | [`Foundations.FunctionImage`](../TratadoAnalisis/Foundations/FunctionImage.lean) | `functionImage`, `functionPreimage`, `mem_functionImage_iff`, `mem_functionPreimage_iff` |
+| TA-PRO-00013 (§0.6.10) | TA-PRF-00020 | `Foundations.FunctionImage` | `functionPreimage_union`, `functionPreimage_inter`, `functionPreimage_complement`, `TA_PRO_00013_preimage_laws` |
+
+La imagen se separa en el codominio y la preimagen, en el dominio.
+Ambas se leen en el grafo del triple, sin extraer una función tipada ni
+usar una inversa. Para la intersección se usa la unicidad del valor; para
+el complemento, además, su existencia en el codominio. La
+[auditoría](../tests/FunctionImageAudit.lean) coteja las tres leyes literales,
+la compatibilidad de la imagen con `FamilyImage` y una preimagen para una
+función no inyectiva.
