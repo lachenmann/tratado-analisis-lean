@@ -166,15 +166,9 @@ theorem natMul_zero_iff {a b : ZFSet.{u}}
     obtain ⟨B, rfl⟩ := exists_natEncode_eq_of_mem hb
     have ez : (natEncode (A * B) : ZFSet.{u}) = natEncode 0 :=
       (natMulGraph_natEncode_value_iff.mp h).symm
-    have hzero : A * B = 0 := natEncode_injective ez
-    cases A with
-    | zero => exact Or.inl rfl
-    | succ A =>
-        cases B with
-        | zero => exact Or.inr rfl
-        | succ B =>
-            rw [Nat.mul_succ] at hzero
-            omega
+    rcases Nat.mul_eq_zero.mp (natEncode_injective ez) with hA | hB
+    · exact Or.inl (by rw [hA, natEncode_zero])
+    · exact Or.inr (by rw [hB, natEncode_zero])
   · rintro (rfl | rfl)
     · exact natMul_zero_left hb
     · exact natMulGraph_zero ha
