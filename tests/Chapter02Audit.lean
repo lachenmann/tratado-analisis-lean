@@ -42,7 +42,7 @@ example :
 
 /- Prueba puntual de la preservación de 1 + 1 usando ambos grafos. -/
 example : IntAdd (intOne : ZFSet.{u}) intOne (intPositiveForm 2) := by
-  refine intEmbedTriple_add intEmbedTriple_one intEmbedTriple_one ?_ ?_
+  refine intEmbedTriple_add (c := natEncode 2) intEmbedTriple_one intEmbedTriple_one ?_ ?_
   · exact intEmbedTriple_value_iff_graph.mpr (intEmbedGraph_natEncode 2)
   · exact natAddGraph_natEncode 1 1
 
