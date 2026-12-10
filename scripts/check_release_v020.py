@@ -56,6 +56,8 @@ POST_C08_SOURCES={
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
  'tests/ElementarySetsAudit.lean',
+ 'TratadoAnalisis/Chapter0/SetOrders.lean',
+ 'tests/SetOrdersAudit.lean',
  'TratadoAnalisis/Integers/Trichotomy.lean',
  'tests/IntegerTrichotomyAudit.lean',
  'TratadoAnalisis/Rationals/ExecutableTrichotomy.lean',
@@ -134,6 +136,16 @@ def audit(logdir):
   'unordered_pair_eq_iff','ordered_pair_formula','ordered_pair_eq_iff','cartesian_product_exists_unique')}
  need(set(elementary)==decls and all(set(a)<= {'propext','Quot.sound'} for a in elementary.values()),'§§0.2–3 axiom audit mismatch')
  print('PASS §§0.2–3: elementary sets and Cartesian product in ZFSet; zero Choice/sorryAx/own axioms',flush=True)
+ orders=logs(logdir/'SetOrdersAudit-strict.log')
+ decls={'TratadoAnalisis.Chapter0.SetOrders.'+n for n in (
+  'IsPreorder','IsPartialOrder','IsTotalOrder','Strict',
+  'strictOrderGraph','relates_strictOrderGraph_iff','strict_irrefl','strict_trans',
+  'strict_trichotomy','IsUpperBound','IsLowerBound','IsBoundedAbove',
+  'IsBoundedBelow','IsMaximum','IsMinimum','maximum_unique',
+  'minimum_unique','IsSupremum','IsInfimum','supremum_unique',
+  'infimum_unique','supremum_exists_unique_of_exists','infimum_exists_unique_of_exists')}
+ need(set(orders)==decls and all(set(a)<= {'propext','Quot.sound'} for a in orders.values()),'§0.7 axiom audit mismatch')
+ print('PASS §0.7: orders, bounds and uniqueness of extrema in ZFSet; zero Choice/sorryAx/own axioms',flush=True)
  relations=logs(logdir/'SetRelationsAudit-strict.log')
  decls={'TratadoAnalisis.Foundations.SetRelations.'+n for n in (
   'IsRelation','Relates','relates_mem','relationDomain','relationRange','mem_relationDomain_iff',

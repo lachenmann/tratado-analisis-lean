@@ -262,3 +262,14 @@ conservan sin cambios.
 La [auditoría](../tests/ElementarySetsAudit.lean) cubre las catorce
 declaraciones nuevas. Estos puentes no formalizan los axiomas de ZF desde
 cero ni alteran los certificados históricos.
+
+## Desarrollo posterior al corte v0.2.0 — órdenes conjuntistas
+
+[`Chapter0.SetOrders`](../TratadoAnalisis/Chapter0/SetOrders.lean)
+coteja §0.7 sobre conjuntos de pares de `Foundations.SetRelations`.
+Incluye el orden estricto como grafo, irreflexividad, transitividad y
+tricotomía con el caso de igualdad explícito. Los máximos y mínimos
+exigen pertenencia al subconjunto y las cotas pertenencia al portador.
+Supremo e ínfimo se prueban únicos si existen, sin postular existencia.
+La [auditoría](../tests/SetOrdersAudit.lean) no importa los cuerpos
+ordenados ni la construcción de Dedekind.
