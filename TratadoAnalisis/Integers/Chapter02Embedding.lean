@@ -79,7 +79,7 @@ theorem intEmbedTriple_add {a b c x y z : ZFSet.{u}}
   subst c
   rw [(intEmbedTriple_value_iff.mp ha).2, (intEmbedTriple_value_iff.mp hb).2,
     (intEmbedTriple_value_iff.mp hc).2]
-  exact (intEmbedGraph_add_nat A B).2.2.2
+  exact (intEmbedGraph_add_nat.{u} A B).2.2.2
 
 /-- §2.7.2: el diagrama del producto conmuta para todos los valores de los grafos. -/
 theorem intEmbedTriple_mul {a b c x y z : ZFSet.{u}}
@@ -94,7 +94,7 @@ theorem intEmbedTriple_mul {a b c x y z : ZFSet.{u}}
   subst c
   rw [(intEmbedTriple_value_iff.mp ha).2, (intEmbedTriple_value_iff.mp hb).2,
     (intEmbedTriple_value_iff.mp hc).2]
-  exact (intEmbedGraph_mul_nat A B).2.2.2
+  exact (intEmbedGraph_mul_nat.{u} A B).2.2.2
 
 /-- §2.9.5: preservación y reflexión del orden por el mismo triple. -/
 theorem intEmbedTriple_le_iff {a b x y : ZFSet.{u}}
