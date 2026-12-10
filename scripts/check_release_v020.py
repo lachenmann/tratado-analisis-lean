@@ -52,6 +52,11 @@ POST_C08_SOURCES={
  'tests/FunctionImageAudit.lean',
  'TratadoAnalisis/Naturals/IndexedRecursion.lean',
  'tests/IndexedRecursionAudit.lean',
+ 'TratadoAnalisis/Naturals/Chapter01Foundations.lean',
+ 'TratadoAnalisis/Naturals/Chapter01Arithmetic.lean',
+ 'TratadoAnalisis/Naturals/Chapter01Order.lean',
+ 'TratadoAnalisis/Naturals/Chapter01OrderedLaws.lean',
+ 'tests/Chapter01Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -174,6 +179,31 @@ def audit(logdir):
  decls={'TratadoAnalisis.Naturals.Recursion.'+n for n in ('IsIndexedRecursive','TA_COR_00139_indexed_recursion')}
  need(set(indexed)==decls and all(set(a)<= {'propext','Quot.sound'} for a in indexed.values()),'TA-COR-00139 axiom audit mismatch')
  print('PASS TA-COR-00139: complete statement; zero Choice/sorryAx/own axioms',flush=True)
+ chapter01=logs(logdir/'Chapter01Audit-strict.log')
+ decls={f'TratadoAnalisis.Naturals.{module}.{name}' for module,names in {
+  'Chapter01Foundations': (
+   'omegaTA_set_induction','restrictGraphFoundational_eq_inter','restrictGraphFoundational_exists_unique',
+  ),
+  'Chapter01Arithmetic': (
+   'natAdd_zero_left','natAdd_succ_left','natAdd_assoc',
+   'natAdd_comm','natAdd_cancel_right','natAdd_zero_iff',
+   'natMul_zero_left','natMul_succ_left','natMul_one_left',
+   'natMul_one_right','natAdd_mul','natMul_zero_iff',
+  ),
+  'Chapter01Order': (
+   'natLETA_iff_subset','natStrict_iff_proper_subset','mem_add_succ',
+   'natStrongInduction',
+  ),
+  'Chapter01OrderedLaws': (
+   'natAdd_le_add_right','natAdd_lt_add_right','natMul_le_mul_right',
+   'natMul_lt_mul_right','nat_well_order_of_decidable_membership',
+   'firstNatCode','firstNatCode_spec','exists_boundedNatCodeTest',
+   'firstNatCode_minimum',
+  ),
+ }.items() for name in names}
+ need(set(chapter01)==decls and chapter01['TratadoAnalisis.Naturals.Chapter01OrderedLaws.firstNatCode']==()
+  and all(set(a)<= {'propext','Quot.sound'} for a in chapter01.values()),f'Chapter 1 axiom audit mismatch: {chapter01}')
+ print('PASS Chapter 1: foundational graphs, arithmetic, order and bounded minimum search; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
