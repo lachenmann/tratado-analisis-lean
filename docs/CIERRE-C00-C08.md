@@ -17,7 +17,7 @@ como teoremas pendientes. El cotejo no cambia la release v0.2.0.
 | Capítulo 5 | [Cotejo de las cortaduras de Dedekind](CIERRE-C05.md) y [auditoría](../tests/Chapter05Audit.lean) | Las 15 entradas numeradas están cotejadas, incluida la decisión de pertenencia a α₂ sobre nombres racionales y la inclusión propia de la imagen de ℚ. |
 | Capítulo 6 | [Cotejo de la aritmética de las cortaduras](CIERRE-C06.md) y [auditoría](../tests/Chapter06Audit.lean) | Las 68 entradas y el control fundacional están cotejados. Las operaciones y la incrustación usan los triples canónicos, sin recurrir a la completitud de Dedekind. |
 | Capítulo 7 | [Cotejo de la completitud de Dedekind](CIERRE-C07.md) y [auditoría](../tests/Chapter07Audit.lean) | Las 12 entradas numeradas y la función conjuntista del supremo están cotejadas. La completación y su imagen densa usan la incrustación canónica, y el cuadrado de α₂ usa el producto de Dedekind. |
-| Capítulo 8 | [Corte conjuntista C08](TA-LEAN-0011-C08.md) y verificación acumulativa de la incompletitud secuencial | Demostrar la efectividad en códigos de la bisección y su acuerdo con el grafo existente. Registrar por separado el cotejo literal de las variantes de prueba y toda afirmación adicional de computabilidad. |
+| Capítulo 8 | [Cotejo de sucesiones racionales y aproximación](CIERRE-C08.md) y [auditoría](../tests/Chapter08Audit.lean) | Los 27 resultados y la entrada de notación están cotejados. Se verifican la bisección sobre códigos, su acuerdo con los grafos certificados y el primer índice de anchura como módulo de Cauchy. |
 
 Una etapa se puede dar por cerrada cuando el cotejo identifica las
 declaraciones correspondientes, las pruebas nuevas pasan en Lean y el

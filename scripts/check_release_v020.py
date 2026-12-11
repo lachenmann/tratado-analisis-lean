@@ -82,6 +82,11 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Dedekind/Chapter07CutPosition.lean',
  'TratadoAnalisis/Dedekind/Chapter07Supremum.lean',
  'tests/Chapter07Audit.lean',
+ 'TratadoAnalisis/Cauchy/Chapter08Bisection.lean',
+ 'TratadoAnalisis/Cauchy/Chapter08EffectiveModuli.lean',
+ 'TratadoAnalisis/Cauchy/Chapter08FractionCodes.lean',
+ 'TratadoAnalisis/Cauchy/Chapter08Width.lean',
+ 'tests/Chapter08Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -358,6 +363,33 @@ def audit(logdir):
  }.items() for name in names}
  need(set(chapter07)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter07.values()),f'Chapter 7 axiom audit mismatch: {chapter07}')
  print(f'PASS Chapter 7: {len(chapter07)} declarations on the Dedekind supremum triple, rational completion and cut position; zero Choice/sorryAx/own axioms',flush=True)
+ chapter08=logs(logdir/'Chapter08Audit-strict.log')
+ decls={f'TratadoAnalisis.Cauchy.{module}.{name}' for module,names in {
+  'Chapter08Bisection': (
+   'fractionPairValue', 'bisectStepCodes', 'bisectStepCodes_spec', 'bisectStepCodes_value',
+   'bisectStepCodes_congr', 'bisectIterateCodes', 'bisectIterateCodes_congr', 'bisectStatesCodes',
+   'bisectStatesCodes_spec', 'bisectStatesCodes_iff', 'bisectStatesCodes_sequenceValues',
+  ),
+  'Chapter08EffectiveModuli': (
+   'EvaluatesModulus', 'inducedCauchyModulusCodes', 'inducedCauchyModulusCodes_spec',
+   'EvaluatesSequence', 'cauchyBoundCodes', 'cauchyBoundCodes_spec',
+  ),
+  'Chapter08FractionCodes': (
+   'fractionOfNat', 'dyadicFraction', 'addFractionCodes', 'mulFractionCodes', 'negFractionCodes',
+   'halfFractionCodes', 'midpointFractionCodes', 'ratClassOfCodes_fractionOfNat',
+   'ratClassOfCodes_zero', 'ratClassOfCodes_one', 'ratClassOfCodes_two', 'addFractionCodes_spec',
+   'mulFractionCodes_spec', 'negFractionCodes_spec', 'dyadicFraction_spec',
+   'halfFractionCodes_spec', 'midpointFractionCodes_spec',
+  ),
+  'Chapter08Width': (
+   'firstWidthIndex', 'firstWidthIndex_compare', 'firstWidthIndex_congr', 'dyadicFraction_eq_width',
+   'nat_mul_bisectWidth_le_one', 'compare_dyadic_iff_width_lt', 'firstWidthIndex_minimal',
+   'firstWidthIndex_widths_small', 'firstWidthIndex_cauchy_tail', 'bisectionCauchyModulus',
+   'bisectionCauchyModulus_value', 'bisectionCauchyModulus_isModulus',
+  ),
+ }.items() for name in names}
+ need(set(chapter08)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter08.values()),f'Chapter 8 axiom audit mismatch: {chapter08}')
+ print(f'PASS Chapter 8: {len(chapter08)} declarations on executable rational bisection, first width index and effective moduli; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
