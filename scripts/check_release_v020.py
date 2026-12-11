@@ -70,6 +70,10 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Abstract/Chapter04Field.lean',
  'TratadoAnalisis/Abstract/Chapter04Intervals.lean',
  'tests/Chapter04Audit.lean',
+ 'TratadoAnalisis/Dedekind/Chapter05AlphaTwo.lean',
+ 'TratadoAnalisis/Dedekind/Chapter05Embedding.lean',
+ 'TratadoAnalisis/Dedekind/Chapter05RationalSection.lean',
+ 'tests/Chapter05Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -291,6 +295,25 @@ def audit(logdir):
  }.items() for name in names}
  need(set(chapter04)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter04.values()),f'Chapter 4 axiom audit mismatch: {chapter04}')
  print(f'PASS Chapter 4: {len(chapter04)} declarations on ordered fields, intervals, Archimedean fields and rational completions; zero Choice/sorryAx/own axioms',flush=True)
+ chapter05=logs(logdir/'Chapter05Audit-strict.log')
+ decls={f'TratadoAnalisis.Dedekind.{module}.{name}' for module,names in {
+  'Chapter05AlphaTwo': (
+   'mem_alphaTwoCut_iff_square', 'squareFractionCodes', 'squareFractionCodes_value',
+   'alphaTwoMemCodes', 'alphaTwoMemCodes_spec', 'alphaTwoMemCodes_congr',
+   'alphaTwoMemCodes_respects_ratRel', 'alphaTwoCut_rationalSection_distinguishing_member',
+  ),
+  'Chapter05Embedding': (
+   'dedekindEmbedding_value_iff', 'dedekindEmbedding_injective', 'dedekindEmbedding_le_iff',
+   'dedekindEmbedding_lt_iff', 'dedekindEmbeddingImage', 'mem_dedekindEmbedding_image_iff',
+   'alphaTwo_outside_dedekindEmbedding_image', 'dedekindEmbedding_not_surjective',
+   'dedekindEmbedding_image_proper_subset',
+  ),
+  'Chapter05RationalSection': (
+   'compareRatCodes_lt_iff_mem_section', 'rational_ne_rationalSection',
+  ),
+ }.items() for name in names}
+ need(set(chapter05)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter05.values()),f'Chapter 5 axiom audit mismatch: {chapter05}')
+ print(f'PASS Chapter 5: {len(chapter05)} declarations on Dedekind cuts, executable alpha-two membership and the rational embedding; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
