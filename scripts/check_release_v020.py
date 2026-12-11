@@ -74,6 +74,10 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Dedekind/Chapter05Embedding.lean',
  'TratadoAnalisis/Dedekind/Chapter05RationalSection.lean',
  'tests/Chapter05Audit.lean',
+ 'TratadoAnalisis/Dedekind/Chapter06Additive.lean',
+ 'TratadoAnalisis/Dedekind/Chapter06Embedding.lean',
+ 'TratadoAnalisis/Dedekind/Chapter06Multiplicative.lean',
+ 'tests/Chapter06Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -314,6 +318,24 @@ def audit(logdir):
  }.items() for name in names}
  need(set(chapter05)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter05.values()),f'Chapter 5 axiom audit mismatch: {chapter05}')
  print(f'PASS Chapter 5: {len(chapter05)} declarations on Dedekind cuts, executable alpha-two membership and the rational embedding; zero Choice/sorryAx/own axioms',flush=True)
+ chapter06=logs(logdir/'Chapter06Audit-strict.log')
+ decls={f'TratadoAnalisis.Dedekind.{module}.{name}' for module,names in {
+  'Chapter06Additive': (
+   'dedAdd_value_iff', 'dedNeg_value_iff', 'dedSub_value_iff', 'dedekindEmbedding_add_value_iff',
+   'dedekindEmbedding_zero_value', 'dedekindEmbedding_neg_value_iff',
+   'dedekindEmbedding_sub_value_iff',
+  ),
+  'Chapter06Embedding': (
+   'dedekindEmbedding_orderedFieldTriple', 'dedekindEmbedding_preserves_inv',
+   'dedekindEmbedding_preserves_div',
+  ),
+  'Chapter06Multiplicative': (
+   'positivePart_ne_empty', 'positiveMul_value_iff', 'dedMul_value_iff', 'positiveInv_value_iff',
+   'dedInv_value_iff', 'dedDiv_value_iff',
+  ),
+ }.items() for name in names}
+ need(set(chapter06)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter06.values()),f'Chapter 6 axiom audit mismatch: {chapter06}')
+ print(f'PASS Chapter 6: {len(chapter06)} declarations on Dedekind arithmetic and the canonical ordered-field embedding; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
