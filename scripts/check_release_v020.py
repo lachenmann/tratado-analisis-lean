@@ -65,6 +65,11 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Rationals/Chapter03Operations.lean',
  'TratadoAnalisis/Rationals/Chapter03Parity.lean',
  'tests/Chapter03Audit.lean',
+ 'TratadoAnalisis/Abstract/Chapter04Archimedean.lean',
+ 'TratadoAnalisis/Abstract/Chapter04Completion.lean',
+ 'TratadoAnalisis/Abstract/Chapter04Field.lean',
+ 'TratadoAnalisis/Abstract/Chapter04Intervals.lean',
+ 'tests/Chapter04Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -255,6 +260,37 @@ def audit(logdir):
  }.items() for name in names}
  need(set(chapter03)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter03.values()),f'Chapter 3 axiom audit mismatch: {chapter03}')
  print(f'PASS Chapter 3: {len(chapter03)} declarations on rational embeddings, operations and natural parity; zero Choice/sorryAx/own axioms',flush=True)
+ chapter04=logs(logdir/'Chapter04Audit-strict.log')
+ decls={f'TratadoAnalisis.AbstractCompleteness.{module}.{name}' for module,names in {
+  'Chapter04Archimedean': (
+   'archimedean_iff_numeral_image_unbounded', 'HasSmallNumeralReciprocals',
+   'archimedean_iff_small_numeral_reciprocals', 'rational_canonical_numeral_graph',
+   'rational_canonical_numeral_triple', 'rational_archimedean_iff_chapter03',
+   'rational_archimedean_editorial', 'archimedean_subfield_dense',
+  ),
+  'Chapter04Completion': (
+   'IsOrderedFieldEmbeddingTriple', 'orderedFieldEmbeddingTriple_of_existing',
+   'IsRationalOrderedCompletion', 'orderedFieldEmbedding_image_isSubfield',
+   'rationalOrderedCompletion_image_dense', 'rationalOrderedCompletion_between',
+  ),
+  'Chapter04Field': (
+   'field_mul_zero_bilateral', 'field_mul_opposite_left', 'field_mul_opposites_eq',
+   'field_mul_left_cancel_nonzero', 'field_mul_eq_zero_or', 'difference_nonnegative_iff',
+   'opposite_reverses_le_iff', 'square_nonnegative', 'add_right_strict_iff',
+   'mul_right_strict_iff_of_positive', 'canonicalNumeralTriple',
+   'canonicalNumeralTriple_value_iff_graph', 'canonicalNumeralTriple_exists_unique',
+   'orderedField_dense', 'subfield_isField',
+  ),
+  'Chapter04Intervals': (
+   'closedInterval', 'openInterval', 'leftClosedInterval', 'rightClosedInterval',
+   'mem_closedInterval_iff', 'mem_openInterval_iff', 'mem_leftClosedInterval_iff',
+   'mem_rightClosedInterval_iff', 'closedInterval_inhabited_iff', 'openInterval_inhabited_iff',
+   'closedInterval_ne_empty_iff', 'openInterval_ne_empty_iff', 'mem_centeredInterval_iff_absolute',
+   'mem_closedIntervalIntersection_iff_intervals',
+  ),
+ }.items() for name in names}
+ need(set(chapter04)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter04.values()),f'Chapter 4 axiom audit mismatch: {chapter04}')
+ print(f'PASS Chapter 4: {len(chapter04)} declarations on ordered fields, intervals, Archimedean fields and rational completions; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
