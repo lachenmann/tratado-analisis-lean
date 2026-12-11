@@ -61,6 +61,10 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Integers/Chapter02Embedding.lean',
  'TratadoAnalisis/Integers/Chapter02Representatives.lean',
  'tests/Chapter02Audit.lean',
+ 'TratadoAnalisis/Rationals/Chapter03Embedding.lean',
+ 'TratadoAnalisis/Rationals/Chapter03Operations.lean',
+ 'TratadoAnalisis/Rationals/Chapter03Parity.lean',
+ 'tests/Chapter03Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -228,6 +232,29 @@ def audit(logdir):
  }.items() for name in names}
  need(set(chapter02)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter02.values()),f'Chapter 2 axiom audit mismatch: {chapter02}')
  print('PASS Chapter 2: integer subtraction and additive equations, graph embedding, signed normal form and order on representatives; zero Choice/sorryAx/own axioms',flush=True)
+ chapter03=logs(logdir/'Chapter03Audit-strict.log')
+ decls={f'TratadoAnalisis.Rationals.{module}.{name}' for module,names in {
+  'Chapter03Embedding': (
+   'ratEmbedTriple','ratEmbedTriple_isFunction','ratEmbedTriple_value_iff_graph',
+   'ratEmbedTriple_value_iff','ratEmbedTriple_injective','ratEmbedTriple_zero',
+   'ratEmbedTriple_one','ratEmbedTriple_add','ratEmbedTriple_mul',
+   'ratEmbedTriple_neg','ratEmbedTriple_le_iff','natRatEmbed_value_iff_graph',
+   'natRatEmbed_value_iff','natRatEmbed_eq_compose','natRatEmbed_injective',
+   'natRatEmbed_zero','natRatEmbed_one','natRatEmbed_add',
+   'natRatEmbed_mul','natRatEmbed_le_iff','RationalArchimedean',
+   'rational_archimedean',
+  ),
+  'Chapter03Operations': (
+   'ratAdd_triple_exists_unique','ratNeg_triple_exists_unique','ratMul_triple_exists_unique',
+   'ratInv_triple_exists_unique','ratDiv_embedded_ints','rat_positive_denominator',
+  ),
+  'Chapter03Parity': (
+   'evenOmegaTA_iff_graph','oddOmegaTA_iff_graph','omegaTA_parity_dichotomy',
+   'omegaTA_even_square_implies_even','natTwoTA_eq_succ_one','natTwoTA_add_one_one',
+  ),
+ }.items() for name in names}
+ need(set(chapter03)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter03.values()),f'Chapter 3 axiom audit mismatch: {chapter03}')
+ print(f'PASS Chapter 3: {len(chapter03)} declarations on rational embeddings, operations and natural parity; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
