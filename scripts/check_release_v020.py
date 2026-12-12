@@ -95,6 +95,16 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Cauchy/Chapter09SafeReciprocal.lean',
  'TratadoAnalisis/Cauchy/Chapter09Tails.lean',
  'tests/Chapter09Audit.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10Absolute.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10Bisection.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10Completion.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10Density.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10Diagonal.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10EffectiveDiagonal.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10Enumeration.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10Numerals.lean',
+ 'TratadoAnalisis/Cauchy/Chapter10Selector.lean',
+ 'tests/Chapter10Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -456,6 +466,60 @@ def audit(logdir):
  need(summary and int(summary[1])>int(summary[2])==len(chapter09),'Incomplete Chapter 9 dependency audit')
  need(decls<=set(chapter09) and all(set(a)<= {'propext','Quot.sound'} for a in chapter09.values()),f'Chapter 9 axiom audit mismatch: {chapter09}')
  print(f'PASS Chapter 9: {len(decls)} named declarations, {len(chapter09)} including generated helpers; {summary[1]} dependency roots; zero Choice/sorryAx/own axioms',flush=True)
+ chapter10_log=logdir/'Chapter10Audit-strict.log'
+ chapter10=logs(chapter10_log)
+ decls={'TratadoAnalisis.Cauchy.'+module+'.'+name for module,names in {
+  'Chapter10Absolute': (
+   'absoluteValue_iff', 'absoluteValueFunction', 'absoluteValueFunction_isFunction',
+   'absoluteValueFunction_value_iff',
+  ),
+  'Chapter10Bisection': (
+   'statePair', 'statePair_mem', 'bisectGraph', 'bisectGraph_isFunc', 'bisectFunction',
+   'bisectFunction_isFunction', 'bisectFunction_value', 'bisectFunction_branches', 'recursion_value_iff',
+   'IsBisectPair', 'bisectPair_existsUnique', 'strict_gap', 'numeral_mul_width_le',
+   'width_eventually_positive_lt', 'supremum_unique', 'supremum_of_ne_empty',
+  ),
+  'Chapter10Completion': (
+   'upperBound_iff', 'supremum_iff', 'supremumProperty_iff_positive', 'cauchyCompleteOrderedField',
+   'cauchy_rational_ordered_completion',
+  ),
+  'Chapter10Density': (
+   'cauchy_embedding_image_dense', 'cauchy_embedding_between',
+  ),
+  'Chapter10Diagonal': (
+   'diagCFunction', 'diagCFunction_isFunction', 'diagCFunction_value_iff', 'diagCFunction_cauchy',
+   'embeddedRationalSequence_eq_compose', 'internalCauchySequences', 'mem_internalCauchySequences_iff',
+   'limitFunction', 'limitFunction_isFunction', 'limitFunction_value_iff', 'limitFunction_diagCClass',
+  ),
+  'Chapter10EffectiveDiagonal': (
+   'Approximates', 'OuterModulus', 'outer_cauchy', 'diagonalCodes', 'diagonalSequence',
+   'diagonalSequence_mem', 'diagonalCodes_spec', 'diagonal_error', 'diagonal_tail',
+   'diagonalModulusCodes', 'diagonalModulus', 'diagonalModulusCodes_spec', 'diagonalModulus_correct',
+   'diagonal_same_limit', 'effective_limit',
+  ),
+  'Chapter10Enumeration': (
+   'naturalPairs', 'encodedPair', 'encodedPair_mem', 'pairCodeFunction', 'pairCodeFunction_value_iff',
+   'pairCodeFunction_injective', 'pairDecodeFunction', 'pairDecodeFunction_value_iff',
+   'pairDecodeFunction_surjective', 'pairDecodeFunction_default', 'integerEnumerationFunction',
+   'integerEnumerationFunction_value_iff', 'integerEnumerationFunction_surjective',
+   'safeIntegerEnumerationFunction', 'safeIntegerEnumerationFunction_isFunction',
+   'safeIntegerEnumerationFunction_value_iff', 'rationalEnumerationSequence_surjectiveTriple',
+   'rationalEnumerationCodes', 'rationalEnumerationCodes_spec',
+  ),
+  'Chapter10Numerals': (
+   'numeral_value', 'numeral_embedding', 'archimedean_graph',
+  ),
+  'Chapter10Selector': (
+   'admissibleIndices', 'mem_admissibleIndices_iff', 'IsLeastAdmissible', 'isLeastAdmissible_unique',
+   'approximationFunction', 'approximationFunction_isFunction', 'approximationFunction_value_iff',
+   'approximationFunction_of_nonpositive', 'approximationFunction_at_minimum',
+   'leastAdmissible_exists_unique', 'admissibleIndices_nonempty_iff',
+  ),
+ }.items() for name in names}
+ summary=re.search(r'(?m)^PASS Chapter 10 dependencies: (\d+) roots, (\d+) new declarations$',chapter10_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])>int(summary[2])==len(chapter10),'Incomplete Chapter 10 dependency audit')
+ need(decls<=set(chapter10) and all(set(a)<= {'propext','Quot.sound'} for a in chapter10.values()),f'Chapter 10 axiom audit mismatch: {chapter10}')
+ print(f'PASS Chapter 10: {len(decls)} public declarations, {len(chapter10)} including private/generated helpers; {summary[1]} dependency roots; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
