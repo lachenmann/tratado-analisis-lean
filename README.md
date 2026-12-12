@@ -27,6 +27,12 @@ python3 scripts/check_release_v020.py --regenerate-logs .verification/release
 
 El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. La release histórica v0.2.0 conserva el alcance descrito a continuación.
 
+## Dedekind y Cauchy (capítulo 11)
+
+El [cotejo del capítulo 11](docs/CIERRE-C11.md) cubre las 27 entradas de la edición pública. Con `import TratadoAnalisis.Comparison.Isomorphism`, el teorema `TratadoAnalisis.Comparison.canonical_isomorphism` reúne las dos completaciones originales, el isomorfismo de cuerpos ordenados Φ de Cauchy a Dedekind y la igualdad Φ ∘ ι_C = ι_D.
+
+La inversa envía cada cortadura a la clase de su sucesión canónica de frontera. La selección por índice mínimo evita la elección numerable. La [auditoría](tests/Chapter11Audit.lean) comprueba las firmas, los axiomas y las dependencias. El resultado es extensional y no proporciona una conversión computable entre presentaciones arbitrarias.
+
 ## Sucesiones racionales y aproximación — v0.2.0
 
 Corte TA-LEAN-0011 C08/R03, cerrado y publicado en [v0.2.0](https://github.com/lachenmann/tratado-analisis-lean/releases/tag/v0.2.0): 185 archivos fuente/configuración y 1230 consultas axiomáticas (278 adicionales). 27 resultados numerados del capítulo 8, la entrada de notación TA-NOT-00019 y el prerrequisito TA-PRO-00014 (29 nodos editoriales en total). Certificación local: 920 trabajos y 156 relecturas; cero nuevas dependencias de Choice y cero sorryAx. Verificación externa: [CI del PR #3, n.º 18](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45501985381) y [CI de main, n.º 19](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), ambas PASS (920 trabajos, 185/185 fuentes/configuraciones, 1230/1230 huellas exactas y 8 comprobaciones estrictas). Commit de la release: `ada56f69a0b375b484193aaa912c93548067994e`. No se afirma la construcción del cuerpo de Cauchy ni la certificación algorítmica global.
@@ -49,7 +55,7 @@ Se preservan todos los archivos certificados, incluido `lakefile.toml` (versión
 | v0.2.0 | Capítulo 8 — Sucesiones racionales y aproximación | Publicada; núcleo conjuntista certificado |
 | v0.3.0 | Capítulo 9 — El cuerpo de Cauchy | [Formalización y cotejo](docs/CIERRE-C09.md) verificados en desarrollo. La certificación de una nueva release queda pendiente. |
 
-El capítulo 10 está cotejado en desarrollo. La certificación histórica de v0.2.0 se mantiene separada de estos resultados. El isomorfismo entre completaciones queda fuera del cotejo.
+Los cotejos de los capítulos 9–11 en desarrollo se mantienen separados de la certificación histórica de v0.2.0.
 
 ## Prerrequisitos de Cauchy: v0.1.2
 
