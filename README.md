@@ -10,22 +10,22 @@ Este proyecto formaliza resultados del *Tratado moderno de Análisis* en Lean 4.
 
 El [cotejo del capítulo 9](docs/CIERRE-C09.md) cubre las 47 entradas de la edición pública, incluidas dos notaciones. Los módulos `TratadoAnalisis.Cauchy.Chapter09…` complementan el cociente existente con los grafos de las operaciones y la incrustación de cuerpos ordenados del capítulo 4. La [auditoría](tests/Chapter09Audit.lean) comprueba las dependencias de las demostraciones y el recíproco seguro sobre códigos racionales. El cálculo es término a término y requiere un evaluador de la sucesión.
 
-## Desarrollo — completación ordenada de los racionales (capítulo 10)
+## Completitud del cuerpo de Cauchy (capítulo 10)
 
-La API `import TratadoAnalisis.Cauchy` exporta la preservación de numerales naturales, la arquimedianidad y la propiedad del supremo del cociente conjuntista. `CauchyQuotient.complete_ordered_field_package` reúne las leyes de cuerpo ordenado y la completitud por supremos. La bisección empieza en `(a − 1, u)`, prueba sus invariantes y la reducción geométrica de las anchuras, y obtiene una frontera común mediante `cauchy_sequentially_complete` de §10.4. El tercero excluido es una hipótesis explícita; no hay selección reiterada de elementos del subconjunto.
+El [cotejo del capítulo 10](docs/CIERRE-C10.md) cubre las 36 entradas de la edición pública. La API `import TratadoAnalisis.Cauchy` conserva las pruebas de completitud secuencial por diagonal, de la propiedad del supremo por encajamiento y de densidad por aproximación del punto medio. Los módulos complementarios `TratadoAnalisis.Cauchy.Chapter10…` se importan individualmente.
 
-La sección §10.6 reúne el cuerpo ordenado completo y las leyes de la incrustación existente en `IsCauchyOrderedCompletion`, probado por `cauchy_ordered_completion`: las dos obligaciones de la Definición 4.8.2. `rationalEmbedding_dense` demuestra que entre dos clases estrictamente ordenadas hay un racional incrustado. La prueba usa el punto medio, una escala racional menor que la semianchura y un aproximante racional del punto medio. `cauchy_chapter10_package` reúne completitud secuencial, completación ordenada y densidad como conclusiones.
+En `Chapter10Completion`, `cauchy_rational_ordered_completion` verifica la definición 4.8.2 sobre el cociente y el triple racional del capítulo 9. `Chapter10Density` deduce la densidad de su imagen por §4.8.3. La prueba de completitud se desarrolla independientemente de la de Dedekind.
 
-La definición relacional histórica está en `Chapter7_0010/Completion0010.lean` y la densidad general de §4.8.3 en `Abstract/PrimeDensityClosure0009.lean`. Ambas cadenas importan `Dedekind.FieldPredicates`, que llega a la construcción de Dedekind. Los módulos nuevos conservan la independencia mediante la formulación tipada de esas dos obligaciones y la prueba interna de densidad. El cociente y la incrustación son los ya construidos.
+La enumeración racional es ejecutable. `Chapter10EffectiveDiagonal` construye un nombre del mismo límite cuando se suministran un aproximador uniforme correcto y un módulo exterior evaluable. El selector clásico de índice mínimo, la bisección para un subconjunto arbitrario y el supremo no ofrecen algoritmos uniformes.
 
-La construcción usa las operaciones y clases de Cauchy existentes. La auditoría `tests/CauchySupremumAudit.lean` consulta con `#print axioms` todas las declaraciones de los cinco módulos nuevos, incluidas instancias y auxiliares generados, y solo admite `propext` y `Quot.sound`. `tests/CauchyCompletionAudit.lean` aplica el mismo control exhaustivo a los dos módulos de §10.6. El verificador completo conserva los certificados históricos y permite regenerar registros asociados a la revisión actual:
+La [auditoría del capítulo 10](tests/Chapter10Audit.lean) inspecciona las dependencias de tipos y pruebas, además de los axiomas y los ejemplos de uso. Complementa los controles de `CauchySupremumAudit`, `CauchyCompletionAudit` y `CauchyPublicAPI`. Para regenerar los registros desde una revisión limpia se ejecutan ambos comandos.
 
 ```sh
 lake build
 python3 scripts/check_release_v020.py --regenerate-logs .verification/release
 ```
 
-El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. Los desarrollos de completitud ya integrados tienen un alcance distinto del cotejo del capítulo 9. La release histórica v0.2.0 conserva el alcance descrito a continuación.
+El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. La release histórica v0.2.0 conserva el alcance descrito a continuación.
 
 ## Sucesiones racionales y aproximación — v0.2.0
 
@@ -49,7 +49,7 @@ Se preservan todos los archivos certificados, incluido `lakefile.toml` (versión
 | v0.2.0 | Capítulo 8 — Sucesiones racionales y aproximación | Publicada; núcleo conjuntista certificado |
 | v0.3.0 | Capítulo 9 — El cuerpo de Cauchy | [Formalización y cotejo](docs/CIERRE-C09.md) verificados en desarrollo. La certificación de una nueva release queda pendiente. |
 
-La efectividad de la bisección y la computabilidad de los módulos de convergencia y Cauchy quedan como tareas diferenciadas. La completitud del nuevo cuerpo y los isomorfismos de completaciones no se anticipan en la certificación del capítulo 9.
+El capítulo 10 está cotejado en desarrollo. La certificación histórica de v0.2.0 se mantiene separada de estos resultados. El isomorfismo entre completaciones queda fuera del cotejo.
 
 ## Prerrequisitos de Cauchy: v0.1.2
 

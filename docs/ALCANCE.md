@@ -2,6 +2,8 @@
 
 El [cotejo del capítulo 9](CIERRE-C09.md) conecta las sucesiones nulas, el cociente, las operaciones, el orden y la incrustación racional con las interfaces conjuntistas. La [auditoría del capítulo 9](../tests/Chapter09Audit.lean) incluye el recíproco seguro sobre nombres racionales. La decidibilidad uniforme de la igualdad y el orden de las clases queda fuera de este resultado. Se mantiene el alcance certificado de cada versión publicada.
 
+El [capítulo 10](CIERRE-C10.md) verifica la completitud secuencial, la propiedad del supremo y la definición 4.8.2 con la misma incrustación racional. La [auditoría](../tests/Chapter10Audit.lean) distingue la construcción independiente del uso posterior de la densidad abstracta. El cálculo de un nombre del límite requiere un aproximador uniforme y un módulo exterior efectivos.
+
 # Alcance vigente v0.2.0 — certificado
 
 Véase [C08](TA-LEAN-0011-C08.md) y la [CI #19 de main](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), PASS. El núcleo conjuntista de §§8.1–8.7 está certificado; la efectividad, el cotejo literal de las variantes de prueba y la construcción del cuerpo de Cauchy no quedan acreditados por este corte. El capítulo 9 es el objetivo previsto de v0.3.0. Se preservan los pendientes históricos y `lakefile.toml` por identidad certificada. A continuación, alcance histórico de cada versión.
