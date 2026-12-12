@@ -21,6 +21,7 @@ como teoremas pendientes. El cotejo no cambia la release v0.2.0.
 
 Una etapa se puede dar por cerrada cuando el cotejo identifica las
 declaraciones correspondientes, las pruebas nuevas pasan en Lean y el
-verificador confirma la regresión histórica. Los capítulos 9–10 ya
-integrados se conservan como están. El capítulo 11 no es parte de esta
-campaña.
+verificador confirma la regresión histórica. El [cotejo del capítulo 9](CIERRE-C09.md)
+y su [auditoría](../tests/Chapter09Audit.lean) se documentan por separado.
+Los desarrollos ya integrados del capítulo 10 se conservan intactos.
+El capítulo 11 no es parte de esta campaña.
