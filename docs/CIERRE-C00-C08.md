@@ -23,5 +23,6 @@ Una etapa se puede dar por cerrada cuando el cotejo identifica las
 declaraciones correspondientes, las pruebas nuevas pasan en Lean y el
 verificador confirma la regresión histórica. El [cotejo del capítulo 9](CIERRE-C09.md)
 y su [auditoría](../tests/Chapter09Audit.lean) se documentan por separado.
-Los desarrollos ya integrados del capítulo 10 se conservan intactos.
+El [cotejo del capítulo 10](CIERRE-C10.md) y su [auditoría](../tests/Chapter10Audit.lean)
+cubren las 36 entradas sobre completitud del cuerpo de Cauchy.
 El capítulo 11 no es parte de esta campaña.
