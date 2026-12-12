@@ -69,7 +69,7 @@ se enlazan con el verificador acumulativo.
 |---|---|
 | §§0.0 y 0.8–10 | Propósito, resumen de notación, cierre deductivo y transición. No se registran como teoremas adicionales. |
 | §§0.2–3 | [Conjuntos elementales](../TratadoAnalisis/Chapter0/ElementarySets.lean) y su [auditoría](../tests/ElementarySetsAudit.lean). La codificación de triples anidados de §0.3.5 se usa de manera efectiva en `functionTriple`. |
-| §0.6 | [Cotejo de sus 16 entradas](COTEJO-C00-S06.md). La evaluación sigue siendo relacional y no se afirma que sea ejecutable. |
+| §0.6 | [Cotejo de las 16 entradas iniciales y la proposición 0.6.3 bis](COTEJO-C00-S06.md). La evaluación sigue siendo relacional y no se afirma que sea ejecutable. |
 | §0.7 | [Órdenes sobre conjuntos](../TratadoAnalisis/Chapter0/SetOrders.lean) y su [auditoría](../tests/SetOrdersAudit.lean). La unicidad de un supremo o un ínfimo en §0.7.9 no se confunde con existencia general. |
 
 Los textos de alcance de releases anteriores son históricos. Este cierre
