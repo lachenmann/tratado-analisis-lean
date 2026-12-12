@@ -87,6 +87,14 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Cauchy/Chapter08FractionCodes.lean',
  'TratadoAnalisis/Cauchy/Chapter08Width.lean',
  'tests/Chapter08Audit.lean',
+ 'TratadoAnalisis/Cauchy/Chapter09Field.lean',
+ 'TratadoAnalisis/Cauchy/Chapter09Inverse.lean',
+ 'TratadoAnalisis/Cauchy/Chapter09NullSequences.lean',
+ 'TratadoAnalisis/Cauchy/Chapter09Order.lean',
+ 'TratadoAnalisis/Cauchy/Chapter09Quotient.lean',
+ 'TratadoAnalisis/Cauchy/Chapter09SafeReciprocal.lean',
+ 'TratadoAnalisis/Cauchy/Chapter09Tails.lean',
+ 'tests/Chapter09Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -390,6 +398,64 @@ def audit(logdir):
  }.items() for name in names}
  need(set(chapter08)==decls and all(set(a)<= {'propext','Quot.sound'} for a in chapter08.values()),f'Chapter 8 axiom audit mismatch: {chapter08}')
  print(f'PASS Chapter 8: {len(chapter08)} declarations on executable rational bisection, first width index and effective moduli; zero Choice/sorryAx/own axioms',flush=True)
+ chapter09_log=logdir/'Chapter09Audit-strict.log'
+ chapter09=logs(chapter09_log)
+ decls={'TratadoAnalisis.Cauchy.'+module+'.'+name for module,names in {
+  'Chapter09Field': (
+   'CauchyAdd', 'CauchyMul', 'CauchyLE', 'binaryLaws', 'cauchyDistributive', 'cauchyField',
+   'cauchyTotalOrder', 'cauchyOrderedField', 'rationalEmbeddingFunction',
+   'rationalEmbeddingFunction_value_iff', 'rationalEmbeddingFunction_injective',
+   'rationalEmbeddingFunction_add', 'rationalEmbeddingFunction_mul', 'rationalEmbeddingFunction_neg',
+   'rationalEmbeddingFunction_sub', 'rationalEmbeddingFunction_inv',
+   'rationalEmbeddingFunction_le_iff', 'rationalEmbeddingFunction_lt_iff',
+   'rationalEmbeddingFunction_orderedFieldTriple',
+  ),
+  'Chapter09Inverse': (
+   'safeReciprocal_of_not_converges', 'InverseRelation', 'inverseRelation_iff',
+   'inverseRelation_exists_unique', 'inverseFunction', 'inverseFunction_isFunction',
+   'inverseFunction_exists_unique', 'inverseFunction_value_iff', 'inverseFunction_value',
+  ),
+  'Chapter09NullSequences': (
+   'nullSequences', 'mem_nullSequences_iff', 'mem_nullSequences_iff_abs', 'nullSequences_subset',
+   'constant_zero_mem_nullSequences', 'seqAdd_mem_nullSequences', 'seqNeg_mem_nullSequences',
+   'seqSub_mem_nullSequences', 'seqMul_mem_nullSequences_of_bounded',
+   'seqMul_mem_nullSequences_of_cauchy', 'cauchyEquivalent_iff_sub_mem_nullSequences',
+   'cauchyEquivalenceRelation', 'relates_cauchyEquivalenceRelation_iff',
+   'cauchyEquivalenceRelation_isEquivalenceRelation', 'cauchyClass_eq_classOf',
+   'cauchyQuotientTA_eq_quotientSet', 'ofSequence_eq_iff_sub_mem_nullSequences',
+   'ofSequence_eq_zero_iff_mem_nullSequences', 'ofSequence_ne_zero_iff_not_mem_nullSequences',
+  ),
+  'Chapter09Order': (
+   'asymptoticComparison', 'asymptoticComparison_isRelation', 'asymptoticComparison_iff',
+   'eventualNegativeMargin_iff', 'eventual_sign_of_not_null', 'cauchyOrder',
+   'cauchyOrder_isRelation', 'cauchyOrder_iff', 'eventualStrictMargin_iff_positive_difference',
+   'ofSequence_lt_of_positive_difference', 'ofSequence_lt_iff_positive_difference',
+  ),
+  'Chapter09Quotient': (
+   'classFunction', 'classFunction_isFunction', 'classFunction_value_iff', 'cauchyProjection',
+   'cauchyProjection_value_iff', 'cauchyProjection_surjective', 'classPairs', 'binaryClassFunction',
+   'binaryClassFunction_isFunction', 'binaryClassFunction_value_iff',
+   'binaryClassFunction_existsUnique', 'cauchyAddFunction', 'cauchyAddFunction_isFunction',
+   'cauchyAddFunction_value_iff', 'cauchyAddFunction_existsUnique', 'cauchyMulFunction',
+   'cauchyMulFunction_isFunction', 'cauchyMulFunction_value_iff', 'cauchyMulFunction_existsUnique',
+   'cauchyNegFunction', 'cauchyNegFunction_isFunction', 'cauchyNegFunction_value_iff',
+   'cauchyNegFunction_existsUnique', 'cauchySubFunction', 'cauchySubFunction_isFunction',
+   'cauchySubFunction_value_iff', 'cauchySubFunction_existsUnique',
+  ),
+  'Chapter09SafeReciprocal': (
+   'safeReciprocalFunction', 'safeReciprocalFunction_isFunction', 'safeReciprocalFunction_value_iff',
+   'compareRatCodes_zero_iff', 'safeInvCodes', 'safeInvCodes_zero', 'nonzeroIntegerCode',
+   'safeInvCodes_nonzero', 'safeInvCodes_spec', 'safeInvCodes_congr', 'safeReciprocalCodes',
+   'safeReciprocalCodes_spec',
+  ),
+  'Chapter09Tails': (
+   'ofSequence_eq_of_same_tail', 'bisectWidths_positive_null', 'exists_pointwise_lt_same_class',
+  ),
+ }.items() for name in names}
+ summary=re.search(r'(?m)^PASS Chapter 9 dependencies: (\d+) roots, (\d+) new declarations$',chapter09_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])>int(summary[2])==len(chapter09),'Incomplete Chapter 9 dependency audit')
+ need(decls<=set(chapter09) and all(set(a)<= {'propext','Quot.sound'} for a in chapter09.values()),f'Chapter 9 axiom audit mismatch: {chapter09}')
+ print(f'PASS Chapter 9: {len(decls)} named declarations, {len(chapter09)} including generated helpers; {summary[1]} dependency roots; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')

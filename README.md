@@ -6,6 +6,10 @@
 
 Este proyecto formaliza resultados del *Tratado moderno de Análisis* en Lean 4. Su objetivo es reconstruir las estructuras numéricas desde fundamentos conjuntistas, con trazabilidad entre los resultados del manuscrito y sus declaraciones formales, en lugar de limitarse a invocar los tipos numéricos estándar de Mathlib.
 
+## El cuerpo de Cauchy (capítulo 9)
+
+El [cotejo del capítulo 9](docs/CIERRE-C09.md) cubre las 47 entradas de la edición pública, incluidas dos notaciones. Los módulos `TratadoAnalisis.Cauchy.Chapter09…` complementan el cociente existente con los grafos de las operaciones y la incrustación de cuerpos ordenados del capítulo 4. La [auditoría](tests/Chapter09Audit.lean) comprueba las dependencias de las demostraciones y el recíproco seguro sobre códigos racionales. El cálculo es término a término y requiere un evaluador de la sucesión.
+
 ## Desarrollo — completación ordenada de los racionales (capítulo 10)
 
 La API `import TratadoAnalisis.Cauchy` exporta la preservación de numerales naturales, la arquimedianidad y la propiedad del supremo del cociente conjuntista. `CauchyQuotient.complete_ordered_field_package` reúne las leyes de cuerpo ordenado y la completitud por supremos. La bisección empieza en `(a − 1, u)`, prueba sus invariantes y la reducción geométrica de las anchuras, y obtiene una frontera común mediante `cauchy_sequentially_complete` de §10.4. El tercero excluido es una hipótesis explícita; no hay selección reiterada de elementos del subconjunto.
@@ -21,7 +25,7 @@ lake build
 python3 scripts/check_release_v020.py --regenerate-logs .verification/release
 ```
 
-El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. El alcance de esta rama cierra el capítulo 10. Para validar la cadena completa contra `main` falta su integración revisada y la ejecución de CI, build y release sobre el SHA resultante de `main`. Los PR siguen apilados y el workflow conserva sus filtros actuales: push a `main` o PR dirigido a `main`. La release histórica v0.2.0 conserva el alcance descrito a continuación.
+El archivo `SOURCE_SHA.txt` de ese directorio identifica la revisión comprobada. El estado de GitHub Actions debe verificarse por separado. Los desarrollos de completitud ya integrados tienen un alcance distinto del cotejo del capítulo 9. La release histórica v0.2.0 conserva el alcance descrito a continuación.
 
 ## Sucesiones racionales y aproximación — v0.2.0
 
@@ -43,7 +47,7 @@ Se preservan todos los archivos certificados, incluido `lakefile.toml` (versión
 | Versión | Alcance | Estado |
 |---|---|---|
 | v0.2.0 | Capítulo 8 — Sucesiones racionales y aproximación | Publicada; núcleo conjuntista certificado |
-| v0.3.0 | Capítulo 9 — El cuerpo de Cauchy | Objetivo previsto; pendiente de formalización y certificación |
+| v0.3.0 | Capítulo 9 — El cuerpo de Cauchy | [Formalización y cotejo](docs/CIERRE-C09.md) verificados en desarrollo. La certificación de una nueva release queda pendiente. |
 
 La efectividad de la bisección y la computabilidad de los módulos de convergencia y Cauchy quedan como tareas diferenciadas. La completitud del nuevo cuerpo y los isomorfismos de completaciones no se anticipan en la certificación del capítulo 9.
 
