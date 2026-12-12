@@ -105,6 +105,19 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Cauchy/Chapter10Numerals.lean',
  'TratadoAnalisis/Cauchy/Chapter10Selector.lean',
  'tests/Chapter10Audit.lean',
+ 'TratadoAnalisis/Comparison/Addition.lean',
+ 'TratadoAnalisis/Comparison/BoundarySelector.lean',
+ 'TratadoAnalisis/Comparison/Bounds.lean',
+ 'TratadoAnalisis/Comparison/Descent.lean',
+ 'TratadoAnalisis/Comparison/Isomorphism.lean',
+ 'TratadoAnalisis/Comparison/Lower.lean',
+ 'TratadoAnalisis/Comparison/Multiplication.lean',
+ 'TratadoAnalisis/Comparison/Order.lean',
+ 'TratadoAnalisis/Comparison/Positive.lean',
+ 'TratadoAnalisis/Comparison/Rationals.lean',
+ 'TratadoAnalisis/Comparison/Surjectivity.lean',
+ 'TratadoAnalisis/Comparison/Trace.lean',
+ 'tests/Chapter11Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -145,6 +158,7 @@ def logs(p):
   need(n not in d,'Duplicate audit output: '+n);d[n]=tuple(sorted(x.strip() for x in a.split(',') if x.strip()))
  return d
 def static():
+ need(len({strict_log_name(n) for n in STRICT+CURRENT_STRICT})==len(STRICT+CURRENT_STRICT),'Duplicate strict log name')
  for n,h in PINS.items():need(digest(ROOT/n)==h,'Certificate changed: '+n)
  m=manifest(C/'SHA256SUMS');old=manifest(ROOT/'certificates/v0.1.2/SHA256SUMS');need(len(m)==185 and len(old)==159 and all(m.get(n)==h for n,h in old.items()),'Historical source regression')
  tracked=subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode('utf-8').split('\0');need({n for n in tracked if n.endswith('.lean') or n in CONFIG}==set(m)|POST_C08_SOURCES,'Source inventory mismatch')
@@ -164,6 +178,11 @@ def static():
    need(n!='TratadoAnalisis' and not n.startswith(('TratadoAnalisis.Dedekind','TratadoAnalisis.Abstract','TratadoAnalisis.Bridges','TratadoAnalisis.Chapter7_0010')),'Forbidden '+label+' import: '+n);current.add(n)
    pending.extend(x for x in re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/(n.replace('.','/')+'.lean')).read_text(encoding='utf-8-sig')) if x.startswith('TratadoAnalisis'))
   print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
+
+ for n in tracked:
+  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Comparison/'):
+   imports=re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/n).read_text(encoding='utf-8-sig'))
+   need(not any(x.startswith('TratadoAnalisis.Comparison') for x in imports),'Retroactive Chapter 11 import: '+n)
 
 def audit(logdir):
  merged={}
@@ -520,6 +539,36 @@ def audit(logdir):
  need(summary and int(summary[1])>int(summary[2])==len(chapter10),'Incomplete Chapter 10 dependency audit')
  need(decls<=set(chapter10) and all(set(a)<= {'propext','Quot.sound'} for a in chapter10.values()),f'Chapter 10 axiom audit mismatch: {chapter10}')
  print(f'PASS Chapter 10: {len(decls)} public declarations, {len(chapter10)} including private/generated helpers; {summary[1]} dependency roots; zero Choice/sorryAx/own axioms',flush=True)
+ chapter11_log=logdir/'Chapter11Audit-strict.log'
+ chapter11=logs(chapter11_log)
+ decls={'TratadoAnalisis.Comparison.'+n for n in (
+  'phi_add', 'phi_zero', 'phi_neg', 'AtBoundary', 'boundaryIndices', 'mem_boundaryIndices_iff',
+  'boundaryIndices_inhabited', 'LeastBoundaryIndex', 'leastBoundaryIndex_unique',
+  'leastBoundaryIndex_existsUnique', 'BoundarySelection', 'selectorDomain', 'selD',
+  'selD_isFunction', 'selD_value_iff', 'selD_nonpositive', 'selD_correct', 'seqD', 'seqD_mem',
+  'seqD_value_iff', 'seqD_boundary', 'seqDFunction', 'seqDFunction_isFunction',
+  'seqDFunction_value_iff', 'member_lt_seqD_add', 'seqD_mem_cauchySequences', 'seqDRestricted',
+  'seqDRestricted_isFunction', 'seqDRestricted_value_iff', 'seqDRestricted_iff_seqDFunction',
+  'lower', 'lower_of_bounded', 'lower_mem', 'cauchyProjection_eq_quotientProjection',
+  'cauchyEquivalenceOn', 'lowerFunction_respects', 'phiFunction', 'phiFunction_isFunction',
+  'phiFunction_ofSequence', 'phiFunction_value_iff', 'phiFunction_factor',
+  'phiFunction_existsUnique', 'eq_phiFunction_iff', 'phiFunction_bijective',
+  'IsOrderedFieldIsomorphismTriple', 'isomorphism_iff_surjective', 'phiInverse',
+  'phiInverse_isTwoSided', 'phiInverse_existsUnique', 'phiInverse_value_iff',
+  'phiInverse_eq_compose', 'phiFunction_orderedFieldEmbedding', 'phiFunction_isomorphism',
+  'canonical_isomorphism', 'mem_lower_iff_margin', 'mem_lower_iff', 'BelowEventually',
+  'margin_necessary', 'lowerFunction', 'lowerFunction_isFunction', 'lowerFunction_value_iff',
+  'phi_mul', 'phi_mul_value', 'phi_mono', 'phi_lt_iff', 'phi_proper_subset_iff', 'phi_le_iff',
+  'phi_eq_iff', 'phiFunction_domain', 'phiFunction_injective', 'phi_positive_cut',
+  'phi_mul_subset_positiveMul', 'positiveMul_subset_phi_mul', 'phi_positiveMul',
+  'phi_positiveMul_value', 'phi_rational', 'phi_compose_rationalEmbedding', 'phi_one',
+  'cut_subset_lower_seqD', 'lower_seqD_subset_cut', 'lower_seqD_eq', 'phi_seqD',
+  'phiFunction_surjective', 'phi', 'phi_subset', 'mem_phi_iff', 'trace_between', 'phi_ofSequence',
+  'lower_congr', 'phi_mem')}
+ summary=re.search(r'(?m)^PASS Chapter 11 dependencies: (\d+) roots$',chapter11_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter11),'Incomplete Chapter 11 dependency audit')
+ need(decls<=set(chapter11) and all(set(a)<= {'propext','Quot.sound'} for a in chapter11.values()),f'Chapter 11 axiom audit mismatch: {chapter11}')
+ print(f'PASS Chapter 11: {len(decls)} public declarations, {len(chapter11)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
@@ -592,6 +641,9 @@ def audit(logdir):
 def run(args,path):
  p=subprocess.run(['lake','env','lean',*args],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);path.write_bytes(p.stdout)
  if p.returncode:print(p.stdout.decode('utf-8',errors='replace')[-16000:],flush=True);raise RuntimeError('Lean failed: '+str(args))
+def strict_log_name(n):
+ prefix='Comparison-' if n.startswith('TratadoAnalisis/Comparison/') else ''
+ return prefix+Path(n).stem+'-strict.log'
 def main():
  a=argparse.ArgumentParser();a.add_argument('--static',action='store_true');a.add_argument('--logs',type=Path);a.add_argument('--regenerate-logs',type=Path);a=a.parse_args();static()
  if a.static:return
@@ -602,7 +654,7 @@ def main():
   (t/'SOURCE_SHA.txt').write_text(subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip()+'\n',encoding='utf-8')
   print('Kernel audit: C10',flush=True);run(['-DwarningAsError=true','tests/CauchyCompletionAudit.lean'],t/'C10.log')
   print('Kernel audit: C09',flush=True);run(['-DwarningAsError=true','tests/CauchySupremumAudit.lean'],t/'C09.log')
-  for n in STRICT+CURRENT_STRICT:print('Strict: '+n,flush=True);run(['-DwarningAsError=true',n],t/(Path(n).stem+'-strict.log'))
+  for n in STRICT+CURRENT_STRICT:print('Strict: '+n,flush=True);run(['-DwarningAsError=true',n],t/strict_log_name(n))
   for k,probe,ref,n in GROUPS:print('Kernel audit: '+k,flush=True);run([probe],t/(k+'.log'))
   audit(t);static()
   need((t/'SOURCE_SHA.txt').read_text().strip()==subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),'Source SHA changed during release verification')
@@ -611,7 +663,7 @@ def main():
   t=Path(td)
   print('Kernel audit: C10',flush=True);run(['-DwarningAsError=true','tests/CauchyCompletionAudit.lean'],t/'C10.log')
   print('Kernel audit: C09',flush=True);run(['-DwarningAsError=true','tests/CauchySupremumAudit.lean'],t/'C09.log')
-  for n in STRICT+CURRENT_STRICT:print('Strict: '+n,flush=True);run(['-DwarningAsError=true',n],t/(Path(n).stem+'-strict.log'))
+  for n in STRICT+CURRENT_STRICT:print('Strict: '+n,flush=True);run(['-DwarningAsError=true',n],t/strict_log_name(n))
   for k,probe,ref,n in GROUPS:print('Kernel audit: '+k,flush=True);run([probe],t/(k+'.log'))
   audit(t)
  static()

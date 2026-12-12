@@ -25,4 +25,6 @@ verificador confirma la regresión histórica. El [cotejo del capítulo 9](CIERR
 y su [auditoría](../tests/Chapter09Audit.lean) se documentan por separado.
 El [cotejo del capítulo 10](CIERRE-C10.md) y su [auditoría](../tests/Chapter10Audit.lean)
 cubren las 36 entradas sobre completitud del cuerpo de Cauchy.
-El capítulo 11 no es parte de esta campaña.
+El [cotejo del capítulo 11](CIERRE-C11.md) y su [auditoría](../tests/Chapter11Audit.lean)
+cubren las 27 entradas sobre el isomorfismo entre Cauchy y Dedekind,
+su compatibilidad con ℚ y la fórmula de la inversa.
