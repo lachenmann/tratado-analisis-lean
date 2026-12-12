@@ -1,6 +1,6 @@
 # Capítulo 11 · Dedekind y Cauchy
 
-La [edición pública](https://matematicaabierta.cl/libros/capitulos/tratado-de-analisis-capitulo-11-dedekind-y-cauchy.html) contiene **27 entradas** en §§11.1–11.9. El recuento de los encabezados numerados da 4 + 1 + 2 + 5 + 2 + 1 + 7 + 1 + 4, incluida la notación 11.9.2. Se conservan los números y tipos de entrada publicados. No aparecen identificadores `TA-…` para estas entradas. Base del cotejo en `origin/main` tras [C10](CIERRE-C10.md) · `c5aff28677a8412aadc27ef143e500d05d039a09`.
+La [edición pública](https://matematicaabierta.cl/libros/capitulos/tratado-de-analisis-capitulo-11-dedekind-y-cauchy.html) contiene **27 entradas** en §§11.1–11.9. El recuento de los encabezados numerados da 4 + 1 + 2 + 5 + 2 + 1 + 7 + 1 + 4, incluida la notación 11.9.2. Se conservan los números y tipos de entrada publicados. Los identificadores `TA-…` se conservan en el original TA-0014 y quedan ocultos en la edición pública. Base del cotejo en `origin/main` tras [C10](CIERRE-C10.md) · `c5aff28677a8412aadc27ef143e500d05d039a09`.
 
 El resultado central es [`canonical_isomorphism`](../TratadoAnalisis/Comparison/Isomorphism.lean). Reúne las dos completaciones de §4.8.2, el isomorfismo de cuerpos ordenados Φ de Cauchy a Dedekind y la igualdad de triples Φ ∘ ι_C = ι_D. La inversa envía α a la clase de su sucesión canónica de frontera. Se cuentan 17 correspondencias exactas, 8 puentes demostrados, una demostración alternativa y una notación. No hay entradas parciales ni pendientes matemáticos en este capítulo.
 
@@ -81,10 +81,18 @@ python3 scripts/check_release_v020.py --regenerate-logs .verification/c11
 git diff --check
 ```
 
-## Observaciones editoriales
+## Observaciones sobre la edición pública del cotejo inicial
 
 - En 11.7.1 conviene precisar que la unicidad del valor se refiere al índice mínimo para la enumeración fijada. Puede haber muchos racionales que satisfagan la condición de frontera.
 - En 11.7.4 y 11.7.5 aparecen duplicaciones del tipo de referencia. Bastaría escribir «el Lema 6.1.1» y «la Definición 11.1.1».
 - Para leer la composición de 11.9.3 como igualdad de triples resulta útil declarar la restricción del codominio de 11.7.3 tras demostrar 11.7.4.
 
 Estas notas no modifican la edición pública.
+
+## Correspondencia con la revisión editorial R01
+
+La revisión de TA-0014 conserva las 27 entradas numeradas. Recupera la introducción como §11.0 y explica en §11.1 qué límite establece el lema 10.4.5. El ejemplo tras 11.1.1 corresponde a `margin_necessary` y compara las anchuras de bisección con la constante cero.
+
+En 11.7.1 el mínimo es único para la enumeración fijada. La condición de frontera puede admitir varios racionales. En 11.7.5 basta un testigo mayor que el racional dado. Tras 11.7.4 se restringe el codominio de la sucesión de frontera mediante `seqDRestricted`. En 11.9.3, la igualdad de triples se obtiene de `phiInverse_eq_compose` y complementa la evaluación `phiInverse_value_iff`.
+
+El teorema 11.9.4 (`TA-THM-00072`) conserva su correspondencia con `canonical_isomorphism`. La identidad con el transporte abstracto se estudia en el corolario 12.8.3. Este cotejo no anticipa su formalización.
