@@ -6,6 +6,8 @@ El [capítulo 10](CIERRE-C10.md) verifica la completitud secuencial, la propieda
 
 El [capítulo 11](CIERRE-C11.md) compara las dos completaciones por un isomorfismo explícito compatible con las incrustaciones racionales. La [auditoría](../tests/Chapter11Audit.lean) verifica la inversa bilateral y su fórmula por sucesiones de frontera. La construcción usa tercero excluido explícito y evita la elección numerable. Quedan fuera de este alcance la conversión computable de presentaciones arbitrarias y la unicidad general de completaciones.
 
+El [capítulo 12](CIERRE-C12.md) demuestra la unicidad general sobre ℚ mediante el transporte por trazas y supremos. Toda completación tiene la incrustación racional canónica, cuya imagen es el subcuerpo primo. La [auditoría](../tests/Chapter12Audit.lean) verifica que el teorema abstracto es independiente de los dos modelos y que el corolario 12.8.3 recupera el isomorfismo del capítulo 11. La unicidad es extensional. La conversión efectiva entre presentaciones queda fuera de su alcance.
+
 # Alcance vigente v0.2.0 — certificado
 
 Véase [C08](TA-LEAN-0011-C08.md) y la [CI #19 de main](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), PASS. El núcleo conjuntista de §§8.1–8.7 está certificado; la efectividad, el cotejo literal de las variantes de prueba y la construcción del cuerpo de Cauchy no quedan acreditados por este corte. El capítulo 9 es el objetivo previsto de v0.3.0. Se preservan los pendientes históricos y `lakefile.toml` por identidad certificada. A continuación, alcance histórico de cada versión.

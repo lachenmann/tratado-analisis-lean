@@ -118,6 +118,18 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Comparison/Surjectivity.lean',
  'TratadoAnalisis/Comparison/Trace.lean',
  'tests/Chapter11Audit.lean',
+ 'TratadoAnalisis/Chapter12/Calculus.lean',
+ 'TratadoAnalisis/Chapter12/Characterization.lean',
+ 'TratadoAnalisis/Chapter12/Core.lean',
+ 'TratadoAnalisis/Chapter12/Embedding.lean',
+ 'TratadoAnalisis/Chapter12/Fractions.lean',
+ 'TratadoAnalisis/Chapter12/Integers.lean',
+ 'TratadoAnalisis/Chapter12/RationalUniqueness.lean',
+ 'TratadoAnalisis/Chapter12/TraceArithmetic.lean',
+ 'TratadoAnalisis/Chapter12/Traces.lean',
+ 'TratadoAnalisis/Chapter12/Transport.lean',
+ 'TratadoAnalisis/Chapter12/Uniqueness.lean',
+ 'tests/Chapter12Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -180,9 +192,11 @@ def static():
   print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
 
  for n in tracked:
-  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Comparison/'):
+  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter12/'):
    imports=re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/n).read_text(encoding='utf-8-sig'))
-   need(not any(x.startswith('TratadoAnalisis.Comparison') for x in imports),'Retroactive Chapter 11 import: '+n)
+   need(not any(x.startswith('TratadoAnalisis.Chapter12') for x in imports),'Retroactive Chapter 12 import: '+n)
+   if not n.startswith('TratadoAnalisis/Comparison/'):
+    need(not any(x.startswith('TratadoAnalisis.Comparison') for x in imports),'Retroactive Chapter 11 import: '+n)
 
 def audit(logdir):
  merged={}
@@ -569,6 +583,55 @@ def audit(logdir):
  need(summary and int(summary[1])==len(chapter11),'Incomplete Chapter 11 dependency audit')
  need(decls<=set(chapter11) and all(set(a)<= {'propext','Quot.sound'} for a in chapter11.values()),f'Chapter 11 axiom audit mismatch: {chapter11}')
  print(f'PASS Chapter 11: {len(decls)} public declarations, {len(chapter11)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter12_log=logdir/'Chapter12Audit-strict.log'
+ chapter12=logs(chapter12_log)
+ decls={'TratadoAnalisis.Chapter12.'+n for n in (
+  'uniqueOutput', 'output_spec', 'OrderedFieldData', 'El', 'El.ext', 'out', 'plus_spec',
+  'times_spec', 'plus_eq', 'times_eq', 'opp_unique', 'plus_assoc', 'plus_comm', 'plus_zero',
+  'plus_neg', 'times_assoc', 'times_comm', 'times_one', 'times_zero', 'times_plus',
+  'times_cancel', 'inv_unique', 'recip', 'times_recip', 'comparable', 'pos_one', 'translate',
+  'translate_lt', 'scale_lt', 'scale', 'plus_cancel', 'neg_eq', 'neg_neg_el', 'minus_plus',
+  'minus_zero', 'plus_swap', 'plus_four', 'times_swap', 'times_four', 'minus_le', 'minus_sum',
+  'plus_times', 'times_minus', 'times_neg', 'neg_times', 'minus_mul', 'div_cancel', 'readValue',
+  'read_spec', 'read_eq', 'value_domain', 'descend', 'descend_value', 'descend_isFunction',
+  'descend_unique', 'common_value', 'num', 'num_spec', 'num_zero', 'num_one', 'num_add',
+  'num_mul', 'num_le', 'natPair', 'difference', 'theta', 'theta_isFunction', 'theta_value',
+  'theta_numerals', 'difference_le', 'integer_congr', 'theta_invariant', 'integerCopy',
+  'integer_isFunction',
+  'integer_factor', 'theta_respects', 'integer_unique', 'integer', 'integer_spec',
+  'integer_code', 'integer_zero', 'integer_one', 'integer_nat', 'integer_add', 'integer_neg',
+  'integer_mul', 'integer_le', 'integer_inj', 'integer_injective', 'integer_lt', 'prime',
+  'prime_field', 'integer_prime', 'integer_image_subset_prime', 'Fraction', 'Fraction.pair',
+  'Fraction.domain', 'Fraction.den', 'denominator_ne', 'fraction', 'fraction_clear', 'psi',
+  'psi_isFunction', 'psi_value', 'fraction_congr', 'psi_invariant', 'rationalCopy',
+  'rational_isFunction', 'rational_factor', 'psi_respects', 'rational_unique', 'rational',
+  'rational_spec', 'rational_pair', 'rational_clear', 'rational_integer', 'rational_zero',
+  'rational_one', 'rational_add', 'rational_mul', 'rational_le', 'QF', 'Q', 'Emb', 'Completion',
+  'Complete', 'Arch', 'realize_embedding', 'reflect_inj', 'reflect_lt', 'map_recip', 'j',
+  'j_value', 'j_zero', 'j_one', 'j_add', 'j_mul', 'j_le', 'j_lt', 'j_neg', 'j_nonzero',
+  'j_recip', 'rational_neg', 'rational_nonzero', 'rational_inv', 'rational_embedding',
+  'rationalImage', 'rational_subfield', 'fraction_prime', 'rational_image_eq_prime',
+  'integer_rational_graph', 'j_integer', 'embedding_eq_canonical', 'unique_rational_embedding',
+  'completion_canonical',
+  'canonical_completion', 'Dense', 'complete_arch', 'arch_image_dense', 'arch_dense',
+  'complete_dense', 'lowerTrace', 'trace_sub', 'mem_trace', 'trace_ext', 'traceFunction',
+  'traceFunction_isFunction', 'traceFunction_value', 'rational_below', 'rational_above',
+  'trace_cut', 'trace_rational', 'trace_mono', 'not_le_lt', 'trace_le', 'trace_lt', 'trace_inj',
+  'arch_trace_cut', 'traceImage', 'mem_traceImage', 'traceImage_upper', 'traceImage_bounds',
+  'transport', 'transport_value_iff', 'transport_isFunction', 'move', 'move_value', 'move_sup',
+  'move_trace', 'move_le', 'move_lt', 'move_injective', 'move_back', 'transport_compose',
+  'transport_two_sided', 'transport_bijective', 'transport_inverse', 'move_rational',
+  'transport_rational', 'trace_sum', 'j_pos', 'j_neg_iff', 'trace_product', 'move_add',
+  'move_zero', 'move_one', 'move_neg', 'move_sub', 'move_nonneg', 'move_mul_nonneg', 'move_mul',
+  'move_ne_zero', 'move_recip', 'transport_embedding', 'IsoOver', 'ordered_map_trace',
+  'embedding_strict', 'transport_isomorphism', 'transport_over', 'embedding_eq_transport',
+  'isomorphism_iff_transport', 'unique_isomorphism', 'unique_completion_isomorphism',
+  'dedekindData', 'cauchyData', 'dedekind_completion', 'cauchy_completion', 'characterization',
+  'complete_field_characterization', 'phi_eq_transport')}
+ summary=re.search(r'(?m)^PASS Chapter 12 dependencies: (\d+) roots, 11 modules$',chapter12_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter12),'Incomplete Chapter 12 dependency audit')
+ need(decls<=set(chapter12) and all(set(a)<= {'propext','Quot.sound'} for a in chapter12.values()),'Chapter 12 axiom audit mismatch')
+ print(f'PASS Chapter 12: {len(decls)} public declarations, {len(chapter12)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
@@ -643,6 +706,7 @@ def run(args,path):
  if p.returncode:print(p.stdout.decode('utf-8',errors='replace')[-16000:],flush=True);raise RuntimeError('Lean failed: '+str(args))
 def strict_log_name(n):
  prefix='Comparison-' if n.startswith('TratadoAnalisis/Comparison/') else ''
+ if n.startswith('TratadoAnalisis/Chapter12/'):prefix='Chapter12-'
  return prefix+Path(n).stem+'-strict.log'
 def main():
  a=argparse.ArgumentParser();a.add_argument('--static',action='store_true');a.add_argument('--logs',type=Path);a.add_argument('--regenerate-logs',type=Path);a=a.parse_args();static()

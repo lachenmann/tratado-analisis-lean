@@ -1,5 +1,7 @@
 # Correspondencia en desarrollo
 
+La [correspondencia del capítulo 12](CIERRE-C12.md) identifica por su número editorial cada una de las 38 entradas y las declaraciones de `TratadoAnalisis.Chapter12` que la formalizan.
+
 | ID | Prueba humana | Declaración Lean | Módulo |
 |---|---|---|---|
 | TA-THM-00023 (§2.3.1) | TA-PRF-00073 | `TratadoAnalisis.Foundations.BinaryQuotient.TA_THM_00023_binary_quotient` | [`BinaryQuotient.lean`](../TratadoAnalisis/Foundations/BinaryQuotient.lean) |
