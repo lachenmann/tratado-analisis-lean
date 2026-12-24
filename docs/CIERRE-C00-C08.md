@@ -31,3 +31,6 @@ su compatibilidad con ℚ y la fórmula de la inversa.
 El [cotejo del capítulo 12](CIERRE-C12.md) y su [auditoría](../tests/Chapter12Audit.lean)
 cubren las 38 entradas sobre la copia racional canónica, el transporte por trazas
 y la unicidad de la completación ordenada sobre ℚ.
+El [cotejo del capítulo 13](CIERRE-C13.md) y su [auditoría](../tests/Chapter13Audit.lean)
+cubren las 76 entradas iniciales de la Parte II, desde las sucesiones reales
+hasta la caracterización de los límites inferior y superior.
