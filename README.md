@@ -33,6 +33,12 @@ El [cotejo del capítulo 11](docs/CIERRE-C11.md) cubre las 27 entradas de la edi
 
 La inversa envía cada cortadura a la clase de su sucesión canónica de frontera. La selección por índice mínimo evita la elección numerable. La [auditoría](tests/Chapter11Audit.lean) comprueba las firmas, los axiomas y las dependencias. El resultado es extensional y no proporciona una conversión computable entre presentaciones arbitrarias.
 
+## Unicidad de la completación ordenada de ℚ (capítulo 12)
+
+El [cotejo del capítulo 12](docs/CIERRE-C12.md) cubre las 38 entradas numeradas. Con `import TratadoAnalisis.Chapter12.Characterization`, el teorema [`unique_completion_isomorphism`](TratadoAnalisis/Chapter12/Uniqueness.lean) prueba que entre dos completaciones de §4.8.2 existe un único isomorfismo de cuerpos ordenados compatible con sus incrustaciones de ℚ.
+
+El transporte envía cada elemento al supremo de la imagen de su traza racional inferior. [`phi_eq_transport`](TratadoAnalisis/Chapter12/Characterization.lean) identifica este transporte de Cauchy a Dedekind con Φ del capítulo 11. La [auditoría](tests/Chapter12Audit.lean) comprueba por separado la independencia de la prueba general y la aplicación a los dos modelos.
+
 ## Sucesiones racionales y aproximación — v0.2.0
 
 Corte TA-LEAN-0011 C08/R03, cerrado y publicado en [v0.2.0](https://github.com/lachenmann/tratado-analisis-lean/releases/tag/v0.2.0): 185 archivos fuente/configuración y 1230 consultas axiomáticas (278 adicionales). 27 resultados numerados del capítulo 8, la entrada de notación TA-NOT-00019 y el prerrequisito TA-PRO-00014 (29 nodos editoriales en total). Certificación local: 920 trabajos y 156 relecturas; cero nuevas dependencias de Choice y cero sorryAx. Verificación externa: [CI del PR #3, n.º 18](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45501985381) y [CI de main, n.º 19](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), ambas PASS (920 trabajos, 185/185 fuentes/configuraciones, 1230/1230 huellas exactas y 8 comprobaciones estrictas). Commit de la release: `ada56f69a0b375b484193aaa912c93548067994e`. No se afirma la construcción del cuerpo de Cauchy ni la certificación algorítmica global.
@@ -55,7 +61,7 @@ Se preservan todos los archivos certificados, incluido `lakefile.toml` (versión
 | v0.2.0 | Capítulo 8 — Sucesiones racionales y aproximación | Publicada; núcleo conjuntista certificado |
 | v0.3.0 | Capítulo 9 — El cuerpo de Cauchy | [Formalización y cotejo](docs/CIERRE-C09.md) verificados en desarrollo. La certificación de una nueva release queda pendiente. |
 
-Los cotejos de los capítulos 9–11 en desarrollo se mantienen separados de la certificación histórica de v0.2.0.
+Los cotejos de los capítulos 9–12 en desarrollo se mantienen separados de la certificación histórica de v0.2.0.
 
 ## Prerrequisitos de Cauchy: v0.1.2
 
