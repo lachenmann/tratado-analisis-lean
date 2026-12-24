@@ -130,6 +130,23 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Chapter12/Transport.lean',
  'TratadoAnalisis/Chapter12/Uniqueness.lean',
  'tests/Chapter12Audit.lean',
+ 'TratadoAnalisis/Chapter13/Arithmetic.lean',
+ 'TratadoAnalisis/Chapter13/Bisection.lean',
+ 'TratadoAnalisis/Chapter13/Bolzano.lean',
+ 'TratadoAnalisis/Chapter13/CauchyCriterion.lean',
+ 'TratadoAnalisis/Chapter13/Estimates.lean',
+ 'TratadoAnalisis/Chapter13/Eventually.lean',
+ 'TratadoAnalisis/Chapter13/Examples.lean',
+ 'TratadoAnalisis/Chapter13/Extraction.lean',
+ 'TratadoAnalisis/Chapter13/Extrema.lean',
+ 'TratadoAnalisis/Chapter13/ExtremeLimits.lean',
+ 'TratadoAnalisis/Chapter13/Limits.lean',
+ 'TratadoAnalisis/Chapter13/Monotone.lean',
+ 'TratadoAnalisis/Chapter13/RealSequences.lean',
+ 'TratadoAnalisis/Chapter13/Selectors.lean',
+ 'TratadoAnalisis/Chapter13/Sequences.lean',
+ 'TratadoAnalisis/Chapter13/Visits.lean',
+ 'tests/Chapter13Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -192,8 +209,10 @@ def static():
   print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
 
  for n in tracked:
-  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter12/'):
+  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter13/'):
    imports=re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/n).read_text(encoding='utf-8-sig'))
+   need(not any(x.startswith('TratadoAnalisis.Chapter13') for x in imports),'Retroactive Chapter 13 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter12/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter12') for x in imports),'Retroactive Chapter 12 import: '+n)
    if not n.startswith('TratadoAnalisis/Comparison/'):
     need(not any(x.startswith('TratadoAnalisis.Comparison') for x in imports),'Retroactive Chapter 11 import: '+n)
@@ -632,6 +651,66 @@ def audit(logdir):
  need(summary and int(summary[1])==len(chapter12),'Incomplete Chapter 12 dependency audit')
  need(decls<=set(chapter12) and all(set(a)<= {'propext','Quot.sound'} for a in chapter12.values()),'Chapter 12 axiom audit mismatch')
  print(f'PASS Chapter 12: {len(decls)} public declarations, {len(chapter12)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter13_log=logdir/'Chapter13Audit-strict.log'
+ chapter13=logs(chapter13_log)
+ decls={'TratadoAnalisis.Chapter13.'+n for n in (
+  'RealSeq', 'sequences', 'graph', 'graph_function', 'graph_mem', 'term', 'evaluate',
+  'evaluate_graph', 'graph_evaluate', 'graph_injective', 'sequence_eq_iff', 'binaryOp',
+  'binary_function', 'binary_value', 'unaryOp', 'unary_function', 'unary_value', 'pointwise',
+  'constant', 'constants', 'constants_function', 'constants_value', 'constant_operations',
+  'segment', 'mem_segment', 'segment_self', 'segment_mono', 'tail', 'Eventual', 'EventualSet',
+  'indices', 'mem_indices', 'eventualSet_iff', 'Eventual.all', 'Eventual.witness',
+  'Eventual.mono', 'Eventual.and', 'eventual_indices', 'eventual_univ', 'EventualSet.mono',
+  'EventualSet.inter', 'Agree', 'Agree.refl', 'Agree.symm', 'Agree.trans', 'agreement',
+  'mem_agreement', 'agreement_equivalence', 'agree_iff_tail', 'zero_plus', 'sub_same', 'opp_plus',
+  'sub_chain', 'opp_diff', 'add_le_add_el', 'add_lt_add_el', 'lt_plus', 'sub_lt_iff',
+  'sub_le_iff', 'sub_pos_iff', 'sub_nonneg_iff', 'sub_small', 'diff_witness', 'opp_spec',
+  'mag_unique', 'mag', 'mag_spec', 'mag_pos', 'mag_of_nonneg', 'mag_neg', 'mag_le', 'sides',
+  'mag_lt', 'error_lt', 'mag_add', 'mag_mul', 'reverse_triangle', 'mul_pos_el', 'mul_le_el',
+  'recip_pos', 'two_pos', 'halfUnit', 'half', 'halfUnit_pos', 'half_pos', 'twice_half',
+  'unit_split', 'half_lt', 'error_add', 'Tends', 'Converges', 'tends_sets', 'tends_between',
+  'tends_intervals', 'tends_constant', 'Tends.above', 'Tends.below', 'between_el',
+  'Tends.separate', 'Tends.nonzero', 'squeeze', 'squeeze_mag', 'Tends.congr', 'Agree.tends_iff',
+  'Agree.converges_iff', 'le_of_no_lt', 'limit_order', 'limit_unique', 'limit_existsUnique',
+  'limit_rule', 'limit', 'tends_limit', 'limit_eq_iff', 'limit_congr', 'UpperBounded',
+  'LowerBounded', 'Bounded', 'bounded_iff', 'prefix_bound', 'bounded_of_eventual', 'bounded_near',
+  'Tends.bounded', 'Tends.add', 'Tends.neg', 'Tends.sub', 'Tends.absolute', 'product_error',
+  'Tends.mul', 'Tends.const_mul', 'tailSet', 'mem_tailSet', 'range_eq', 'tailSet_subset',
+  'tailSet_nonempty', 'tailSet_mono', 'upper_tail', 'lower_tail', 'upperBounded_iff',
+  'lowerBounded_iff', 'sup_rule', 'inf_rule', 'upper', 'lower', 'upper_spec', 'lower_spec',
+  'le_upper', 'lower_le', 'upper_le', 'le_lower', 'approach_upper', 'approach_lower', 'Rising',
+  'Falling', 'MonotoneSeq', 'constant_monotone', 'Rising.bounded', 'Falling.bounded',
+  'rising_limit', 'falling_limit', 'monotone_iff', 'rising_lower', 'falling_upper', 'enclose',
+  'bounds_envelopes', 'lower_bounded', 'upper_bounded', 'limInf', 'limSup', 'tends_lower',
+  'tends_upper', 'envelope_limits', 'tends_of_extremes', 'IsCauchy', 'Tends.cauchy',
+  'IsCauchy.bounded', 'width_zero', 'cauchy_limit', 'cauchy_iff', 'AtIndex', 'Selector',
+  'Selector.total', 'Selector.inj', 'Selector.injective', 'Selector.growth', 'Selector.cofinal',
+  'selector_of_rule', 'selector_comp_iff', 'Selector.comp', 'extract', 'graph_extract',
+  'extract_at', 'Subsequence', 'subsequence_iff', 'tail_subsequence', 'extract_comp',
+  'Subsequence.trans', 'Subsequence.refl', 'Subsequence.tends', 'Subsequence.bounded',
+  'Subsequence.cauchy', 'tends_iff_subsequences', 'numeral_pos', 'radius', 'radius_pos',
+  'reciprocal_lt', 'radius_zero', 'LeastIndex', 'least_unique', 'picks', 'picks_unique',
+  'picks_hit', 'least_selector', 'Cluster', 'Visits', 'limitPoints', 'cluster_iff_subsequence',
+  'Tends.cluster', 'mem_limitPoints', 'Cluster.visits', 'Agree.extract', 'Agree.cluster_iff',
+  'Agree.limitPoints_eq', 'cluster_iff_visits', 'limitPoints_singleton', 'cluster_bounds',
+  'limitPoints_bounded', 'Recurrent', 'recurrent_iff', 'Recurrent.ordered', 'midpoint',
+  'half_pair', 'midpoint_bounds', 'halves', 'right_recurrent', 'recurrent_half', 'bisect',
+  'bisect_left', 'bisect_right', 'bisect_spec', 'boxes', 'leftEnd', 'rightEnd', 'Bisects',
+  'bisection_unique', 'boxes_recurrent', 'boxes_step', 'boxes_nested', 'rising_steps',
+  'falling_steps', 'halving_zero', 'boxes_width_zero', 'boxes_cross', 'interval_point',
+  'interval_error', 'boxes_unique_point', 'boxes_cluster', 'bolzano_bound', 'bolzano_weierstrass',
+  'limitPoints_nonempty', 'tail_approximation', 'extreme_order', 'cluster_confined',
+  'limInf_cluster', 'limSup_cluster', 'limitPoints_extrema', 'extreme_values',
+  'convergence_extremes', 'extremes_congr', 'GraphTends', 'GraphCauchy', 'GraphBounded',
+  'term_after', 'graph_tends_iff', 'graph_cauchy_iff', 'graph_bounded_iff', 'cauchy_criterion',
+  'bolzano_triple', 'graph_singleton_iff', 'fixed_threshold_iff', 'alternating',
+  'alternating_values', 'alternating_between', 'alternating_bounded', 'alternating_tails',
+  'alternating_extremes', 'alternating_points', 'spike', 'spike_agree', 'spike_zero',
+  'spike_extremes', 'numerals_no_cluster')}
+ summary=re.search(r'(?m)^PASS Chapter 13 dependencies: (\d+) roots, 16 modules$',chapter13_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter13),'Incomplete Chapter 13 dependency audit')
+ need(decls<=set(chapter13) and all(set(a)<= {'propext','Quot.sound'} for a in chapter13.values()),'Chapter 13 axiom audit mismatch')
+ print(f'PASS Chapter 13: {len(decls)} public declarations, {len(chapter13)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
@@ -707,6 +786,7 @@ def run(args,path):
 def strict_log_name(n):
  prefix='Comparison-' if n.startswith('TratadoAnalisis/Comparison/') else ''
  if n.startswith('TratadoAnalisis/Chapter12/'):prefix='Chapter12-'
+ if n.startswith('TratadoAnalisis/Chapter13/'):prefix='Chapter13-'
  return prefix+Path(n).stem+'-strict.log'
 def main():
  a=argparse.ArgumentParser();a.add_argument('--static',action='store_true');a.add_argument('--logs',type=Path);a.add_argument('--regenerate-logs',type=Path);a=a.parse_args();static()

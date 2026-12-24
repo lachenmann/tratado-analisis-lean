@@ -8,6 +8,8 @@ El [capítulo 11](CIERRE-C11.md) compara las dos completaciones por un isomorfis
 
 El [capítulo 12](CIERRE-C12.md) demuestra la unicidad general sobre ℚ mediante el transporte por trazas y supremos. Toda completación tiene la incrustación racional canónica, cuya imagen es el subcuerpo primo. La [auditoría](../tests/Chapter12Audit.lean) verifica que el teorema abstracto es independiente de los dos modelos y que el corolario 12.8.3 recupera el isomorfismo del capítulo 11. La unicidad es extensional. La conversión efectiva entre presentaciones queda fuera de su alcance.
 
+El [capítulo 13](CIERRE-C13.md) abre la Parte II sobre un cuerpo ordenado completo arbitrario. Prueba el criterio de Cauchy por envolventes de colas, Bolzano–Weierstrass por bisección recurrente y la caracterización de los límites extremos como mínimo y máximo de los puntos límite. Los límites extremos se definen para sucesiones acotadas. El selector de visitas se determina por mínimos sucesivos y la bisección usa tercero excluido explícito. La [auditoría](../tests/Chapter13Audit.lean) controla estas dependencias. La construcción no garantiza una extracción computable para sucesiones arbitrarias.
+
 # Alcance vigente v0.2.0 — certificado
 
 Véase [C08](TA-LEAN-0011-C08.md) y la [CI #19 de main](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), PASS. El núcleo conjuntista de §§8.1–8.7 está certificado; la efectividad, el cotejo literal de las variantes de prueba y la construcción del cuerpo de Cauchy no quedan acreditados por este corte. El capítulo 9 es el objetivo previsto de v0.3.0. Se preservan los pendientes históricos y `lakefile.toml` por identidad certificada. A continuación, alcance histórico de cada versión.
