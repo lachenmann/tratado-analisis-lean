@@ -45,6 +45,12 @@ El [cotejo del capítulo 13](docs/CIERRE-C13.md) cubre las 76 entradas numeradas
 
 Los teoremas [`cauchy_criterion`, `bolzano_triple` y `graph_singleton_iff`](TratadoAnalisis/Chapter13/RealSequences.lean) aceptan los triples conjuntistas de ω en el cuerpo. La [auditoría](tests/Chapter13Audit.lean) comprueba las dependencias de las pruebas generales y ensaya su aplicación a las realizaciones de Dedekind y Cauchy.
 
+## Series numéricas (capítulo 14)
+
+El [cotejo del capítulo 14](docs/CIERRE-C14.md) vincula las 66 entradas sobre series con sus pruebas en Lean. Con `import TratadoAnalisis.Chapter14.RealSeries` se dispone del criterio de Cauchy por bloques, la serie geométrica, las comparaciones, la condensación, la convergencia absoluta y los criterios de razón, raíz y Leibniz. La [interfaz](TratadoAnalisis/Chapter14/RealSeries.lean) define la suma en el dominio de las series convergentes.
+
+La [auditoría](tests/Chapter14Audit.lean) comprueba, entre otros casos, dos series de comportamiento opuesto cuando los límites de razones y raíces valen uno, la conservación de las sumas absolutamente convergentes por permutaciones y un reordenamiento que cambia una suma condicional.
+
 ## Sucesiones racionales y aproximación — v0.2.0
 
 Corte TA-LEAN-0011 C08/R03, cerrado y publicado en [v0.2.0](https://github.com/lachenmann/tratado-analisis-lean/releases/tag/v0.2.0): 185 archivos fuente/configuración y 1230 consultas axiomáticas (278 adicionales). 27 resultados numerados del capítulo 8, la entrada de notación TA-NOT-00019 y el prerrequisito TA-PRO-00014 (29 nodos editoriales en total). Certificación local: 920 trabajos y 156 relecturas; cero nuevas dependencias de Choice y cero sorryAx. Verificación externa: [CI del PR #3, n.º 18](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45501985381) y [CI de main, n.º 19](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), ambas PASS (920 trabajos, 185/185 fuentes/configuraciones, 1230/1230 huellas exactas y 8 comprobaciones estrictas). Commit de la release: `ada56f69a0b375b484193aaa912c93548067994e`. No se afirma la construcción del cuerpo de Cauchy ni la certificación algorítmica global.

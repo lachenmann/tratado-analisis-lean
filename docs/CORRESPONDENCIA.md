@@ -1,5 +1,7 @@
 # Correspondencia en desarrollo
 
+La [correspondencia del capítulo 14](CIERRE-C14.md) vincula las 66 entradas sobre series numéricas con los módulos de `TratadoAnalisis.Chapter14`.
+
 La [correspondencia del capítulo 13](CIERRE-C13.md) vincula las 76 entradas sobre sucesiones reales con los módulos de `TratadoAnalisis.Chapter13`.
 
 La [correspondencia del capítulo 12](CIERRE-C12.md) identifica por su número editorial cada una de las 38 entradas y las declaraciones de `TratadoAnalisis.Chapter12` que la formalizan.

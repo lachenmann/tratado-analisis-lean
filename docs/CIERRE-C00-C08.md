@@ -34,3 +34,6 @@ y la unicidad de la completación ordenada sobre ℚ.
 El [cotejo del capítulo 13](CIERRE-C13.md) y su [auditoría](../tests/Chapter13Audit.lean)
 cubren las 76 entradas iniciales de la Parte II, desde las sucesiones reales
 hasta la caracterización de los límites inferior y superior.
+El [cotejo del capítulo 14](CIERRE-C14.md) y su [auditoría](../tests/Chapter14Audit.lean)
+cubren las 66 entradas sobre series numéricas, desde las sumas parciales
+hasta el criterio de la raíz con límite superior finito.
