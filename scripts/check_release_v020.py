@@ -190,6 +190,27 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Chapter15/Subsets.lean',
  'TratadoAnalisis/Chapter15/Uncountable.lean',
  'tests/Chapter15Audit.lean',
+ 'TratadoAnalisis/Chapter16/Algebra.lean',
+ 'TratadoAnalisis/Chapter16/Branches.lean',
+ 'TratadoAnalisis/Chapter16/Center.lean',
+ 'TratadoAnalisis/Chapter16/Composition.lean',
+ 'TratadoAnalisis/Chapter16/Core.lean',
+ 'TratadoAnalisis/Chapter16/EffectiveExample.lean',
+ 'TratadoAnalisis/Chapter16/Finite.lean',
+ 'TratadoAnalisis/Chapter16/FunctionLimits.lean',
+ 'TratadoAnalisis/Chapter16/Graphs.lean',
+ 'TratadoAnalisis/Chapter16/Infinity.lean',
+ 'TratadoAnalisis/Chapter16/Inversion.lean',
+ 'TratadoAnalisis/Chapter16/Lateral.lean',
+ 'TratadoAnalisis/Chapter16/Numerals.lean',
+ 'TratadoAnalisis/Chapter16/Pieces.lean',
+ 'TratadoAnalisis/Chapter16/Quotient.lean',
+ 'TratadoAnalisis/Chapter16/RationalSign.lean',
+ 'TratadoAnalisis/Chapter16/Reciprocal.lean',
+ 'TratadoAnalisis/Chapter16/SequenceGraphs.lean',
+ 'TratadoAnalisis/Chapter16/Sequential.lean',
+ 'TratadoAnalisis/Chapter16/TailSides.lean',
+ 'tests/Chapter16Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -252,8 +273,10 @@ def static():
   print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
 
  for n in tracked:
-  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter15/'):
+  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter16/'):
    imports=re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/n).read_text(encoding='utf-8-sig'))
+   need(not any(x.startswith('TratadoAnalisis.Chapter16') for x in imports),'Retroactive Chapter 16 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter15/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter15') for x in imports),'Retroactive Chapter 15 import: '+n)
    if n.startswith('TratadoAnalisis/Chapter14/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter14') for x in imports),'Retroactive Chapter 14 import: '+n)
@@ -887,6 +910,61 @@ def audit(logdir):
  need(summary and int(summary[1])==len(chapter15),'Incomplete Chapter 15 dependency audit')
  need(decls<=set(chapter15) and all(set(a)<= {'propext','Quot.sound'} for a in chapter15.values()),'Chapter 15 axiom audit mismatch')
  print(f'PASS Chapter 15: {len(decls)} public declarations, {len(chapter15)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter16_log=logdir/'Chapter16Audit-strict.log'
+ chapter16=logs(chapter16_log)
+ decls={'TratadoAnalisis.Chapter16.'+n for n in (
+  'Point', 'RFun', 'restrictFun', 'Near', 'HasLimit', 'Near.mono', 'Near.and', 'Near.witness',
+  'HasLimit.restrict', 'limit_const', 'limit_id', 'HasLimit.unique', 'HasLimit.congr',
+  'local_iff', 'change_point', 'argument', 'funTriple', 'argument_mem', 'arguments_cover',
+  'funTriple_function', 'funTriple_value', 'funTriple_unique', 'readFun', 'read_triple',
+  'triple_read', 'restrict_value', 'intoPart', 'intoPart_function', 'intoPart_value',
+  'punctured', 'imageBall', 'image_ball_iff', 'limit_image_iff', 'punctured_acc', 'near_iff',
+  'limit_iff', 'no_limit_isolated', 'punctured_local', 'triple_limit_iff', 'piece', 'piece_yes',
+  'piece_no', 'Admissible', 'Admissible.inDomain', 'mapSeq', 'SequentialLimit',
+  'HasLimit.sequential', 'violators', 'violators_family', 'violators_sub', 'violates_not_tends',
+  'violations_of_failure', 'failure_iff', 'violators_admissible', 'first_violators',
+  'enumerated_counterexample', 'enumerated_criterion', 'countable_choice_criterion',
+  'rational_criterion', 'seqInto', 'seqInto_function', 'mapSeq_triple', 'admissible_graph',
+  'sequential_graph', 'rationalSign', 'rationalSign_pos', 'rationalSign_nonpos',
+  'rational_neighbors', 'rational_acc', 'rationalSign_no_limit', 'rationalSign_counterexample',
+  'addFun', 'subFun', 'scaleFun', 'mulFun', 'absFun', 'HasLimit.bounded', 'HasLimit.add',
+  'HasLimit.neg', 'HasLimit.sub', 'HasLimit.absolute', 'bounded_product_error', 'HasLimit.mul',
+  'HasLimit.scale', 'HasLimit.above', 'HasLimit.below', 'HasLimit.separate', 'HasLimit.order',
+  'strict_order_example', 'HasLimit.squeeze', 'nonzeroDomain', 'nonzero_sub', 'mem_nonzero',
+  'nonzero_zero', 'nonzero_value', 'reciprocalFun', 'quotientFun', 'reciprocal_value',
+  'quotient_value', 'reciprocal_unique', 'quotient_unique', 'HasLimit.separated',
+  'HasLimit.nonzero', 'HasLimit.near_nonzeroDomain', 'HasLimit.acc_nonzero', 'reciprocal_error',
+  'HasLimit.reciprocal', 'HasLimit.quotient', 'effective', 'effective_sub',
+  'effective_preimage', 'innerFun', 'inner_mem', 'composeFun', 'innerTriple', 'inner_typed',
+  'compose_triple', 'CenterValue', 'FullControl', 'full_of_center', 'center_iff', 'Avoids',
+  'compose_avoiding', 'compose_center', 'avoid_of_mismatch', 'mismatch_iff', 'composition_iff',
+  'effective_all', 'near_same', 'limit_same', 'direct_iff', 'whole_acc', 'punctured_whole_acc',
+  'zeroFun', 'empty_effective', 'changedZero', 'changed_value', 'changed_limit',
+  'composition_counterexample', 'leftDomain', 'rightDomain', 'left_sub', 'right_sub',
+  'sides_union', 'sides_disjoint', 'sides_exclude', 'accumulation_sides', 'right_acc_example',
+  'LeftLimit', 'RightLimit', 'left_distance', 'right_distance', 'left_iff', 'right_iff',
+  'LeftLimit.unique', 'RightLimit.unique', 'near_of_active', 'active_sides', 'both_sides',
+  'left_only', 'right_only', 'branches_iff', 'line_sides', 'jump', 'jump_neg', 'jump_nonneg',
+  'jump_example', 'jump_change_point', 'jump_effective', 'jump_restricted', 'effective_example',
+  'Direction', 'Beyond', 'Unbounded', 'AtTail', 'InfiniteAt', 'LimitTail', 'InfiniteTail',
+  'unbounded_above_iff', 'unbounded_below_iff', 'AtTail.mono', 'AtTail.and', 'AtTail.witness',
+  'LimitTail.unique', 'HasLimit.not_infinite', 'LimitTail.not_infinite',
+  'infinite_at_incompatible', 'infinite_tail_incompatible', 'infinite_at_congr',
+  'limit_tail_congr', 'infinite_tail_congr', 'orient', 'orient_twice', 'orient_zero',
+  'orient_mag', 'orient_mul', 'beyond_iff', 'beyond_zero', 'ray_ne_zero', 'orient_upper',
+  'upper_pos', 'small_recip', 'inverseRadius', 'inverse_beyond', 'inverseThreshold',
+  'beyond_threshold', 'inverseDomain', 'inverse_positive', 'inverse_formula', 'inverse_mem',
+  'inversePoint', 'invertArg', 'inverse_small', 'inverse_acc', 'tail_iff_near',
+  'limit_tail_iff_zero', 'infinite_tail_iff_zero', 'ray', 'rayRecip', 'ray_positive',
+  'orient_mem_ray', 'ray_unbounded', 'ray_acc', 'ray_recip_orient', 'reciprocal_at_zero',
+  'reciprocal_at_infinity', 'LeftInfinite', 'RightInfinite', 'InfiniteAt.restrict',
+  'infinite_same', 'inverse_right', 'tail_right_limit', 'tail_right_infinite',
+  'reciprocal_limits', 'bounded_interval', 'numeralSet', 'numerals_unbounded', 'numeral_gap',
+  'numerals_no_acc', 'Represents', 'operation_graphs')}
+ summary=re.search(r'(?m)^PASS Chapter 16 dependencies: (\d+) roots, 20 modules$',chapter16_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter16),'Incomplete Chapter 16 dependency audit')
+ need(decls<=set(chapter16) and all(set(a)<= {'propext','Quot.sound'} for a in chapter16.values()),'Chapter 16 axiom audit mismatch')
+ print(f'PASS Chapter 16: {len(decls)} public declarations, {len(chapter16)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
@@ -965,6 +1043,7 @@ def strict_log_name(n):
  if n.startswith('TratadoAnalisis/Chapter13/'):prefix='Chapter13-'
  if n.startswith('TratadoAnalisis/Chapter14/'):prefix='Chapter14-'
  if n.startswith('TratadoAnalisis/Chapter15/'):prefix='Chapter15-'
+ if n.startswith('TratadoAnalisis/Chapter16/'):prefix='Chapter16-'
  return prefix+Path(n).stem+'-strict.log'
 def main():
  a=argparse.ArgumentParser();a.add_argument('--static',action='store_true');a.add_argument('--logs',type=Path);a.add_argument('--regenerate-logs',type=Path);a=a.parse_args();static()
