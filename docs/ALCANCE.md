@@ -16,6 +16,8 @@ El [capítulo 15](CIERRE-C15.md) construye la topología de la recta sobre el po
 
 El [capítulo 16](CIERRE-C16.md) exige acumulación en los límites en un punto y falta de cota en la dirección de aproximación en infinito. La recíproca del criterio secuencial se demuestra por mínimos para dominios enumerados y con elección numerable explícita en el caso general. La [auditoría](../tests/Chapter16Audit.lean) comprueba los dominios del cociente y la composición, la reconstrucción por los lados que acumulan y los límites del recíproco en ambas semirrectas.
 
+El [capítulo 17](CIERRE-C17.md) caracteriza la continuidad relativa, incluidos los puntos aislados y el dominio vacío. La elección numerable de reales interviene como hipótesis explícita en el criterio secuencial universal. Se prueban la continuidad de polinomios, racionales y radicales y las reglas de continuidad uniforme con sus cotas. La [auditoría](../tests/Chapter17Audit.lean) incluye el caso de un cociente cuyo dominio excluye un punto aun después de cancelar un factor. La compacidad y el teorema de Heine–Cantor corresponden al capítulo 18.
+
 # Alcance vigente v0.2.0 — certificado
 
 Véase [C08](TA-LEAN-0011-C08.md) y la [CI #19 de main](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), PASS. El núcleo conjuntista de §§8.1–8.7 está certificado; la efectividad, el cotejo literal de las variantes de prueba y la construcción del cuerpo de Cauchy no quedan acreditados por este corte. El capítulo 9 es el objetivo previsto de v0.3.0. Se preservan los pendientes históricos y `lakefile.toml` por identidad certificada. A continuación, alcance histórico de cada versión.

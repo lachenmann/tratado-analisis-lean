@@ -1,5 +1,7 @@
 # Correspondencia en desarrollo
 
+La [correspondencia del capítulo 17](CIERRE-C17.md) vincula las 36 entradas sobre continuidad con los módulos de `TratadoAnalisis.Chapter17` y detalla los dominios y las cotas de las funciones elementales.
+
 La [correspondencia del capítulo 16](CIERRE-C16.md) vincula las 40 entradas sobre límites de funciones con los módulos de `TratadoAnalisis.Chapter16` y precisa los dominios de aproximación.
 
 La [correspondencia del capítulo 15](CIERRE-C15.md) vincula las 79 entradas sobre topología de la recta real con los módulos de `TratadoAnalisis.Chapter15` y detalla las hipótesis de los criterios secuenciales.

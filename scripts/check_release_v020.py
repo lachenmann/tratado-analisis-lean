@@ -211,6 +211,23 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Chapter16/Sequential.lean',
  'TratadoAnalisis/Chapter16/TailSides.lean',
  'tests/Chapter16Audit.lean',
+ 'TratadoAnalisis/Chapter17/Algebra.lean',
+ 'TratadoAnalisis/Chapter17/Bounds.lean',
+ 'TratadoAnalisis/Chapter17/Coefficients.lean',
+ 'TratadoAnalisis/Chapter17/Continuity.lean',
+ 'TratadoAnalisis/Chapter17/Core.lean',
+ 'TratadoAnalisis/Chapter17/Counterexamples.lean',
+ 'TratadoAnalisis/Chapter17/Examples.lean',
+ 'TratadoAnalisis/Chapter17/Images.lean',
+ 'TratadoAnalisis/Chapter17/Pointwise.lean',
+ 'TratadoAnalisis/Chapter17/Polynomials.lean',
+ 'TratadoAnalisis/Chapter17/Relative.lean',
+ 'TratadoAnalisis/Chapter17/Roots.lean',
+ 'TratadoAnalisis/Chapter17/Sequential.lean',
+ 'TratadoAnalisis/Chapter17/TypedSequences.lean',
+ 'TratadoAnalisis/Chapter17/UniformAlgebra.lean',
+ 'TratadoAnalisis/Chapter17/UniformExamples.lean',
+ 'tests/Chapter17Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -273,8 +290,10 @@ def static():
   print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
 
  for n in tracked:
-  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter16/'):
+  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter17/'):
    imports=re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/n).read_text(encoding='utf-8-sig'))
+   need(not any(x.startswith('TratadoAnalisis.Chapter17') for x in imports),'Retroactive Chapter 17 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter16/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter16') for x in imports),'Retroactive Chapter 16 import: '+n)
    if n.startswith('TratadoAnalisis/Chapter15/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter15') for x in imports),'Retroactive Chapter 15 import: '+n)
@@ -965,6 +984,59 @@ def audit(logdir):
  need(summary and int(summary[1])==len(chapter16),'Incomplete Chapter 16 dependency audit')
  need(decls<=set(chapter16) and all(set(a)<= {'propext','Quot.sound'} for a in chapter16.values()),'Chapter 16 axiom audit mismatch')
  print(f'PASS Chapter 16: {len(decls)} public declarations, {len(chapter16)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter17_log=logdir/'Chapter17Audit-strict.log'
+ chapter17=logs(chapter17_log)
+ decls={'TratadoAnalisis.Chapter17.'+n for n in (
+  'ContAt', 'Cont', 'Uniform', 'BoundedFun', 'Separated', 'ContAt.restrict', 'Cont.restrict',
+  'Uniform.restrict', 'BoundedFun.restrict', 'Uniform.cont', 'ContAt.limit',
+  'continuous_at_iff', 'uniform_iff', 'uniform_empty', 'continuous_isolated',
+  'continuous_of_not_acc', 'continuous_iff_limit', 'continuous_cases', 'discontinuous_spike',
+  'spike_witness', 'continuous_pair', 'localImage', 'local_image_iff', 'image_contains_center',
+  'continuous_image_iff', 'triple_continuous_iff', 'SeqContAt', 'seqCont_points',
+  'ContAt.sequential', 'seq_range_iff', 'enumerates_triple', 'rational_enumeration_triple',
+  'seqCont_graph', 'isolated_eventually_constant', 'contViolators', 'center_not_violator',
+  'contViolators_eq', 'contViolators_family', 'cont_violations', 'first_violator_graph',
+  'cont_failure_iff', 'cont_counterexample', 'enumerated_continuity', 'continuity_with_choice',
+  'rational_continuity', 'RelativeOpen', 'RelativeClosed', 'RelativeOpen.sub', 'GoodBall',
+  'relativeAmbient', 'relativeAmbient_union', 'relativeAmbient_open', 'relative_balls',
+  'relative_closed_iff', 'relative_self', 'relative_empty', 'contAt_open_iff', 'cont_open_iff',
+  'cont_open_graph', 'empty_continuity', 'relative_inclusion_example', 'preimage_complement',
+  'cont_closed_iff', 'constFun', 'inclusion', 'basic_graphs', 'continuous_const',
+  'continuous_inclusion', 'ContAt.bounded', 'ContAt.absolute', 'ContAt.separated',
+  'ContAt.nonzero_domain', 'common_radius', 'halfRadius', 'dividedRadius', 'scaled_error',
+  'add_close', 'mul_close', 'inverseTolerance', 'reciprocal_close', 'ContAt.add', 'ContAt.mul',
+  'ContAt.scale', 'neg_scale', 'ContAt.neg', 'ContAt.sub', 'ContAt.reciprocal',
+  'ContAt.quotient', 'ContAt.compose_all', 'ContAt.compose', 'Cont.add', 'Cont.sub',
+  'Cont.scale', 'Cont.mul', 'Cont.absolute', 'Cont.reciprocal', 'Cont.quotient', 'Cont.compose',
+  'Cont.compose_all', 'quotient_inclusion', 'sequence_from_triple', 'enumeration_from_triple',
+  'seqCont_typed', 'continuity_from_surjection', 'Coeffs', 'powerFun', 'polyTerms', 'poly_term',
+  'poly_tail', 'polyPrefix', 'polynomial', 'rationalFun', 'poly_zero', 'poly_step',
+  'polynomial_constant', 'polynomial_restrict', 'continuous_power', 'continuous_prefix',
+  'continuous_polynomial', 'continuous_rational', 'zero_denominator', 'coeffDomain',
+  'mem_coeff', 'coeffGraph', 'coeff_function', 'coeff_value', 'readCoeffs', 'coeff_read',
+  'read_coeff_graph', 'terms_graph', 'polynomial_graph', 'polynomial_from_triple',
+  'power_separation', 'nonnegativeRay', 'nonnegative_encode', 'rootRadius', 'rootFun',
+  'rootFun_value', 'rootFun_spec', 'root_modulus', 'uniform_root', 'continuous_root',
+  'continuous_radical', 'circleRadicand', 'semicircle_domain', 'continuous_semicircle',
+  'enlarged', 'uniform_of_lipschitz', 'uniform_const', 'uniform_inclusion', 'Uniform.add',
+  'Uniform.scale', 'Uniform.neg', 'Uniform.sub', 'Uniform.absolute', 'Uniform.mul',
+  'Uniform.reciprocal', 'Separated.bounded_reciprocal', 'Uniform.quotient',
+  'Uniform.compose_all', 'Uniform.compose', 'BoundedDomain', 'bounded_inclusion_iff',
+  'bounded_const', 'BoundedFun.add', 'BoundedFun.mul', 'BoundedFun.scale',
+  'BoundedFun.quotient', 'bounded_uniform_power', 'power_bound', 'polynomial_bound',
+  'bounded_uniform_prefix', 'bounded_uniform_polynomial', 'uniform_rational', 'rational_domain',
+  'squareFun', 'unitDomain', 'unitRecip', 'diff_squares', 'square_witness',
+  'square_not_uniform', 'unitRecip_witness', 'unitRecip_not_uniform', 'continuous_square',
+  'square_lipschitz', 'uniform_square_restrict', 'continuous_unitRecip', 'line_unbounded',
+  'unit_not_separated', 'inverse_not_uniform', 'nonuniform_examples', 'quadraticCoeffs',
+  'linearCoeffs', 'quadratic_value', 'linear_value', 'square_minus_two', 'puncturedQuotient',
+  'punctured_domain', 'punctured_value', 'continuous_punctured', 'cancellation_distinct',
+  'cont_iff_limits', 'uniform_criteria', 'rational_sub', 'restrict_rational',
+  'rational_on_bounded')}
+ summary=re.search(r'(?m)^PASS Chapter 17 dependencies: (\d+) roots, 16 modules$',chapter17_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter17),'Incomplete Chapter 17 dependency audit')
+ need(decls<=set(chapter17) and all(set(a)<= {'propext','Quot.sound'} for a in chapter17.values()),'Chapter 17 axiom audit mismatch')
+ print(f'PASS Chapter 17: {len(decls)} public declarations, {len(chapter17)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
@@ -1044,6 +1116,7 @@ def strict_log_name(n):
  if n.startswith('TratadoAnalisis/Chapter14/'):prefix='Chapter14-'
  if n.startswith('TratadoAnalisis/Chapter15/'):prefix='Chapter15-'
  if n.startswith('TratadoAnalisis/Chapter16/'):prefix='Chapter16-'
+ if n.startswith('TratadoAnalisis/Chapter17/'):prefix='Chapter17-'
  return prefix+Path(n).stem+'-strict.log'
 def main():
  a=argparse.ArgumentParser();a.add_argument('--static',action='store_true');a.add_argument('--logs',type=Path);a.add_argument('--regenerate-logs',type=Path);a=a.parse_args();static()
