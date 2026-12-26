@@ -168,6 +168,28 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Chapter14/Series.lean',
  'TratadoAnalisis/Chapter14/Shuffle.lean',
  'tests/Chapter14Audit.lean',
+ 'TratadoAnalisis/Chapter15/Accumulation.lean',
+ 'TratadoAnalisis/Chapter15/Adjacent.lean',
+ 'TratadoAnalisis/Chapter15/Balls.lean',
+ 'TratadoAnalisis/Chapter15/Closed.lean',
+ 'TratadoAnalisis/Chapter15/Closure.lean',
+ 'TratadoAnalisis/Chapter15/Conditional.lean',
+ 'TratadoAnalisis/Chapter15/Density.lean',
+ 'TratadoAnalisis/Chapter15/Enumerated.lean',
+ 'TratadoAnalisis/Chapter15/Families.lean',
+ 'TratadoAnalisis/Chapter15/Frontier.lean',
+ 'TratadoAnalisis/Chapter15/Interior.lean',
+ 'TratadoAnalisis/Chapter15/Intervals.lean',
+ 'TratadoAnalisis/Chapter15/Irrationals.lean',
+ 'TratadoAnalisis/Chapter15/Operations.lean',
+ 'TratadoAnalisis/Chapter15/RationalLine.lean',
+ 'TratadoAnalisis/Chapter15/RealTopology.lean',
+ 'TratadoAnalisis/Chapter15/Scale.lean',
+ 'TratadoAnalisis/Chapter15/SequenceGraphs.lean',
+ 'TratadoAnalisis/Chapter15/Sequential.lean',
+ 'TratadoAnalisis/Chapter15/Subsets.lean',
+ 'TratadoAnalisis/Chapter15/Uncountable.lean',
+ 'tests/Chapter15Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -230,8 +252,10 @@ def static():
   print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
 
  for n in tracked:
-  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter14/'):
+  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter15/'):
    imports=re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/n).read_text(encoding='utf-8-sig'))
+   need(not any(x.startswith('TratadoAnalisis.Chapter15') for x in imports),'Retroactive Chapter 15 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter14/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter14') for x in imports),'Retroactive Chapter 14 import: '+n)
    if n.startswith('TratadoAnalisis/Chapter13/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter13') for x in imports),'Retroactive Chapter 13 import: '+n)
@@ -796,6 +820,73 @@ def audit(logdir):
  need(summary and int(summary[1])==len(chapter14),'Incomplete Chapter 14 dependency audit')
  need(decls<=set(chapter14) and all(set(a)<= {'propext','Quot.sound'} for a in chapter14.values()),'Chapter 14 axiom audit mismatch')
  print(f'PASS Chapter 14: {len(decls)} public declarations, {len(chapter14)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter15_log=logdir/'Chapter15Audit-strict.log'
+ chapter15=logs(chapter15_log)
+ decls={'TratadoAnalisis.Chapter15.'+n for n in (
+  'Rad', 'unitRad', 'ball', 'segment', 'closedSegment', 'leftHalf', 'rightHalf', 'mem_ball',
+  'ball_segment', 'center', 'smaller_ball', 'dist_pos', 'dist_symm', 'subball', 'Neighbor',
+  'ball_neighbor', 'neighbor_mem', 'neighbor_mono', 'neighbor_inter', 'ball_left', 'ball_right',
+  'encode', 'decode', 'encoded_sub', 'encoded_part', 'mem_encode', 'decode_encode',
+  'encode_decode', 'encode_injective', 'onParts', 'parts_function', 'parts_value',
+  'parts_apply', 'family', 'mem_family', 'unionOf', 'interOf', 'interior', 'OpenSet',
+  'interior_iff', 'interior_sub', 'interior_mono', 'open_ball', 'open_iff', 'open_empty',
+  'open_all', 'open_unionOf', 'open_union', 'open_inter', 'finiteInter', 'open_finiteInter',
+  'open_interior', 'greatest_open', 'below', 'above', 'open_below', 'open_above',
+  'open_segment', 'not_open_single', 'interior_single', 'empty_by', 'disjoint_iff', 'exterior',
+  'exterior_iff', 'exterior_interior', 'open_exterior', 'exterior_sub', 'exterior_disjoint',
+  'exterior_separated', 'exterior_anti', 'ClosedSet', 'closed_iff_exterior',
+  'closed_iff_disjoint', 'closed_empty', 'closed_all', 'closed_union', 'finiteUnion',
+  'closed_finiteUnion', 'recover_prop', 'twice_compl', 'closed_compl', 'closed_interOf',
+  'closed_inter', 'closed_segment', 'closed_single', 'all_balls', 'union_outside',
+  'finiteness_needed', 'partAt', 'part_value', 'part_eq', 'readFamily', 'indexed_union',
+  'indexed_inter', 'indexed_open', 'indexed_closed', 'family_union', 'ProperSub', 'Adherent',
+  'closure', 'sub_closure', 'closure_mono', 'closure_inter', 'closure_unionOf',
+  'closure_interOf', 'closure_not_exterior', 'closure_iff', 'closure_compl_exterior',
+  'compl_closure', 'closed_closure', 'least_closed', 'closed_hull', 'closed_iff',
+  'closure_twice', 'closure_empty', 'closure_all', 'closure_single', 'closure_union',
+  'strict_closure_inter', 'strict_closure_unionOf', 'derived', 'acc_iff', 'acc_distance',
+  'derived_sub', 'derived_mono', 'derived_unionOf', 'Isolated', 'open_acc', 'derived_empty',
+  'closure_decomposition', 'closed_iff_derived', 'isolated_iff', 'isolated_set',
+  'closed_derived', 'derived_open', 'derived_union', 'derived_single', 'frontier',
+  'frontier_iff', 'frontier_closures', 'frontier_not_interior', 'closure_complement',
+  'frontier_diff', 'closure_parts', 'partition_line', 'closed_frontier', 'frontier_complement',
+  'open_iff_frontier', 'closed_iff_frontier', 'frontier_empty_iff', 'frontier_empty',
+  'frontier_all', 'frontier_single', 'frontier_not_mono', 'segment_sub', 'endpoints',
+  'interior_closed_segment', 'not_open_left', 'not_closed_left', 'segment_cases',
+  'closure_segment', 'derived_segment', 'strict_derived_unionOf', 'segment_sandwich',
+  'frontier_segment', 'frontier_closed_segment', 'left_interval', 'right_interval',
+  'interior_empty', 'interior_all', 'interior_twice', 'interior_inter', 'interior_finite',
+  'interior_union', 'interior_unionOf', 'interior_interOf', 'strict_interior_interOf',
+  'frontier_union', 'frontier_inter', 'frontier_difference', 'frontier_interior',
+  'frontier_closure', 'closure_punctured', 'strict_frontier_interior',
+  'strict_frontier_closure', 'adjacent_union', 'adjacent_inter', 'strict_interior_union',
+  'strict_frontier_pair', 'strict_examples', 'eta', 'squeezed_sequence', 'cofinal_radii',
+  'scale_ball', 'closure_scale', 'derived_scale', 'frontier_scale', 'interior_scale',
+  'exterior_scale', 'seqClosure', 'seq_graph', 'sub_seq', 'seq_sub', 'seq_mono', 'seq_empty',
+  'seq_all', 'seq_acc', 'BothSides', 'sides_iff', 'seq_frontier', 'SeqClosed', 'SeqOpen',
+  'closed_seq', 'open_seq', 'seq_open_all', 'seq_closed_empty', 'visits_seq', 'seq_union',
+  'closed_of_seq', 'open_of_seq', 'Enumerates', 'enumerated_mem', 'enumerated_nonempty',
+  'first_unique', 'firstValue', 'first_spec', 'Hits', 'hits_exist', 'approximate',
+  'approximate_spec', 'approximate_hit', 'approximate_limit', 'seq_covered',
+  'enumerated_closure', 'enumerated_acc', 'enumerated_closed', 'enumerated_open',
+  'seq_dense_side', 'dense_sides', 'CountableChoice', 'under_countable_choice', 'image_iff',
+  'enumeration_graph', 'seq_image', 'omegaFamily', 'omega_family', 'omega_value', 'omega_read',
+  'GraphChoice', 'countable_choice_iff', 'three_pos', 'third', 'thirds', 'avoid', 'avoid_spec',
+  'nested', 'nested_nontrivial', 'nested_step', 'missing_real', 'no_surjection',
+  'no_two_enumerations', 'DenseSet', 'MeetsOpen', 'MeetsIntervals', 'dense_points',
+  'dense_meets', 'meets_segments', 'dense_intervals', 'dense_opens', 'dense_superset',
+  'dense_open_inter', 'dense_complement', 'dense_frontier', 'dense_pair', 'rationalLine',
+  'rational_image', 'rationalList', 'rational_enumeration', 'RationalInterval', 'rationalBasis',
+  'basis_mem', 'basis_open', 'dense_rationals', 'rational_in_open', 'rational_neighborhood',
+  'open_rational_union', 'rational_approximants', 'seq_open_closure', 'translateQ',
+  'translate_enumeration', 'translate_irrational', 'exists_irrational', 'dense_translate',
+  'dense_irrationals', 'disjoint_dense', 'rational_sides', 'PartOperator', 'topology_operators',
+  'encoded_ball', 'encoded_interior', 'encoded_seq', 'adherent_iff_inter', 'acc_iff_inter',
+  'frontier_iff_inter', 'rational_union_graph')}
+ summary=re.search(r'(?m)^PASS Chapter 15 dependencies: (\d+) roots, 21 modules$',chapter15_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter15),'Incomplete Chapter 15 dependency audit')
+ need(decls<=set(chapter15) and all(set(a)<= {'propext','Quot.sound'} for a in chapter15.values()),'Chapter 15 axiom audit mismatch')
+ print(f'PASS Chapter 15: {len(decls)} public declarations, {len(chapter15)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
@@ -873,6 +964,7 @@ def strict_log_name(n):
  if n.startswith('TratadoAnalisis/Chapter12/'):prefix='Chapter12-'
  if n.startswith('TratadoAnalisis/Chapter13/'):prefix='Chapter13-'
  if n.startswith('TratadoAnalisis/Chapter14/'):prefix='Chapter14-'
+ if n.startswith('TratadoAnalisis/Chapter15/'):prefix='Chapter15-'
  return prefix+Path(n).stem+'-strict.log'
 def main():
  a=argparse.ArgumentParser();a.add_argument('--static',action='store_true');a.add_argument('--logs',type=Path);a.add_argument('--regenerate-logs',type=Path);a=a.parse_args();static()

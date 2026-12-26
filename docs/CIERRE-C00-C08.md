@@ -37,3 +37,6 @@ hasta la caracterización de los límites inferior y superior.
 El [cotejo del capítulo 14](CIERRE-C14.md) y su [auditoría](../tests/Chapter14Audit.lean)
 cubren las 66 entradas sobre series numéricas, desde las sumas parciales
 hasta el criterio de la raíz con límite superior finito.
+El [cotejo del capítulo 15](CIERRE-C15.md) y su [auditoría](../tests/Chapter15Audit.lean)
+cubren las 79 entradas sobre topología de la recta, incluida la distinción
+entre clausura y clausura secuencial.
