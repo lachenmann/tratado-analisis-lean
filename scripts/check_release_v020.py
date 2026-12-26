@@ -147,6 +147,27 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Chapter13/Sequences.lean',
  'TratadoAnalisis/Chapter13/Visits.lean',
  'tests/Chapter13Audit.lean',
+ 'TratadoAnalisis/Chapter14/Absolute.lean',
+ 'TratadoAnalisis/Chapter14/Blocks.lean',
+ 'TratadoAnalisis/Chapter14/Boundary.lean',
+ 'TratadoAnalisis/Chapter14/Comparison.lean',
+ 'TratadoAnalisis/Chapter14/Condensation.lean',
+ 'TratadoAnalisis/Chapter14/FiniteRanges.lean',
+ 'TratadoAnalisis/Chapter14/Geometric.lean',
+ 'TratadoAnalisis/Chapter14/Leibniz.lean',
+ 'TratadoAnalisis/Chapter14/Permutations.lean',
+ 'TratadoAnalisis/Chapter14/PowerBounds.lean',
+ 'TratadoAnalisis/Chapter14/Ratio.lean',
+ 'TratadoAnalisis/Chapter14/RealSeries.lean',
+ 'TratadoAnalisis/Chapter14/Rearrangements.lean',
+ 'TratadoAnalisis/Chapter14/Remainders.lean',
+ 'TratadoAnalisis/Chapter14/RootLimits.lean',
+ 'TratadoAnalisis/Chapter14/RootMap.lean',
+ 'TratadoAnalisis/Chapter14/RootTest.lean',
+ 'TratadoAnalisis/Chapter14/Roots.lean',
+ 'TratadoAnalisis/Chapter14/Series.lean',
+ 'TratadoAnalisis/Chapter14/Shuffle.lean',
+ 'tests/Chapter14Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -209,8 +230,10 @@ def static():
   print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
 
  for n in tracked:
-  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter13/'):
+  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter14/'):
    imports=re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/n).read_text(encoding='utf-8-sig'))
+   need(not any(x.startswith('TratadoAnalisis.Chapter14') for x in imports),'Retroactive Chapter 14 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter13/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter13') for x in imports),'Retroactive Chapter 13 import: '+n)
    if n.startswith('TratadoAnalisis/Chapter12/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter12') for x in imports),'Retroactive Chapter 12 import: '+n)
@@ -711,6 +734,68 @@ def audit(logdir):
  need(summary and int(summary[1])==len(chapter13),'Incomplete Chapter 13 dependency audit')
  need(decls<=set(chapter13) and all(set(a)<= {'propext','Quot.sound'} for a in chapter13.values()),'Chapter 13 axiom audit mismatch')
  print(f'PASS Chapter 13: {len(decls)} public declarations, {len(chapter13)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter14_log=logdir/'Chapter14Audit-strict.log'
+ chapter14=logs(chapter14_log)
+ decls={'TratadoAnalisis.Chapter14.'+n for n in (
+  'onSequences', 'operator_function', 'operator_value', 'sums', 'sums_zero', 'sums_step',
+  'sums_unique', 'block', 'recover', 'sums_injective', 'SumsTo', 'Summable', 'Diverges',
+  'convergentSeries', 'mem_convergent', 'total', 'total_iff', 'sums_total', 'stable',
+  'finite_sum', 'block_same', 'block_step', 'block_join', 'block_split', 'SmallBlocks',
+  'small_blocks', 'series_cauchy', 'terms_zero', 'divergence', 'nonzero_limit', 'one_times',
+  'zero_times', 'inv_times', 'product_nn', 'mul_left', 'product_le', 'add_bound', 'num_nn',
+  'mag_zero', 'mag_one', 'mag_strict', 'reindex', 'next_limit', 'sums_add', 'sums_scale',
+  'sums_le', 'blocks_le', 'block_const', 'block_lower', 'block_upper', 'radius_cancel',
+  'radius_falling', 'radius_double', 'harmonicBlock', 'harmonic_bounds', 'harmonic_diverges',
+  'powers', 'power_zero', 'power_step', 'powers_unique', 'power_add', 'power_mul', 'power_one',
+  'power_nn', 'power_pos', 'power_le', 'power_mag', 'geometric_identity', 'split_lt',
+  'powers_zero', 'gap_ne', 'geometric_sum', 'powers_large', 'large_diverges', 'geometric_iff',
+  'Nonneg', 'rising_sums', 'sums_nn', 'block_nn', 'scale_sums', 'scale_series', 'scale_iff',
+  'add_series', 'nonneg_sum', 'nonneg_iff', 'compare_eventual', 'direct_comparison',
+  'compare_divergence', 'quotient_rule', 'quo', 'quotient', 'quo_zero', 'quo_value',
+  'quo_cancel', 'quotient_bounds', 'limit_comparison', 'zero_comparison', 'dyad', 'dyad_step',
+  'dyad_unique', 'dyad_growth', 'dyad_strict', 'dyad_num', 'condensed', 'chunks',
+  'condensed_nn', 'half_dyad', 'chunk_bounds', 'telescope', 'shifted_sums', 'chunks_sum',
+  'condensation_bounds', 'condensation', 'harmonic_condensation', 'sparse', 'sparse_nn',
+  'sparse_example', 'magnitudes', 'Absolute', 'Conditional', 'magnitudes_nn', 'magnitudes_eq',
+  'finite_triangle', 'block_triangle', 'absolute_summable', 'absolute_bound', 'domination',
+  'absolute_divergence', 'absolute_add', 'absolute_scale', 'interlace', 'pair_sum', 'paired',
+  'paired_even', 'paired_odd', 'paired_sums', 'paired_conditional', 'power_strict',
+  'power_reflect', 'power_variation', 'power_limit', 'power_above_one', 'power_zero_base',
+  'pos_part_sup', 'small_step', 'root_exists', 'root_rule', 'root', 'root_spec', 'root_pos',
+  'root_mono', 'root_scale', 'roots', 'roots_nn', 'roots_pow', 'powerPair', 'powerMap',
+  'power_function', 'power_value', 'nonnegativeSet', 'rootDomain', 'RootInput', 'rootPair',
+  'rootPair_mem', 'rootPair_cover', 'rootPair_injective', 'rootMap', 'root_function',
+  'root_value', 'root_power', 'roots_function', 'constantRoots', 'const_pow', 'const_nn',
+  'compare_limit', 'positive_indices', 'const_root_limit', 'scaled_root_limit', 'upper_roots',
+  'lower_roots', 'root_upper_test', 'roots_of_null', 'root_lower_test', 'TestResult',
+  'root_test', 'limsup_test', 'ratios', 'EventuallyNonzero', 'ratio_step', 'ratios_nn',
+  'geometric_factor', 'ratio_upper', 'ratio_lower', 'ratio_upper_test', 'ratio_lower_test',
+  'ratio_root_limit', 'ratio_test', 'telescopic', 'telescopic_pos', 'harmonic_step',
+  'telescopic_eq', 'harmonic_first', 'telescopic_sums', 'telescopic_sum', 'ratios_unique',
+  'quotient_one', 'zero_comparison_examples', 'harmonic_ratio', 'harmonic_ratio_limit',
+  'telescopic_ratio', 'telescopic_ratio_limit', 'AtBoundary', 'at_boundary',
+  'boundary_examples', 'reorder', 'Hits', 'mask', 'mask_hit', 'mask_miss', 'mask_bound',
+  'singleTerm', 'single_sum', 'DistinctThrough', 'mask_step', 'finite_identity',
+  'finite_abs_bound', 'capture', 'image_bound', 'Matches', 'sums_match', 'mask_prefix',
+  'tail_estimate', 'Captures', 'perm_captures', 'captured_tail', 'captured_sum',
+  'captured_absolute', 'both_sums', 'rearrangement', 'finite_support', 'permute',
+  'permute_graph', 'permute_at', 'indexMap', 'index_function', 'index_value', 'index_bijective',
+  'permute_index', 'finite_values', 'finite_preimages', 'triple_captures',
+  'triple_rearrangement', 'shuffle', 'shuffle_values', 'shuffle_bijective', 'shuffled',
+  'shuffled_terms', 'harmonic_increment', 'shuffled_blocks', 'radius_pair', 'harmonic_rising',
+  'interlace_three', 'previous_sum', 'shuffled_limit', 'changed_sum', 'alternate', 'sign_even',
+  'sign_odd', 'alternate_even', 'alternate_odd', 'alternate_mag', 'evenSums', 'oddSums',
+  'odd_eq', 'even_eq', 'even_gap', 'even_falling', 'odd_rising', 'parity_bounds', 'odd_le_even',
+  'parity_limits', 'parity_limit_order', 'leibniz', 'leibniz_iff', 'enclose_sum',
+  'consecutive_bounds', 'leibniz_remainder', 'alternating_harmonic', 'gaps', 'gaps_even',
+  'gaps_odd', 'gaps_diverge', 'gaps_example', 'partial_sums_function', 'partial_sums_value',
+  'sumMap', 'absoluteSeries', 'conditionalSeries', 'mem_absolute', 'mem_conditional',
+  'sum_value', 'sum_function', 'absolute_proper', 'graph_series_cauchy', 'sum_supremum',
+  'absolute_rearrangement')}
+ summary=re.search(r'(?m)^PASS Chapter 14 dependencies: (\d+) roots, 20 modules$',chapter14_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter14),'Incomplete Chapter 14 dependency audit')
+ need(decls<=set(chapter14) and all(set(a)<= {'propext','Quot.sound'} for a in chapter14.values()),'Chapter 14 axiom audit mismatch')
+ print(f'PASS Chapter 14: {len(decls)} public declarations, {len(chapter14)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
@@ -787,6 +872,7 @@ def strict_log_name(n):
  prefix='Comparison-' if n.startswith('TratadoAnalisis/Comparison/') else ''
  if n.startswith('TratadoAnalisis/Chapter12/'):prefix='Chapter12-'
  if n.startswith('TratadoAnalisis/Chapter13/'):prefix='Chapter13-'
+ if n.startswith('TratadoAnalisis/Chapter14/'):prefix='Chapter14-'
  return prefix+Path(n).stem+'-strict.log'
 def main():
  a=argparse.ArgumentParser();a.add_argument('--static',action='store_true');a.add_argument('--logs',type=Path);a.add_argument('--regenerate-logs',type=Path);a=a.parse_args();static()
