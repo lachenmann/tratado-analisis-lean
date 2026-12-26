@@ -43,3 +43,6 @@ entre clausura y clausura secuencial.
 El [cotejo del capítulo 16](CIERRE-C16.md) y su [auditoría](../tests/Chapter16Audit.lean)
 cubren las 40 entradas sobre límites de funciones, desde la aproximación
 perforada hasta los límites del recíproco en las dos semirrectas.
+El [cotejo del capítulo 17](CIERRE-C17.md) y su [auditoría](../tests/Chapter17Audit.lean)
+cubren las 36 entradas sobre continuidad relativa y uniforme, incluidos
+los criterios secuenciales y las funciones elementales.

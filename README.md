@@ -63,6 +63,12 @@ El [cotejo del capítulo 16](docs/CIERRE-C16.md) enlaza las 40 entradas con sus 
 
 La [auditoría](tests/Chapter16Audit.lean) comprueba el criterio de composición con una función que solo tiene límite al restringir su dominio, la selección de infractores por índice mínimo y la reducción de ambas colas al límite por la derecha en cero.
 
+## Continuidad (capítulo 17)
+
+El [cotejo del capítulo 17](docs/CIERRE-C17.md) enlaza las 36 entradas con sus declaraciones en Lean. La [interfaz](TratadoAnalisis/Chapter17/Continuity.lean) se importa con `import TratadoAnalisis.Chapter17.Continuity`. Incluye los criterios de continuidad por límites, sucesiones y preimágenes de abiertos, las operaciones en sus dominios efectivos y la continuidad uniforme.
+
+La [auditoría](tests/Chapter17Audit.lean) comprueba la continuidad uniforme de la raíz cuadrada en las completaciones de Dedekind y Cauchy. El cuadrado en toda la recta y el recíproco en el intervalo (0, 1] muestran qué puede fallar al omitir las cotas globales del producto y el cociente.
+
 ## Sucesiones racionales y aproximación — v0.2.0
 
 Corte TA-LEAN-0011 C08/R03, cerrado y publicado en [v0.2.0](https://github.com/lachenmann/tratado-analisis-lean/releases/tag/v0.2.0): 185 archivos fuente/configuración y 1230 consultas axiomáticas (278 adicionales). 27 resultados numerados del capítulo 8, la entrada de notación TA-NOT-00019 y el prerrequisito TA-PRO-00014 (29 nodos editoriales en total). Certificación local: 920 trabajos y 156 relecturas; cero nuevas dependencias de Choice y cero sorryAx. Verificación externa: [CI del PR #3, n.º 18](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45501985381) y [CI de main, n.º 19](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), ambas PASS (920 trabajos, 185/185 fuentes/configuraciones, 1230/1230 huellas exactas y 8 comprobaciones estrictas). Commit de la release: `ada56f69a0b375b484193aaa912c93548067994e`. No se afirma la construcción del cuerpo de Cauchy ni la certificación algorítmica global.
