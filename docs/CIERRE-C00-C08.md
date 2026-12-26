@@ -40,3 +40,6 @@ hasta el criterio de la raíz con límite superior finito.
 El [cotejo del capítulo 15](CIERRE-C15.md) y su [auditoría](../tests/Chapter15Audit.lean)
 cubren las 79 entradas sobre topología de la recta, incluida la distinción
 entre clausura y clausura secuencial.
+El [cotejo del capítulo 16](CIERRE-C16.md) y su [auditoría](../tests/Chapter16Audit.lean)
+cubren las 40 entradas sobre límites de funciones, desde la aproximación
+perforada hasta los límites del recíproco en las dos semirrectas.
