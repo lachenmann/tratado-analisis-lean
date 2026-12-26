@@ -12,6 +12,8 @@ El [capítulo 13](CIERRE-C13.md) abre la Parte II sobre un cuerpo ordenado compl
 
 El [capítulo 14](CIERRE-C14.md) estudia las series mediante sus sumas parciales. Construye las raíces de índice positivo por supremo y demuestra los criterios de convergencia, el control del resto de Leibniz y la invariancia bajo reordenamientos absolutamente convergentes. El criterio de razón exige términos eventualmente no nulos y la versión del criterio de la raíz con límite superior finito exige raíces acotadas. La [auditoría](../tests/Chapter14Audit.lean) incluye ejemplos de frontera y el cambio de suma de una serie condicional por una permutación explícita.
 
+El [capítulo 15](CIERRE-C15.md) construye la topología de la recta sobre el portador del cuerpo ordenado. La clausura y la clausura secuencial coinciden para abiertos y para partes de conjuntos enumerados. El teorema general de §15.8.9 recibe la elección numerable de reales como hipótesis. La [auditoría](../tests/Chapter15Audit.lean) comprueba los grafos sobre el conjunto potencia, los contraejemplos a igualdades de operaciones y la no enumerabilidad de la recta mediante tercios encajados.
+
 # Alcance vigente v0.2.0 — certificado
 
 Véase [C08](TA-LEAN-0011-C08.md) y la [CI #19 de main](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), PASS. El núcleo conjuntista de §§8.1–8.7 está certificado; la efectividad, el cotejo literal de las variantes de prueba y la construcción del cuerpo de Cauchy no quedan acreditados por este corte. El capítulo 9 es el objetivo previsto de v0.3.0. Se preservan los pendientes históricos y `lakefile.toml` por identidad certificada. A continuación, alcance histórico de cada versión.

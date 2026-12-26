@@ -1,5 +1,7 @@
 # Correspondencia en desarrollo
 
+La [correspondencia del capítulo 15](CIERRE-C15.md) vincula las 79 entradas sobre topología de la recta real con los módulos de `TratadoAnalisis.Chapter15` y detalla las hipótesis de los criterios secuenciales.
+
 La [correspondencia del capítulo 14](CIERRE-C14.md) vincula las 66 entradas sobre series numéricas con los módulos de `TratadoAnalisis.Chapter14`.
 
 La [correspondencia del capítulo 13](CIERRE-C13.md) vincula las 76 entradas sobre sucesiones reales con los módulos de `TratadoAnalisis.Chapter13`.
