@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/lachenmann/tratado-analisis-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/lachenmann/tratado-analisis-lean/actions/workflows/lean.yml)
 
+El [tomo I](https://matematicaabierta.cl/libros/otros/tratado-de-analisis.html) se puede consultar junto a las [830 fichas de demostración](docs/pruebas/README.md). Cada ficha enlaza el texto con las líneas de Lean correspondientes. El [lector descargable](https://matematicaabierta.cl/libros/otros/tratado-de-analisis-concordancia.zip) incluye la comparación en paralelo, la concordancia inversa y las tablas para revisión.
+
 Este proyecto formaliza resultados del *Tratado moderno de Análisis* en Lean 4. Su objetivo es reconstruir las estructuras numéricas desde fundamentos conjuntistas, con trazabilidad entre los resultados del manuscrito y sus declaraciones formales, en lugar de limitarse a invocar los tipos numéricos estándar de Mathlib.
 
 ## El cuerpo de Cauchy (capítulo 9)
@@ -100,7 +102,7 @@ pwsh -NoProfile -File .\scripts\Compilar-TomoI.ps1
 
 El script comprueba las 1.116 entradas numeradas de los 25 cotejos, ejecuta `lake build` con las versiones fijadas y lanza `python scripts/check_release_v020.py`. Este último revisa el inventario de Git, las pruebas estrictas, los axiomas y las huellas históricas. La ejecución termina con código de error si falla una etapa. Los registros se guardan en una carpeta nueva dentro de `.verification`, cuya ruta se muestra al comenzar. Para ejecutar únicamente Lake, agrega `-SoloCompilar` al comando.
 
-La compilación aprovecha la caché local de Lean y la auditoría completa vuelve a ejecutar las pruebas. En una instalación nueva, Elan y Lake pueden necesitar acceso a la red para obtener el compilador y las dependencias. El script se ejecuta sin Codex y no programa tareas.
+La compilación aprovecha la caché local de Lean y la auditoría completa vuelve a ejecutar las pruebas. También ejecuta `python scripts/check_demostraciones.py` para verificar las fichas del tomo. En una instalación nueva, Elan y Lake pueden necesitar acceso a la red para obtener el compilador y las dependencias. El script se ejecuta sin Codex y no programa tareas.
 
 ## Sucesiones racionales y aproximación — v0.2.0
 
