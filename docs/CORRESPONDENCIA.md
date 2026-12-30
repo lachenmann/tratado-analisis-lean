@@ -1,5 +1,21 @@
 # Correspondencia en desarrollo
 
+El [índice de la edición](https://matematicaabierta.cl/libros/capitulos/index.html) termina el tomo I en el capítulo 24. La referencia para este tramo es la [revisión c2c2cb5e](https://github.com/lachenmann/matematica-abierta/tree/c2c2cb5e8521088e44a736ec8e9d61d980f7fdff/libros/capitulos). Las entradas incluyen definiciones y notación. Un enunciado puede requerir varias declaraciones de Lean y algunos lemas se usan en más de un cotejo.
+
+| Capítulos | Resultados y alcance |
+|---|---|
+| [19](CIERRE-C19.md) y [20](CIERRE-C20.md) | Aproximación de primer orden, inversas, derivadas laterales, valor medio, Darboux, Taylor y Peano. Se conserva la distinción entre el dominio de la función y el de su derivada. |
+| [21](CIERRE-C21.md) y [22](CIERRE-C22.md) | Sumas de Darboux, etiquetas, malla, acumulación, Newton–Leibniz, integración por partes y sustitución. La partición inductiva determina el par conjuntista de longitud y triple de nodos. La función de etiquetas determina una suma única. |
+| [23](CIERRE-C23.md) y [24](CIERRE-C24.md) | Convergencia uniforme, intercambio con integrales y derivadas, radios y extremos, series de Taylor y una función suave no analítica. La convergencia interior se formula mediante una distancia estrictamente mayor admitida por la serie. |
+
+El [glosario de la edición](https://github.com/lachenmann/matematica-abierta/blob/c2c2cb5e8521088e44a736ec8e9d61d980f7fdff/libros/otros/tratado-de-analisis-glosario.md) organiza 163 referencias internas a nociones. Se usa como índice terminológico. Las definiciones se cotejan en los capítulos de origen, sin volver a contarlas como teoremas independientes.
+
+El [control de los cotejos](../scripts/check_tomo_i.py) contrasta los identificadores de las tablas con la numeración de la revisión indicada. Hay 1.116 identificadores únicos en los capítulos 0–24. El control detecta entradas ausentes, sobrantes, repetidas y enlaces locales rotos. La correspondencia matemática se explica en cada capítulo y la comprobación de las pruebas corresponde a Lean.
+
+## Capítulos anteriores
+
+La [correspondencia del capítulo 18](CIERRE-C18.md) vincula las 41 entradas sobre compacidad y conexidad con los módulos de `TratadoAnalisis.Chapter18`, desde la biyección que acredita finitud hasta el recorrido de una función continua.
+
 La [correspondencia del capítulo 17](CIERRE-C17.md) vincula las 36 entradas sobre continuidad con los módulos de `TratadoAnalisis.Chapter17` y detalla los dominios y las cotas de las funciones elementales.
 
 La [correspondencia del capítulo 16](CIERRE-C16.md) vincula las 40 entradas sobre límites de funciones con los módulos de `TratadoAnalisis.Chapter16` y precisa los dominios de aproximación.

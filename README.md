@@ -69,6 +69,39 @@ El [cotejo del capítulo 17](docs/CIERRE-C17.md) enlaza las 36 entradas con sus 
 
 La [auditoría](tests/Chapter17Audit.lean) comprueba la continuidad uniforme de la raíz cuadrada en las completaciones de Dedekind y Cauchy. El cuadrado en toda la recta y el recíproco en el intervalo (0, 1] muestran qué puede fallar al omitir las cotas globales del producto y el cociente.
 
+## Compacidad y conexidad en la recta (capítulo 18)
+
+El [cotejo del capítulo 18](docs/CIERRE-C18.md) enlaza las 41 entradas con sus declaraciones en Lean. Con `import TratadoAnalisis.Chapter18.Compactness` se dispone de Heine–Borel, Weierstrass, Heine–Cantor, la caracterización de los conexos y el teorema del valor intermedio. En la [interfaz](TratadoAnalisis/Chapter18/Compactness.lean), `closed_segment_range` identifica el recorrido de una función continua sobre un intervalo cerrado no vacío con el intervalo entre sus valores extremos.
+
+La [auditoría](tests/Chapter18Audit.lean) distingue la implicación de compacidad a compacidad secuencial de su recíproco, que recibe explícitamente la elección numerable de reales. También contrasta un par de puntos compacto y disconexo con un intervalo abierto acotado que carece de compacidad.
+
+## Del cálculo diferencial a las series de potencias (capítulos 19–24)
+
+El tramo final del tomo I reúne 251 entradas numeradas en los seis cotejos. Cada interfaz se importa por separado, por ejemplo con `import TratadoAnalisis.Chapter22.Calculus`.
+
+| Cotejo | Entradas | Interfaz | Auditoría |
+|---|---:|---|---|
+| [19 · Diferenciación](docs/CIERRE-C19.md) | 39 | [Differentiation](TratadoAnalisis/Chapter19/Differentiation.lean) | [C19](tests/Chapter19Audit.lean) |
+| [20 · Teoremas fundamentales del cálculo diferencial](docs/CIERRE-C20.md) | 39 | [MeanValue](TratadoAnalisis/Chapter20/MeanValue.lean) | [C20](tests/Chapter20Audit.lean) |
+| [21 · Integral de Riemann](docs/CIERRE-C21.md) | 58 | [Riemann](TratadoAnalisis/Chapter21/Riemann.lean) | [C21](tests/Chapter21Audit.lean) |
+| [22 · Teorema fundamental del cálculo](docs/CIERRE-C22.md) | 27 | [Calculus](TratadoAnalisis/Chapter22/Calculus.lean) | [C22](tests/Chapter22Audit.lean) |
+| [23 · Sucesiones y series de funciones](docs/CIERRE-C23.md) | 41 | [FunctionSeries](TratadoAnalisis/Chapter23/FunctionSeries.lean) | [C23](tests/Chapter23Audit.lean) |
+| [24 · Series de potencias](docs/CIERRE-C24.md) | 47 | [PowerSeries](TratadoAnalisis/Chapter24/PowerSeries.lean) | [C24](tests/Chapter24Audit.lean) |
+
+Los dominios se representan sobre el portador del cuerpo ordenado. La derivada exige acumulación y la integral exige integrabilidad. Para usar completitud o tercero excluido hay que proporcionar las hipótesis correspondientes. El [índice de correspondencias](docs/CORRESPONDENCIA.md) distingue los resultados del manuscrito de sus variantes de prueba y de las entradas de notación.
+
+## Compilar el tomo I en PowerShell
+
+Desde la raíz de esta copia, con Git, Python 3 y Lean instalado mediante Elan en el PATH, ejecuta una vez el [script local](scripts/Compilar-TomoI.ps1).
+
+```powershell
+pwsh -NoProfile -File .\scripts\Compilar-TomoI.ps1
+```
+
+El script comprueba las 1.116 entradas numeradas de los 25 cotejos, ejecuta `lake build` con las versiones fijadas y lanza `python scripts/check_release_v020.py`. Este último revisa el inventario de Git, las pruebas estrictas, los axiomas y las huellas históricas. La ejecución termina con código de error si falla una etapa. Los registros se guardan en una carpeta nueva dentro de `.verification`, cuya ruta se muestra al comenzar. Para ejecutar únicamente Lake, agrega `-SoloCompilar` al comando.
+
+La compilación aprovecha la caché local de Lean y la auditoría completa vuelve a ejecutar las pruebas. En una instalación nueva, Elan y Lake pueden necesitar acceso a la red para obtener el compilador y las dependencias. El script se ejecuta sin Codex y no programa tareas.
+
 ## Sucesiones racionales y aproximación — v0.2.0
 
 Corte TA-LEAN-0011 C08/R03, cerrado y publicado en [v0.2.0](https://github.com/lachenmann/tratado-analisis-lean/releases/tag/v0.2.0): 185 archivos fuente/configuración y 1230 consultas axiomáticas (278 adicionales). 27 resultados numerados del capítulo 8, la entrada de notación TA-NOT-00019 y el prerrequisito TA-PRO-00014 (29 nodos editoriales en total). Certificación local: 920 trabajos y 156 relecturas; cero nuevas dependencias de Choice y cero sorryAx. Verificación externa: [CI del PR #3, n.º 18](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45501985381) y [CI de main, n.º 19](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), ambas PASS (920 trabajos, 185/185 fuentes/configuraciones, 1230/1230 huellas exactas y 8 comprobaciones estrictas). Commit de la release: `ada56f69a0b375b484193aaa912c93548067994e`. No se afirma la construcción del cuerpo de Cauchy ni la certificación algorítmica global.
@@ -91,7 +124,7 @@ Se preservan todos los archivos certificados, incluido `lakefile.toml` (versión
 | v0.2.0 | Capítulo 8 — Sucesiones racionales y aproximación | Publicada; núcleo conjuntista certificado |
 | v0.3.0 | Capítulo 9 — El cuerpo de Cauchy | [Formalización y cotejo](docs/CIERRE-C09.md) verificados en desarrollo. La certificación de una nueva release queda pendiente. |
 
-Los cotejos de los capítulos 9–13 en desarrollo se mantienen separados de la certificación histórica de v0.2.0.
+Los cotejos de los capítulos 9–24 en desarrollo se mantienen separados de la certificación histórica de v0.2.0.
 
 ## Prerrequisitos de Cauchy: v0.1.2
 

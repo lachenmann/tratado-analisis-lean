@@ -46,3 +46,11 @@ perforada hasta los límites del recíproco en las dos semirrectas.
 El [cotejo del capítulo 17](CIERRE-C17.md) y su [auditoría](../tests/Chapter17Audit.lean)
 cubren las 36 entradas sobre continuidad relativa y uniforme, incluidos
 los criterios secuenciales y las funciones elementales.
+El [cotejo del capítulo 18](CIERRE-C18.md) y su [auditoría](../tests/Chapter18Audit.lean)
+cubren las 41 entradas de compacidad y conexidad, incluidas las hipótesis
+del criterio secuencial y la descripción exacta del recorrido.
+
+El [índice de correspondencias](CORRESPONDENCIA.md) continúa con los capítulos
+[19](CIERRE-C19.md), [20](CIERRE-C20.md), [21](CIERRE-C21.md), [22](CIERRE-C22.md),
+[23](CIERRE-C23.md) y [24](CIERRE-C24.md). Las 251 entradas de ese tramo llegan
+hasta el ejemplo de una función suave cuya serie de Taylor no la representa.

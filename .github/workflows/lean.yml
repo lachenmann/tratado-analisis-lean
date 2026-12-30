@@ -19,10 +19,11 @@ jobs:
         with:
           build: true
           test: false
-      - name: Exact C08 kernel audit and regression check
+      - name: Tomo I · cotejos, auditorías de núcleo y regresiones
         shell: bash
         run: |
           set -euo pipefail
+          python3 scripts/check_tomo_i.py
           python3 scripts/check_release_v020.py
           lake env lean tests/CauchyPublicAPI.lean
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
