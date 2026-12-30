@@ -25,5 +25,6 @@ jobs:
           set -euo pipefail
           python3 scripts/check_tomo_i.py
           python3 scripts/check_release_v020.py
+          python3 scripts/check_demostraciones.py
           lake env lean tests/CauchyPublicAPI.lean
           git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json

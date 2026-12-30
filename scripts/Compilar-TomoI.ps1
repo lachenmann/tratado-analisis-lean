@@ -51,6 +51,7 @@ try {
         Write-Host 'Compilacion terminada. Se omitieron las auditorias.'
     } else {
         Invoke-TomoCommand $python ($options + 'scripts/check_release_v020.py') (Join-Path $logs 'auditoria.log')
+        Invoke-TomoCommand $python ($options + 'scripts/check_demostraciones.py') (Join-Path $logs 'demostraciones.log')
         Write-Host 'PASS: tomo I compilado y verificado.'
     }
 } finally {
