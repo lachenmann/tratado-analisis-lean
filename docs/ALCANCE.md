@@ -18,6 +18,8 @@ El [capítulo 16](CIERRE-C16.md) exige acumulación en los límites en un punto 
 
 El [capítulo 17](CIERRE-C17.md) caracteriza la continuidad relativa, incluidos los puntos aislados y el dominio vacío. La elección numerable de reales interviene como hipótesis explícita en el criterio secuencial universal. Se prueban la continuidad de polinomios, racionales y radicales y las reglas de continuidad uniforme con sus cotas. La [auditoría](../tests/Chapter17Audit.lean) incluye el caso de un cociente cuyo dominio excluye un punto aun después de cancelar un factor. La compacidad y el teorema de Heine–Cantor corresponden al capítulo 18.
 
+El [capítulo 18](CIERRE-C18.md) desarrolla compacidad por cubiertas, Heine–Borel, extremos, uniformidad en compactos, conexidad y valor intermedio. La [auditoría](../tests/Chapter18Audit.lean) delimita el uso de la elección numerable en el recíproco del criterio secuencial. La imagen de un intervalo cerrado no vacío se describe sobre el triple de la función.
+
 # Alcance vigente v0.2.0 — certificado
 
 Véase [C08](TA-LEAN-0011-C08.md) y la [CI #19 de main](https://github.com/lachenmann/tratado-analisis-lean/actions/runs/45512352728), PASS. El núcleo conjuntista de §§8.1–8.7 está certificado; la efectividad, el cotejo literal de las variantes de prueba y la construcción del cuerpo de Cauchy no quedan acreditados por este corte. El capítulo 9 es el objetivo previsto de v0.3.0. Se preservan los pendientes históricos y `lakefile.toml` por identidad certificada. A continuación, alcance histórico de cada versión.

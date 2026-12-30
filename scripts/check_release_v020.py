@@ -228,6 +228,109 @@ POST_C08_SOURCES={
  'TratadoAnalisis/Chapter17/UniformAlgebra.lean',
  'TratadoAnalisis/Chapter17/UniformExamples.lean',
  'tests/Chapter17Audit.lean',
+ 'TratadoAnalisis/Chapter18/ClosedInterval.lean',
+ 'TratadoAnalisis/Chapter18/CompactImage.lean',
+ 'TratadoAnalisis/Chapter18/Compactness.lean',
+ 'TratadoAnalisis/Chapter18/Connected.lean',
+ 'TratadoAnalisis/Chapter18/ConnectedImage.lean',
+ 'TratadoAnalisis/Chapter18/Core.lean',
+ 'TratadoAnalisis/Chapter18/Extrema.lean',
+ 'TratadoAnalisis/Chapter18/Finite.lean',
+ 'TratadoAnalisis/Chapter18/HeineBorel.lean',
+ 'TratadoAnalisis/Chapter18/HeineCantor.lean',
+ 'TratadoAnalisis/Chapter18/Indexed.lean',
+ 'TratadoAnalisis/Chapter18/Intermediate.lean',
+ 'TratadoAnalisis/Chapter18/Sequential.lean',
+ 'tests/Chapter18Audit.lean',
+ 'TratadoAnalisis/Chapter19/Algebra.lean',
+ 'TratadoAnalisis/Chapter19/Approximation.lean',
+ 'TratadoAnalisis/Chapter19/Core.lean',
+ 'TratadoAnalisis/Chapter19/Differentiation.lean',
+ 'TratadoAnalisis/Chapter19/Examples.lean',
+ 'TratadoAnalisis/Chapter19/Gap.lean',
+ 'TratadoAnalisis/Chapter19/Inverse.lean',
+ 'TratadoAnalisis/Chapter19/Lateral.lean',
+ 'TratadoAnalisis/Chapter19/Rules.lean',
+ 'tests/Chapter19Audit.lean',
+ 'TratadoAnalisis/Chapter20/Cauchy.lean',
+ 'TratadoAnalisis/Chapter20/Darboux.lean',
+ 'TratadoAnalisis/Chapter20/Discontinuous.lean',
+ 'TratadoAnalisis/Chapter20/Examples.lean',
+ 'TratadoAnalisis/Chapter20/Fermat.lean',
+ 'TratadoAnalisis/Chapter20/Lagrange.lean',
+ 'TratadoAnalisis/Chapter20/Lipschitz.lean',
+ 'TratadoAnalisis/Chapter20/MeanValue.lean',
+ 'TratadoAnalisis/Chapter20/Mesh.lean',
+ 'TratadoAnalisis/Chapter20/Monotone.lean',
+ 'TratadoAnalisis/Chapter20/Remainder.lean',
+ 'TratadoAnalisis/Chapter20/Ridge.lean',
+ 'TratadoAnalisis/Chapter20/Rolle.lean',
+ 'TratadoAnalisis/Chapter20/Taylor.lean',
+ 'TratadoAnalisis/Chapter20/TaylorPieces.lean',
+ 'tests/Chapter20Audit.lean',
+ 'TratadoAnalisis/Chapter21/Algebra.lean',
+ 'TratadoAnalisis/Chapter21/Comparison.lean',
+ 'TratadoAnalisis/Chapter21/Continuity.lean',
+ 'TratadoAnalisis/Chapter21/Core.lean',
+ 'TratadoAnalisis/Chapter21/Criterion.lean',
+ 'TratadoAnalisis/Chapter21/Darboux.lean',
+ 'TratadoAnalisis/Chapter21/Exact.lean',
+ 'TratadoAnalisis/Chapter21/ExactAlgebra.lean',
+ 'TratadoAnalisis/Chapter21/Examples.lean',
+ 'TratadoAnalisis/Chapter21/Intervals.lean',
+ 'TratadoAnalisis/Chapter21/Mesh.lean',
+ 'TratadoAnalisis/Chapter21/Monotone.lean',
+ 'TratadoAnalisis/Chapter21/Nodes.lean',
+ 'TratadoAnalisis/Chapter21/PartitionCodes.lean',
+ 'TratadoAnalisis/Chapter21/Partitions.lean',
+ 'TratadoAnalisis/Chapter21/Refinement.lean',
+ 'TratadoAnalisis/Chapter21/Riemann.lean',
+ 'TratadoAnalisis/Chapter21/Tagged.lean',
+ 'TratadoAnalisis/Chapter21/Variation.lean',
+ 'tests/Chapter21Audit.lean',
+ 'TratadoAnalisis/Chapter22/Accumulation.lean',
+ 'TratadoAnalisis/Chapter22/Calculus.lean',
+ 'TratadoAnalisis/Chapter22/Examples.lean',
+ 'TratadoAnalisis/Chapter22/Fundamental.lean',
+ 'TratadoAnalisis/Chapter22/Newton.lean',
+ 'TratadoAnalisis/Chapter22/Parts.lean',
+ 'TratadoAnalisis/Chapter22/Step.lean',
+ 'TratadoAnalisis/Chapter22/Substitution.lean',
+ 'tests/Chapter22Audit.lean',
+ 'TratadoAnalisis/Chapter23/Continuity.lean',
+ 'TratadoAnalisis/Chapter23/Core.lean',
+ 'TratadoAnalisis/Chapter23/Darboux.lean',
+ 'TratadoAnalisis/Chapter23/DerivativeExamples.lean',
+ 'TratadoAnalisis/Chapter23/Differentiation.lean',
+ 'TratadoAnalisis/Chapter23/Examples.lean',
+ 'TratadoAnalisis/Chapter23/FunctionSeries.lean',
+ 'TratadoAnalisis/Chapter23/Graphs.lean',
+ 'TratadoAnalisis/Chapter23/Integration.lean',
+ 'TratadoAnalisis/Chapter23/Majorant.lean',
+ 'TratadoAnalisis/Chapter23/Series.lean',
+ 'TratadoAnalisis/Chapter23/Triangles.lean',
+ 'tests/Chapter23Audit.lean',
+ 'TratadoAnalisis/Chapter24/Analytic.lean',
+ 'TratadoAnalisis/Chapter24/Boundary.lean',
+ 'TratadoAnalisis/Chapter24/Core.lean',
+ 'TratadoAnalisis/Chapter24/Derivative.lean',
+ 'TratadoAnalisis/Chapter24/Entire.lean',
+ 'TratadoAnalisis/Chapter24/Flat.lean',
+ 'TratadoAnalisis/Chapter24/FlatBase.lean',
+ 'TratadoAnalisis/Chapter24/FlatLimit.lean',
+ 'TratadoAnalisis/Chapter24/Growth.lean',
+ 'TratadoAnalisis/Chapter24/Hadamard.lean',
+ 'TratadoAnalisis/Chapter24/Integral.lean',
+ 'TratadoAnalisis/Chapter24/Iterates.lean',
+ 'TratadoAnalisis/Chapter24/Monomials.lean',
+ 'TratadoAnalisis/Chapter24/PowerSeries.lean',
+ 'TratadoAnalisis/Chapter24/Primitive.lean',
+ 'TratadoAnalisis/Chapter24/Radius.lean',
+ 'TratadoAnalisis/Chapter24/RadiusExamples.lean',
+ 'TratadoAnalisis/Chapter24/Smooth.lean',
+ 'TratadoAnalisis/Chapter24/Uniform.lean',
+ 'TratadoAnalisis/Chapter24/UniformExample.lean',
+ 'tests/Chapter24Audit.lean',
  'TratadoAnalisis/Foundations/SetRelations.lean',
  'tests/SetRelationsAudit.lean',
  'TratadoAnalisis/Chapter0/ElementarySets.lean',
@@ -290,8 +393,23 @@ def static():
   print(f'PASS {label} independent local import closure: {len(current)} modules',flush=True)
 
  for n in tracked:
-  if n.startswith('TratadoAnalisis/') and n.endswith('.lean') and not n.startswith('TratadoAnalisis/Chapter17/'):
+  if n.startswith('TratadoAnalisis/') and n.endswith('.lean'):
    imports=re.findall(r'(?m)^\s*(?:public\s+)?import\s+(\S+)',(ROOT/n).read_text(encoding='utf-8-sig'))
+   if n.startswith('TratadoAnalisis/Chapter24/'):continue
+   need(not any(x.startswith('TratadoAnalisis.Chapter24') for x in imports),'Retroactive Chapter 24 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter23/'):continue
+   need(not any(x.startswith('TratadoAnalisis.Chapter23') for x in imports),'Retroactive Chapter 23 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter22/'):continue
+   need(not any(x.startswith('TratadoAnalisis.Chapter22') for x in imports),'Retroactive Chapter 22 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter21/'):continue
+   need(not any(x.startswith('TratadoAnalisis.Chapter21') for x in imports),'Retroactive Chapter 21 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter20/'):continue
+   need(not any(x.startswith('TratadoAnalisis.Chapter20') for x in imports),'Retroactive Chapter 20 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter19/'):continue
+   need(not any(x.startswith('TratadoAnalisis.Chapter19') for x in imports),'Retroactive Chapter 19 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter18/'):continue
+   need(not any(x.startswith('TratadoAnalisis.Chapter18') for x in imports),'Retroactive Chapter 18 import: '+n)
+   if n.startswith('TratadoAnalisis/Chapter17/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter17') for x in imports),'Retroactive Chapter 17 import: '+n)
    if n.startswith('TratadoAnalisis/Chapter16/'):continue
    need(not any(x.startswith('TratadoAnalisis.Chapter16') for x in imports),'Retroactive Chapter 16 import: '+n)
@@ -1037,6 +1155,266 @@ def audit(logdir):
  need(summary and int(summary[1])==len(chapter17),'Incomplete Chapter 17 dependency audit')
  need(decls<=set(chapter17) and all(set(a)<= {'propext','Quot.sound'} for a in chapter17.values()),'Chapter 17 axiom audit mismatch')
  print(f'PASS Chapter 17: {len(decls)} public declarations, {len(chapter17)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter18_log=logdir/'Chapter18Audit-strict.log'
+ chapter18=logs(chapter18_log)
+ decls={'TratadoAnalisis.Chapter18.'+n for n in (
+  'exists_sup', 'approach_sup', 'compact_interval', 'Compact.relativeClosed', 'Compact.inter_closed',
+  'compact_closedSegment', 'compact_segment_union', 'imageSet_graph', 'open_lift', 'compact_image',
+  'compact_image_restrict', 'image_closed_bounded', 'bounded_on_compact', 'compact_interval_range',
+  'closed_segment_range', 'closed_segment_graph', 'Separation', 'Connected', 'separation_iff',
+  'Separation.symm', 'Separation.complement', 'connected_iff_clopen', 'connected_empty',
+  'connected_singleton', 'Interval', 'interval_empty', 'interval_singleton', 'interval_closedSegment',
+  'interval_line', 'interval_segment', 'interval_leftHalf', 'interval_rightHalf', 'interval_rays',
+  'neg_one_lt_zero', 'interval_iff_strict', 'interval_connected', 'gap_separation',
+  'connected_interval', 'connected_iff_interval', 'disconnected_pair', 'disconnected_punctured',
+  'relative_inter_sub', 'connected_union', 'interval_union', 'relative_preimage', 'Separation.preimage',
+  'connected_image', 'connected_restrict_image', 'interval_image', 'interval_restrict_image',
+  'square_preimage', 'disconnected_preimage', 'imageSet', 'Covers', 'Subcover', 'Compact',
+  'compact_empty', 'compact_singleton', 'compact_union', 'compact_list_union', 'finite_min',
+  'exists_inf', 'closed_sup_mem', 'closed_inf_mem', 'compact_extrema', 'weierstrass',
+  'weierstrass_restrict', 'weierstrass_segment', 'empty_extrema', 'compact_separation',
+  'compact_positive', 'nonzero_full', 'reciprocal_bound', 'compact_quotients', 'FiniteSet', 'Listed',
+  'finite_empty', 'FiniteSet.adjoin', 'FiniteSet.listed', 'finite_of_list', 'finite_iff_listed',
+  'FiniteSet.subset', 'FiniteSet.union', 'expanding', 'expanding_segment', 'expanding_open',
+  'expanding_mono', 'finite_index_bound', 'expanding_bound', 'expanding_no_subcover',
+  'expanding_covers', 'expanding_graph', 'Compact.natural_subcover', 'not_compact_univ',
+  'no_common_radius', 'Compact.bounded', 'Compact.closed', 'heine_borel', 'open_segment_example',
+  'compact_pair', 'ControlPair', 'controlBall', 'control_cover', 'control_pair', 'heine_cantor',
+  'heine_cantor_restrict', 'uniform_closed_bounded', 'uniform_closedSegment', 'uniform_closed_restrict',
+  'bounded_alone', 'closed_alone', 'subset_nonzero', 'uniform_compact_quotients', 'finite_indices',
+  'indexSet', 'indexSet_mem', 'finite_subcover_iff', 'indexed_covers', 'Compact.indexed',
+  'compact_finite', 'lift_subcover', 'compact_indexed_iff', 'BetweenValues', 'StrictBetween',
+  'interval_between', 'strict_between_bounds', 'intermediate_value', 'intermediate_closed',
+  'intermediate_strict', 'zero_of_sign_change', 'two_point_inclusion', 'signJump', 'jump_image',
+  'jump_discontinuous', 'SeqCompact', 'seqCompact_graph', 'seqCompact_empty', 'SeqCompact.seqClosed',
+  'Compact.sequential', 'outside', 'outside_family', 'SeqCompact.bounded', 'SeqCompact.closed',
+  'sequential_heine_borel')}
+ summary=re.search(r'(?m)^PASS Chapter 18 dependencies: (\d+) roots, 13 modules$',chapter18_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter18),'Incomplete Chapter 18 dependency audit')
+ need(decls<=set(chapter18) and all(set(a)<= {'propext','Quot.sound'} for a in chapter18.values()),'Chapter 18 axiom audit mismatch')
+ print(f'PASS Chapter 18: {len(decls)} public declarations, {len(chapter18)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter19_log=logdir/'Chapter19Audit-strict.log'
+ chapter19=logs(chapter19_log)
+ decls={'TratadoAnalisis.Chapter19.'+n for n in (
+  'Factor', 'Factor.deriv', 'factor_rule', 'extension', 'extension_eq', 'Deriv.factor',
+  'Deriv.cont', 'Deriv.add', 'Deriv.scale', 'Deriv.neg', 'Deriv.sub', 'Deriv.mul', 'deriv_affine',
+  'Deriv.square', 'deriv_square', 'slope_graph', 'linearization', 'residual', 'FirstOrder',
+  'residual_center', 'residual_slope', 'first_order_iff', 'FirstOrder.unique', 'Deriv.local_bound',
+  'affine_exact', 'square_residual', 'puncture', 'puncture_sub', 'puncture_acc', 'diff_ne', 'slope',
+  'slope_spec', 'slope_eq', 'Deriv', 'DifferentiableAt', 'Deriv.acc', 'Deriv.unique', 'deriv_iff',
+  'deriv_rule', 'derivative', 'derivative_spec', 'Deriv.restrict', 'Deriv.congr',
+  'deriv_from_slope', 'deriv_const', 'deriv_inclusion', 'derivative_characterization',
+  'affine_numerator', 'fractional_affine', 'square_nn', 'square_plus_one', 'rational_square',
+  'isolated_composition', 'inverse_zero_slope', 'compact_counterexample', 'separatedRays', 'Touch',
+  'touch_rule', 'touching', 'touching_spec', 'touching_injective', 'rayOrigin', 'touching_near',
+  'inverse_discontinuous', 'inverse_rule', 'inverseReal', 'img', 'inverse_left', 'image_induction',
+  'inverse_mem', 'inverse_right', 'inverse_unique', 'image_acc', 'inverse_preimage', 'inverse_cont',
+  'inverse_deriv', 'inverse_compact_deriv', 'LeftDeriv', 'RightDeriv', 'left_deriv_iff',
+  'right_deriv_iff', 'side_acc_left', 'side_acc_right', 'LeftDeriv.unique', 'RightDeriv.unique',
+  'active_derivatives', 'derivative_endpoints', 'side_cont', 'mag_sides', 'mag_restricted',
+  'local_acc', 'quotient_increment', 'quotient_coefficient', 'Deriv.quotient', 'Deriv.reciprocal',
+  'Deriv.compose_all', 'Deriv.compose',)}
+ summary=re.search(r'(?m)^PASS Chapter 19 dependencies: (\d+) roots, 9 modules$',chapter19_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter19),'Incomplete Chapter 19 dependency audit')
+ need(decls<=set(chapter19) and all(set(a)<= {'propext','Quot.sound'} for a in chapter19.values()),'Chapter 19 axiom audit mismatch')
+ print(f'PASS Chapter 19: {len(decls)} public declarations, {len(chapter19)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter20_log=logdir/'Chapter20Audit-strict.log'
+ chapter20=logs(chapter20_log)
+ decls={'TratadoAnalisis.Chapter20.'+n for n in (
+  'crossFun', 'cross_endpoints', 'cross_cont', 'cross_deriv', 'cauchy_mean', 'cauchy_quotient',
+  'opposite_deriv_zero', 'oriented_zero', 'deriv_tilt', 'darboux_segment', 'darboux',
+  'nonvanishing_sign', 'threshold', 'threshold_pos', 'origin', 'cell_points', 'ridgeDeriv',
+  'ridge_deriv_spec', 'steep_point', 'discontinuous_derivative', 'cube', 'endpoint_derivatives',
+  'cube_not_extreme', 'cube_derivative', 'droppedEnd', 'cusp', 'cusp_lipschitz', 'cusp_endpoints',
+  'vertex', 'cusp_zero', 'cusp_not_derivable', 'cusp_no_zero', 'dropped_deriv', 'dropped_ends',
+  'dropped_not_cont', 'identity_no_zero', 'dropped_no_zero', 'LocalMin', 'LocalMax', 'LocalExtreme',
+  'StrictLocalMin', 'StrictLocalMax', 'GlobalExtreme', 'GlobalExtreme.localExtreme',
+  'interior_sides', 'segment_interior', 'segment_acc', 'left_acc', 'right_acc', 'left_slope_limit',
+  'right_slope_limit', 'slope_right_sign', 'slope_left_sign', 'min_left', 'min_right', 'max_left',
+  'max_right', 'fermat', 'fermat_segment', 'diff_eq_zero', 'increment', 'secantSlope',
+  'secant_spec', 'secant', 'secant_affine', 'secant_zeros', 'secant_cont', 'secant_deriv',
+  'lagrange', 'lagrange_sub', 'mean_increment', 'LipschitzWith', 'Lipschitz',
+  'LipschitzWith.uniform', 'LipschitzWith.zero', 'span_bound', 'LipschitzWith.oscillation',
+  'LipschitzWith.endpoint', 'LipschitzWith.deriv_bound', 'increment_bounds',
+  'bounded_deriv_lipschitz', 'lipschitz_iff', 'interiorDerivative', 'interiorDerivative_graph',
+  'Band', 'band_acc', 'meshWidth', 'cell', 'mesh_start', 'mesh_factor', 'mesh_pos', 'mesh_step',
+  'mesh_anti', 'mesh_top', 'cell_sub', 'cellCoord', 'hump', 'branch', 'coord_spec', 'coord_left',
+  'coord_right', 'coord_bounds', 'hump_zero', 'branch_zero', 'product_unit', 'branch_bound',
+  'branch_compatible', 'cell_cover', 'ridge_rule', 'ridge', 'ridge_spec', 'Nondecreasing',
+  'Nonincreasing', 'Increasing', 'Decreasing', 'MonotoneFun', 'StrictMonotoneFun', 'AllDeriv',
+  'SomeDerivBetween', 'increment_sign', 'nondecreasing_deriv', 'nonincreasing_deriv',
+  'monotonicity', 'zero_iff_constant', 'no_flat_segment', 'increasing_iff', 'decreasing_iff',
+  'between_ball', 'cancel_increment', 'subtract_increments', 'minus_times', 'mag_term',
+  'taylor_bound', 'peano_identity', 'taylor_peano', 'patch_deriv', 'branch_derivative',
+  'branch_flat', 'ridge_node', 'ridge_origin', 'ridge_differentiable', 'InteriorDiff', 'lo', 'hi',
+  'sub_segment', 'sub_closed', 'left_point', 'right_point', 'interior_of_ne', 'restrict_cont',
+  'restrict_diff', 'recover_deriv', 'nonconstant_interior_extreme', 'interior_extreme', 'rolle',
+  'rolle_zeros', 'rolle_sub', 'strict_interior', 'strict_nest', 'auxiliary', 'auxiliary_center',
+  'auxiliary_cont', 'auxiliary_first', 'auxiliary_next', 'rolle_between', 'iterated_rolle',
+  'divided_power_ne', 'taylor_lagrange', 'fac', 'fac_unique', 'fac_pos', 'facReal', 'fac_zero',
+  'fac_step', 'fac_positive', 'invFac', 'invFac_pos', 'invFac_cancel', 'invFac_zero', 'invFac_step',
+  'DiffChain', 'extendChain', 'extendChain_value', 'nextChain', 'DiffChain.next', 'DiffChain.prev',
+  'shiftPower', 'dividedPower', 'taylorPiece', 'taylorPolynomial', 'taylorCoeffs',
+  'taylor_polynomial_value', 'piece_zero', 'piece_step', 'divided_power_center', 'taylor_center',
+  'shift_cont', 'piece_cont', 'shift_deriv', 'divided_power_deriv', 'piece_deriv',)}
+ summary=re.search(r'(?m)^PASS Chapter 20 dependencies: (\d+) roots, 15 modules$',chapter20_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter20),'Incomplete Chapter 20 dependency audit')
+ need(decls<=set(chapter20) and all(set(a)<= {'propext','Quot.sound'} for a in chapter20.values()),'Chapter 20 axiom audit mismatch')
+ print(f'PASS Chapter 20: {len(decls)} public declarations, {len(chapter20)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter21_log=logdir/'Chapter21Audit-strict.log'
+ chapter21=logs(chapter21_log)
+ decls={'TratadoAnalisis.Chapter21.'+n for n in (
+  'exact_constant', 'integral_constant', 'HasIntegral.mono', 'sum_small', 'HasIntegral.add',
+  'neg_anti_el', 'neg_sum_el', 'Bracket.neg', 'HasIntegral.neg', 'HasIntegral.sub',
+  'Bracket.scale_nn', 'HasIntegral.scale_nn', 'HasIntegral.scale', 'HasIntegral.linear',
+  'HasIntegral.nonneg', 'Cut.exact', 'Darboux.refine', 'Darboux.nonnegative', 'Darboux.gap_bound',
+  'Cut.gap', 'LocalExtrema.oscillation', 'cell_distance', 'Darboux.oscillation', 'uniform_gap',
+  'integrable_uniform', 'integrable_cont', 'integrable_polynomial', 'integrable_rational',
+  'Controls', 'BoundedOn', 'Bracket', 'Gap', 'HasIntegral', 'Integrable', 'seg_sub', 'Controls.sub',
+  'BoundedOn.sub', 'sum_width', 'add_gap', 'diff_mono', 'Bracket.order', 'Bracket.cut', 'overlay',
+  'Bracket.compare', 'Bracket.cross', 'Bracket.add', 'StrictGap', 'darboux_criterion',
+  'Darboux.persist', 'strict_extrema', 'integral_error', 'Bracket.tighten', 'lowerSums',
+  'upperSums', 'LowerIntegral', 'UpperIntegral', 'darboux_bounds', 'darboux_extrema',
+  'darboux_approx', 'HasIntegral.gap', 'le_by_radii', 'HasIntegral.trap', 'HasIntegral.bounds',
+  'HasIntegral.determine', 'HasIntegral.unique', 'hasIntegral_iff', 'integrable_of_gap',
+  'LocalExtrema', 'local_extrema', 'LocalExtrema.mono', 'Darboux', 'darboux_exists',
+  'Darboux.bracket', 'Darboux.mono', 'Darboux.unique', 'Darboux.global', 'OscillationSum',
+  'Darboux.oscillation_sum', 'LocalExtrema.add', 'Darboux.add', 'LocalExtrema.neg',
+  'LocalExtrema.scale_pos', 'Darboux.scale_pos', 'Darboux.neg', 'Darboux.scale_neg',
+  'darboux_constant', 'dirichlet', 'stepFun', 'dirichlet_bounds', 'dirichlet_gap',
+  'dirichlet_not_integrable', 'step_left', 'step_right', 'step_bounds', 'step_increasing',
+  'step_discontinuous', 'step_integral_left', 'step_integral', 'integral_singleton',
+  'Bracket.congr', 'HasIntegral.congr', 'HasIntegral.restrict', 'segment_either', 'BoundedOn.join',
+  'HasIntegral.join', 'Gap.cut', 'HasIntegral.split', 'integrable_split', 'Integrable.subsegment',
+  'integral_rule', 'integral', 'integral_spec', 'Partition.joints', 'Partition.cells',
+  'Partition.cells_join', 'mesh_inherit', 'gap_by_mesh', 'Bracket.zero', 'Bracket.optimal',
+  'HasIntegral.fine_gap', 'Increasing', 'Decreasing', 'Increasing.extrema', 'Decreasing.extrema',
+  'Increasing.telescoping', 'integrable_increasing', 'integrable_decreasing', 'Partition.tail',
+  'Partition.nodes', 'Partition.tail_bounds', 'Partition.tail_last', 'Partition.nodes_mem',
+  'Partition.nodes_strict', 'Partition.nodes_length', 'strict_list_unique',
+  'ordinal_index', 'listTriple', 'listTriple_mem', 'listTriple_at', 'listTriple_inj',
+  'Partition.nodes_sub', 'Partition.nodeTriple', 'Partition.code', 'Partition.typed',
+  'Partition.code_eq_iff', 'partition_of_nodes', 'Partition.nodes_form', 'partitionAmbient',
+  'partitionSet', 'Partition.code_mem', 'partitions_iff', 'Partition.cover', 'Cell', 'Cell.bounds',
+  'Cell.interior_unique', 'partitionSet_iff', 'Labelled', 'tagged_iff_labelled', 'Labelled.length',
+  'Labelled.sub', 'Labelled.change', 'tagSet', 'TaggedValue', 'TaggedValue.mem', 'tagged_graph',
+  'tagSet_nonempty', 'Labelled.unique', 'TaggedValue.unique', 'tag_value',
+  'Partition.nodes_unique', 'Partition', 'Partition.lt', 'Partition.sum', 'Partition.All',
+  'Partition.Some', 'Fine', 'Mesh', 'Partition.widths', 'Partition.weaken', 'Partition.pick',
+  'Partition.mesh', 'Mesh.unique', 'Mesh.fine_iff', 'Partition.telescope', 'Partition.integral_sum',
+  'small_factor', 'equal_width', 'fine_partition', 'Partition.Node', 'Refines', 'Partition.ends',
+  'Partition.node_mem', 'Cut', 'Partition.cut', 'Cut.nodes', 'Cut.width', 'common_refinement',
+  'Cut.inherited', 'upperDomain', 'integralMap', 'integralMap_graph', 'Tagged', 'TagLimit',
+  'tagged_exists', 'Tagged.trap', 'LocalExtrema.near', 'Darboux.tag_approx',
+  'HasIntegral.tag_limit', 'TagLimit.unique', 'tagged_iff', 'Variation', 'monotone_variation',
+  'Variation.bound', 'Variation.equal_width',)}
+ summary=re.search(r'(?m)^PASS Chapter 21 dependencies: (\d+) roots, 19 modules$',chapter21_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter21),'Incomplete Chapter 21 dependency audit')
+ need(decls<=set(chapter21) and all(set(a)<= {'propext','Quot.sound'} for a in chapter21.values()),'Chapter 21 axiom audit mismatch')
+ print(f'PASS Chapter 21: {len(decls)} public declarations, {len(chapter21)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter22_log=logdir/'Chapter22Audit-strict.log'
+ chapter22=logs(chapter22_log)
+ decls={'TratadoAnalisis.Chapter22.'+n for n in (
+  'accum', 'accum_spec', 'accum_endpoints', 'accum_increment', 'accum_bounds', 'accum_mean',
+  'accum_lipschitz_bound', 'accum_lipschitz', 'accum_uniform', 'accum_reconstruction',
+  'accum_linear', 'accum_base', 'accum_injective', 'square_maps', 'reflection_maps', 'round_trip',
+  'reversed_example', 'translate_error', 'ball_between', 'accum_oscillation', 'accum_deriv',
+  'interval_acc', 'accum_primitive', 'continuous_primitive', 'Primitive', 'primitive_bracket',
+  'newton_leibniz', 'Primitive.increment', 'Primitive.difference', 'Primitive.cont',
+  'Primitive.deriv', 'product_primitive', 'by_parts', 'by_parts_cont', 'integral_identity',
+  'accum_step', 'step_angle', 'pullback', 'pullback_cont', 'accum_chain', 'substitution',
+  'substitution_ordered', 'substitution_reverse', 'substitution_cont',)}
+ summary=re.search(r'(?m)^PASS Chapter 22 dependencies: (\d+) roots, 8 modules$',chapter22_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter22),'Incomplete Chapter 22 dependency audit')
+ need(decls<=set(chapter22) and all(set(a)<= {'propext','Quot.sound'} for a in chapter22.values()),'Chapter 22 axiom audit mismatch')
+ print(f'PASS Chapter 22: {len(decls)} public declarations, {len(chapter22)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter23_log=logdir/'Chapter23Audit-strict.log'
+ chapter23=logs(chapter23_log)
+ decls={'TratadoAnalisis.Chapter23.'+n for n in (
+  'three_errors', 'UniformLimit.contAt', 'UniformLimit.cont', 'local_uniform_contAt',
+  'UniformLimit.uniform', 'FunSeq', 'atPoint', 'restrictSeq', 'Pointwise', 'UniformLimit',
+  'UniformCauchy', 'UniformLimit.pointwise', 'uniform_empty', 'UniformLimit.restrict',
+  'UniformLimit.cauchy', 'UniformCauchy.restrict', 'UniformCauchy.atPoint',
+  'UniformCauchy.of_pointwise', 'cauchy_union', 'Pointwise.unique', 'UniformLimit.unique',
+  'pointwise_iff', 'UniformCauchy.pointwise_limit', 'uniform_cauchy', 'darboux_delta',
+  'darboux_perturbation', 'drifting', 'no_anchor', 'signedUnit', 'denominator', 'denominator_pos',
+  'denominator_domain', 'flatten', 'flatten_cont', 'flatten_bound', 'flatten_uniform',
+  'flatten_differentiable', 'origin', 'flattenDerivatives', 'flatten_derivative_seq',
+  'derivative_origin', 'derivatives_not_uniform', 'DerivativeSeq', 'increment_control',
+  'anchored_limit', 'limit_increment', 'slope_control', 'differentiate_limit', 'unitInterval',
+  'rightEnd', 'stepAtOne', 'power_pointwise', 'step_discontinuous', 'power_not_uniform',
+  'differences', 'telescope', 'power_series_example', 'harmonicConstants', 'harmonic_example',
+  'numeralDomain', 'harmonicPeaks', 'peaks_nonnegative', 'peaks_partial', 'm_not_necessary',
+  'unique_uniform_sum', 'functionsOn', 'familyTriple', 'family_mem', 'family_term',
+  'evaluation_unique', 'pointwise_graph', 'limit_triple_unique', 'difference_controls',
+  'perturb_bounded', 'perturb_bracket', 'perturb_gap', 'length_scale', 'UniformLimit.integrable',
+  'integral_error', 'integral_limit', 'integral_interchange', 'accumulated_uniform',
+  'integrate_partial', 'dominated_integral', 'PointwiseAbsolute', 'UniformAbsolute',
+  'block_absolute', 'block_majorant', 'PointwiseAbsolute.summable', 'UniformAbsolute.summable',
+  'weierstrass_test', 'series_remainder', 'majorant_remainder', 'dominated_cont', 'partialSums',
+  'partial_zero', 'partial_step', 'partial_unique', 'partial_cont', 'PointwiseSummable',
+  'UniformSummable', 'magnitudes', 'pointwise_series', 'seriesSum', 'seriesSum_spec',
+  'UniformSummable.pointwise', 'UniformSummable.sum_limit', 'functionBlock', 'block_value',
+  'block_single', 'partial_join', 'UniformBlocks', 'UniformSummable.blocks',
+  'uniform_series_cauchy', 'UniformSummable.terms', 'positivePart', 'positive_yes', 'positive_no',
+  'tent', 'tent_cont', 'tent_left', 'tent_right', 'tent_zero', 'tentSeq', 'tentSeq_cont',
+  'tentSeq_pointwise', 'tent_area', 'tentSeq_integral', 'integral_counterexample',)}
+ summary=re.search(r'(?m)^PASS Chapter 23 dependencies: (\d+) roots, 12 modules$',chapter23_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter23),'Incomplete Chapter 23 dependency audit')
+ need(decls<=set(chapter23) and all(set(a)<= {'propext','Quot.sound'} for a in chapter23.values()),'Chapter 23 axiom audit mismatch')
+ print(f'PASS Chapter 23: {len(decls)} public declarations, {len(chapter23)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
+ chapter24_log=logdir/'Chapter24Audit-strict.log'
+ chapter24=logs(chapter24_log)
+ decls={'TratadoAnalisis.Chapter24.'+n for n in (
+  'InfinitelyDifferentiable', 'taylorSeq', 'truncations', 'errors', 'Represents', 'AnalyticAt',
+  'Analytic', 'truncations_eq', 'errors_center', 'errors_mag', 'errors_iff', 'uniform_errors_iff',
+  'errors_sum', 'represented_coeffs', 'analytic_iff', 'uniform_taylor', 'right_offset',
+  'left_offset', 'right_term', 'left_term', 'mag_alternate', 'endpoint_absolute',
+  'endpoint_conditional', 'radial', 'radial_right', 'radial_left', 'radial_mag', 'quadratic_lower',
+  'quadratic_not_null', 'radial_radius', 'harmonic_bounds', 'alt_alt', 'neither_endpoint',
+  'harmonic_radius', 'left_endpoint_only', 'right_endpoint_only', 'both_endpoints', 'evenOnly',
+  'evenOnly_even', 'evenOnly_odd', 'evenOnly_alternate', 'evenOnly_sums', 'evenOnly_conditional',
+  'both_conditional', 'boundary_pair', 'endpointSet', 'convergence_split', 'endpoint_cases',
+  'convergence_shapes', 'term', 'convergence', 'terms', 'powerSum', 'powerSum_spec',
+  'powerSum_unique', 'center_sum', 'center_converges', 'distances', 'InteriorRadius',
+  'FiniteRadius', 'InfiniteRadius', 'formalDeriv', 'linear_sum_bound', 'linear_absorption',
+  'derivative_bound', 'summable_of_geometric', 'derivative_converges', 'original_converges',
+  'zero_argument', 'derivative_interior', 'same_finite_radius', 'same_infinite_radius',
+  'derivative_error', 'LineFun', 'LinePoint', 'invFac_fixed', 'invFac_positive_series',
+  'invFac_entire', 'invFac_domain', 'auxExp', 'auxExp_sum', 'auxExp_deriv', 'auxExp_bound',
+  'auxExp_one', 'LineSeq', 'flatOp', 'flatIter', 'flatOp_zero', 'flatOp_deriv', 'flatOp_succ',
+  'flat_term_deriv', 'flatFamily', 'flat_chain', 'flat_family_start', 'flat_smooth',
+  'flat_vanishes', 'flat_coefficients', 'zero_sums', 'flat_taylor', 'flat_not_analytic', 'invLine',
+  'auxDen', 'flat', 'flatTerm', 'flat_step', 'flat_start', 'invLine_eq', 'invLine_pos',
+  'total_recip_deriv', 'invLine_deriv', 'den_pos', 'flat_eq', 'flat_pos', 'flat_zero',
+  'flat_term_zero', 'flat_cancel', 'flat_deriv_pos', 'flat_domination', 'flat_decay',
+  'flat_term_bound', 'flat_term_origin', 'GrowthBound', 'radial_closed', 'growth_radius',
+  'smooth_finite', 'growth_estimate', 'geometric_errors', 'growth_uniform', 'analytic_of_growth',
+  'tail_above', 'finite_radius_of_threshold', 'center_offset', 'root_evaluation', 'term_root',
+  'evaluated_magnitude', 'roots_unbounded_radius', 'hadamard_inside', 'hadamard_outside',
+  'hadamard_zero', 'hadamard_positive', 'cauchy_hadamard', 'unchanged_tail', 'same_radii',
+  'same_distances', 'primitiveTerm', 'integrated', 'primitiveTerms', 'primitive_cont',
+  'primitive_deriv', 'interval_radius', 'radius_pair', 'monomial_integral', 'power_integral',
+  'integral_tail', 'iterateCoeffs', 'iterates_unique', 'formal_operator', 'factorial_coefficient',
+  'iterated_formula', 'iterated_center', 'iterated_radius', 'iterated_uniform', 'power_chain',
+  'recover_coefficients', 'smooth_unique', 'coefficients_unique', 'taylor_partial',
+  'derivative_partial', 'next_uniform', 'restrict_deriv_back', 'local_segment',
+  'closed_power_deriv', 'power_deriv', 'series_graph', 'primitive_bound', 'primitive_center',
+  'primitive_uniform', 'primitive_exists', 'primitive_tail', 'primitive_partial_deriv',
+  'primitive_derivative', 'primitive_ordered', 'normalized_integrals', 'normalized_unique',
+  'evaluated_bound', 'radius_majorant', 'finite_radius_iff', 'interior_absolute',
+  'radius_classification', 'FiniteRadius.exclusive', 'radius_domain', 'smaller_distance',
+  'roots_powers', 'zero_radius_example', 'infinite_radius_example', 'scaled_geometric',
+  'prescribed_example', 'oscillatingBase', 'oscillating', 'oscillating_roots', 'oscillating_even',
+  'oscillating_odd', 'half_below_two', 'oscillating_not_convergent', 'oscillating_sup',
+  'oscillating_radius', 'SmoothChain', 'SmoothChain.restrict', 'inside_smaller', 'inside_larger',
+  'radial_bound', 'power_bound_on', 'centered_cont', 'scaled_geo_nn', 'geo_error',
+  'scaled_geo_sums', 'radial_uniform', 'radial_convergence', 'radial_sum', 'radial_error',
+  'radial_segment', 'interior_cont', 'geometric_not_uniform',)}
+ summary=re.search(r'(?m)^PASS Chapter 24 dependencies: (\d+) roots, 20 modules$',chapter24_log.read_text(encoding='utf-8-sig'))
+ need(summary and int(summary[1])==len(chapter24),'Incomplete Chapter 24 dependency audit')
+ need(decls<=set(chapter24) and all(set(a)<= {'propext','Quot.sound'} for a in chapter24.values()),'Chapter 24 axiom audit mismatch')
+ print(f'PASS Chapter 24: {len(decls)} public declarations, {len(chapter24)} including private/generated helpers; zero Choice/sorryAx/own axioms',flush=True)
  reverse_triangle=logs(logdir/'ReverseTriangleAudit-strict.log')
  decls={'TratadoAnalisis.AbstractCompleteness.AbsoluteValue.TA_COR_00010_'+n for n in ('reverse_triangle','reverse_triangle_exists')}
  need(set(reverse_triangle)==decls and all(set(a)<= {'propext','Quot.sound'} for a in reverse_triangle.values()),'TA-COR-00010 axiom audit mismatch')
@@ -1117,6 +1495,13 @@ def strict_log_name(n):
  if n.startswith('TratadoAnalisis/Chapter15/'):prefix='Chapter15-'
  if n.startswith('TratadoAnalisis/Chapter16/'):prefix='Chapter16-'
  if n.startswith('TratadoAnalisis/Chapter17/'):prefix='Chapter17-'
+ if n.startswith('TratadoAnalisis/Chapter18/'):prefix='Chapter18-'
+ if n.startswith('TratadoAnalisis/Chapter19/'):prefix='Chapter19-'
+ if n.startswith('TratadoAnalisis/Chapter20/'):prefix='Chapter20-'
+ if n.startswith('TratadoAnalisis/Chapter21/'):prefix='Chapter21-'
+ if n.startswith('TratadoAnalisis/Chapter22/'):prefix='Chapter22-'
+ if n.startswith('TratadoAnalisis/Chapter23/'):prefix='Chapter23-'
+ if n.startswith('TratadoAnalisis/Chapter24/'):prefix='Chapter24-'
  return prefix+Path(n).stem+'-strict.log'
 def main():
  a=argparse.ArgumentParser();a.add_argument('--static',action='store_true');a.add_argument('--logs',type=Path);a.add_argument('--regenerate-logs',type=Path);a=a.parse_args();static()
