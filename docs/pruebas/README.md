@@ -54,3 +54,13 @@ python scripts/check_demostraciones.py
 Si se dispone de una copia de la edición web correspondiente, se puede añadir al segundo comando la opción --web seguida de la ruta de su repositorio. Se comprueban las secciones completas tras normalizar los finales de línea y los destinos de las referencias. El directorio certificates/tomo-i contiene la relación de identificadores, las ubicaciones de las declaraciones y las 216 referencias a 64 pasajes complementarios.
 
 El control automático comprueba que cada prueba tiene testigos formales del módulo esperado, que sus tipos y líneas se conservan, que se respetan las restricciones de axiomas y que las seis hipótesis condicionales siguen explícitas. Las huellas fijan la versión que se compara. La revisión del significado de las frases y la suficiencia de los pasos del texto requiere un juicio matemático independiente. El resultado de este programa acredita el cotejo técnico y la validez de las pruebas formales en el entorno fijado.
+
+## Revisión de la prosa
+
+Cada una de las 830 fichas incorpora un dictamen de la revisión matemática asistida por agentes. La comparación abarca las hipótesis, la conclusión y los pasos del argumento. Una ficha puede reunir varias declaraciones, entre ellas lemas auxiliares, casos particulares y otras formulaciones. Las diferencias de método se explican en cada caso.
+
+- **Conforme** · 587 argumentos concuerdan en lo esencial con el desarrollo formal.
+- **Alternativa** · 87 argumentos siguen una vía distinta que justifica el resultado.
+- **Corregida** · 156 fichas motivaron una corrección o ampliación del texto, incluidas precisiones de notación y de hipótesis.
+
+El lector de la descarga contiene las fichas junto al texto revisado. El archivo dictamenes.tsv permite consultarlas por identificador. Los dictámenes son juicios matemáticos revisables. La verificación del núcleo se aplica exclusivamente a las declaraciones de Lean.
