@@ -36,6 +36,8 @@ Las 2.021 referencias de las fichas corresponden a 1.961 teoremas distintos. Se 
 
 ### Elección y alcance
 
+Hay 856 teoremas del cotejo cuyo tipo contiene el principio del tercero excluido. Intervienen en 443 fichas. La marca se obtiene examinando la expresión de Lean, con independencia del nombre de la variable ligada. En una ficha con varios lemas, la marca pertenece únicamente a la declaración indicada. La presencia de esa hipótesis en una prueba no establece que el resultado la necesite en toda demostración posible.
+
 En 15.8.9, 16.2.4, 17.2.4 y 18.4.3–5, la elección numerable de reales aparece como hipótesis explícita de la formulación correspondiente. En 18.4.2 se demuestra la dirección que prescinde de esa hipótesis. La comprobación distingue esta condición local del axioma global Classical.choice.
 
 Las 1.230 consultas históricas incluyen 65 dependencias de Classical.choice. Un inventario más amplio de 5.211 nombres encuentra también el lema preexistente de intersección mem_restrictGraph. Para 1.3.2 se coteja la construcción fundacional por separación. Los 1.961 teoremas seleccionados solo usan, como máximo, propext y Quot.sound entre los axiomas del entorno.

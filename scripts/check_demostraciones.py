@@ -41,6 +41,14 @@ def table(name, size):
 PROBE = r"""
 open Lean Elab Command
 set_option maxHeartbeats 0
+-- Se compara la forma del principio, sin depender del nombre de la variable.
+def isExcludedMiddle : Expr → Bool
+  | .forallE _ (.sort .zero) body _ =>
+    match body with
+    | .app (.app (.const `Or _) (.bvar 0)) (.app (.const `Not _) (.bvar 0)) => true
+    | _ => false
+  | _ => false
+
 run_cmd do
   let env ← getEnv
   let names := (← IO.FS.lines "certificates/tomo-i/inventario.tsv").toList.drop 1
@@ -55,11 +63,12 @@ run_cmd do
       | .inductInfo _ => "ind"
       | _ => "other"
     let cc := d.type.getUsedConstants.contains `TratadoAnalisis.Chapter15.CountableChoice
+    let em := (d.type.find? isExcludedMiddle).isSome
     let mut axioms := #[]
     if kind == "thm" then
       for ax in (← collectAxioms n) do
         axioms := axioms.push ax.toString
-    IO.println s!"TA\t{n}\t{owner}\t{kind}\t{d.type.hash}\t{cc}\t{String.intercalate " " axioms.toList}"
+    IO.println s!"TA\t{n}\t{owner}\t{kind}\t{d.type.hash}\t{cc}\t{em}\t{String.intercalate " " axioms.toList}"
 """
 
 
@@ -76,8 +85,8 @@ def inspect_lean():
     data = {}
     for line in proc.stdout.splitlines():
         if line.startswith("TA\t"):
-            _, name, owner, kind, typ, cc, ax = line.split("\t")
-            data[name] = (owner, kind, typ, cc == "true", set(ax.split()))
+            _, name, owner, kind, typ, cc, em, ax = line.split("\t")
+            data[name] = (owner, kind, typ, cc == "true", set(ax.split()), em == "true")
     return data
 
 
@@ -131,7 +140,7 @@ def main():
     chosen = set()
     for r in records:
         n = r["nombre"]
-        owner, kind, typ, _, ax = actual[n]
+        owner, kind, typ, _, ax, _ = actual[n]
         require((owner, kind, typ) == (r["modulo"], "thm", r["tipo_lean"]), n)
         require(ax <= {"propext", "Quot.sound"}, n)
         chosen.add(n)
@@ -147,6 +156,12 @@ def main():
         require(doc.count(ref) == 1, ref)
         block = doc.split(ref)[1].split("\n##")[0]
         require(all("[" + chr(96) + n + chr(96) + "](" in block for n in ids), k)
+        links = [line for line in block.splitlines() if line.startswith("- [")]
+        require(len(links) == len(ids), k)
+        for line in links:
+            name = line.split(chr(96))[1]
+            require(name in ids and actual[name][5] == line.endswith("tercero excluido explícito"),
+                    f"tercero excluido en {k}: {name}")
         require((k in CC) == (p["hipotesis_cc"] == "CC") ==
                 any(actual[n][3] for n in ids), k)
     require(covered == chosen and len(chosen) == 1961, "cobertura")
